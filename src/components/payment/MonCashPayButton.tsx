@@ -37,6 +37,7 @@ export function MonCashMark({
         alt="Pay MonCash"
         width={1280}
         height={720}
+        loading="eager"
         referrerPolicy="no-referrer"
         className="max-w-none pointer-events-none select-none"
         style={MONCASH_IMAGE_CROP_STYLE}

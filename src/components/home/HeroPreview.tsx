@@ -396,10 +396,10 @@ export function HeroPreview() {
                 {activeIdx === 0 && (
                   <motion.div
                     key="stage-0"
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-stretch"
                   >
                     <div className="sm:col-span-6 rounded-2xl surface-contrast border border-white/[0.12] p-4 sm:p-5 flex flex-col justify-between gap-4">
@@ -571,10 +571,10 @@ export function HeroPreview() {
                 {activeIdx === 1 && (
                   <motion.div
                     key="stage-1"
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full rounded-2xl bg-[var(--deep-navy)] dark:bg-white/[0.04] border border-[var(--border-subtle)] p-4 sm:p-6 space-y-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
@@ -648,10 +648,10 @@ export function HeroPreview() {
                 {activeIdx === 2 && (
                   <motion.div
                     key="stage-2"
-                    initial={{ opacity: 0, y: 8 }}
+                    initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.12, ease: [0.16, 1, 0.3, 1] }}
                     className="w-full space-y-4"
                   >
                     <div className="rounded-2xl surface-contrast border border-white/[0.12] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
