@@ -49,3 +49,26 @@ export function getPlaybackSpeedMultiplier(speedLabel: string): number {
   if (!Number.isFinite(parsed) || parsed <= 0) return 1;
   return parsed;
 }
+
+export function cycleStudioStepIndex(
+  currentIndex: number,
+  direction: 1 | -1,
+  totalSteps: number
+): number {
+  if (!Number.isFinite(totalSteps) || totalSteps <= 0) return 0;
+  const safeIdx = ((Math.trunc(currentIndex) % totalSteps) + totalSteps) % totalSteps;
+  return (safeIdx + direction + totalSteps) % totalSteps;
+}
+
+export function computeChecklistCompletionPct(checkedFlags: boolean[]): number {
+  if (!Array.isArray(checkedFlags) || checkedFlags.length === 0) return 0;
+  const completedCount = checkedFlags.filter(Boolean).length;
+  return Math.round((completedCount / checkedFlags.length) * 100);
+}
+
+export function toggleChecklistItem(checkedFlags: boolean[], index: number): boolean[] {
+  if (!Array.isArray(checkedFlags) || index < 0 || index >= checkedFlags.length) {
+    return [...(checkedFlags ?? [])];
+  }
+  return checkedFlags.map((flag, i) => (i === index ? !flag : flag));
+}

@@ -89,6 +89,19 @@
       "vitesseLecture": "Vitès lekti",
       "afficherListe": "Afiche lis leson yo",
       "modeCinema": "Elaji lektè a"
+    },
+    "studio": {
+      "etiquette": "Pakou entèraktif",
+      "dureeTotale": "55 min · 3 leson",
+      "etapeSuivante": "Etap swivan",
+      "etapePrecedente": "Etap anvan",
+      "atelierTitre": "Atelye pratik",
+      "atelierDesc": "Aplike chak konsèp etap pa etap, nan ritm pa w.",
+      "tache1": "Konprann metòd la an kreyòl",
+      "tache2": "Fè egzèsis pratik la",
+      "tache3": "Valide premye pwojè w la",
+      "accesDebloque": "Aksè tousuit aktive",
+      "reprendre": "Kontinye otomatikman kote w te rete a"
     }
   },
   "affirmation": {

@@ -1,309 +1,121 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowRight,
   Check,
-  Lock,
-  Maximize2,
-  Minimize2,
-  MonitorPlay,
+  ChevronLeft,
+  ChevronRight,
+  LockOpen,
   Pause,
   Play,
-  SkipForward,
+  ShieldCheck,
   Smartphone,
-  Volume2,
-  VolumeX,
+  Sparkles,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import {
   clampSeekSeconds,
+  computeChecklistCompletionPct,
   computeCourseOverallPct,
   computeLessonProgressPct,
+  cycleStudioStepIndex,
   formatSecondsToTime,
   getPlaybackSpeedMultiplier,
   parseTimeToSeconds,
+  toggleChecklistItem,
 } from "@/lib/home/heroPreview";
 
-interface PreviewLesson {
+interface StudioLessonStage {
   id: number;
   num: string;
-  title: string;
-  cleanTitle: string;
+  pillarTitle: string;
+  pillarDesc: string;
+  lessonTitle: string;
   duration: string;
   durationSec: number;
   initialElapsedSec: number;
-  tag: string;
-  slideSubtitle: string;
 }
 
 const SPEEDS = ["1x", "1.25x", "1.5x"] as const;
-const WAVEFORM_HEIGHTS = [38, 72, 54, 92, 64, 84, 46, 76, 58, 88, 44, 68];
-
-function LessonStageVisual({
-  lesson,
-  isPlaying,
-  lessonProgressPct,
-  centerControl,
-}: {
-  lesson: PreviewLesson;
-  isPlaying: boolean;
-  lessonProgressPct: number;
-  centerControl: React.ReactNode;
-}) {
-  const { t } = useI18n();
-  return (
-    <div className="w-full max-w-3xl mx-auto px-1 sm:px-3 grid grid-cols-1 sm:grid-cols-12 items-center gap-3 sm:gap-4">
-      {/* Left editorial focal composition (5 cols on >=sm) */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`left-${lesson.id}`}
-          initial={{ opacity: 0, x: -6 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 6 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="sm:col-span-5 text-center sm:text-left space-y-1.5 sm:space-y-2.5 pointer-events-none select-none order-2 sm:order-1"
-          aria-hidden="true"
-        >
-          <div className="flex items-center justify-center sm:justify-start gap-2.5">
-            <span className="font-mono text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-[#FF7A47] tabular-nums leading-none">
-              {lesson.num}
-            </span>
-            <span className="h-px flex-1 max-w-[36px] bg-gradient-to-r from-[#FF5B22]/75 to-transparent" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-200">
-              {lesson.tag}
-            </span>
-          </div>
-
-          <p className="font-display font-bold text-sm sm:text-lg lg:text-xl text-white tracking-tight leading-snug line-clamp-2">
-            {lesson.cleanTitle}
-          </p>
-
-          <p className="hidden sm:block font-sans text-xs text-zinc-300/80 leading-relaxed line-clamp-2">
-            {lesson.slideSubtitle}
-          </p>
-
-          {/* Animated voice/audio bars — active only while playing */}
-          <div className="hidden sm:flex items-end gap-1 h-4 pt-1">
-            {WAVEFORM_HEIGHTS.map((heightPct, i) => (
-              <motion.span
-                key={i}
-                className="w-1 rounded-full bg-gradient-to-t from-[#FF5B22] to-[#FFA07A]"
-                initial={false}
-                animate={
-                  isPlaying
-                    ? {
-                        height: [
-                          `${Math.max(24, heightPct * 0.45)}%`,
-                          `${heightPct}%`,
-                          `${Math.max(28, heightPct * 0.55)}%`,
-                        ],
-                        opacity: [0.55, 0.95, 0.65],
-                      }
-                    : {
-                        height: `${Math.max(22, heightPct * 0.36)}%`,
-                        opacity: 0.38,
-                      }
-                }
-                transition={
-                  isPlaying
-                    ? {
-                        duration: 0.9 + (i % 4) * 0.16,
-                        repeat: Infinity,
-                        repeatType: "reverse",
-                        ease: "easeInOut",
-                        delay: i * 0.05,
-                      }
-                    : { duration: 0.25 }
-                }
-              />
-            ))}
-          </div>
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Dedicated Center Play/Pause Ring (2 cols on >=sm, zero overlap) */}
-      <div className="sm:col-span-2 flex items-center justify-center order-1 sm:order-2 py-1">
-        {centerControl}
-      </div>
-
-      {/* Right architectural lesson preview card (5 cols on >=sm) */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`right-${lesson.id}`}
-          initial={{ opacity: 0, x: 6 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -6 }}
-          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="sm:col-span-5 hidden sm:flex justify-end pointer-events-none select-none order-3"
-          aria-hidden="true"
-        >
-          {lesson.id === 0 && (
-            <div className="w-full max-w-[225px] rounded-xl bg-white/[0.05] backdrop-blur-md border border-white/[0.13] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_34px_rgba(0,0,0,0.48)] space-y-2.5">
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-200">
-                <span>{t("etapes.aprann.titre")}</span>
-                <span className="text-[#FF885C] font-semibold tabular-nums">
-                  {lessonProgressPct}%
-                </span>
-              </div>
-              <div className="space-y-1.5 text-[10px] font-mono">
-                <div className="flex items-center justify-between px-2 py-1 rounded-md bg-white/[0.06] border border-white/[0.08] text-zinc-200">
-                  <span>01 · {t("etapes.aprann.titre")}</span>
-                  <span className="text-[#FF885C]">●</span>
-                </div>
-                <div className="flex items-center justify-between px-2 py-1 rounded-md bg-white/[0.025] text-zinc-300">
-                  <span>02 · {t("etapes.kreye.titre")}</span>
-                  <span>{t("hero.apercu.lecon2Duree")}</span>
-                </div>
-              </div>
-              <div className="pt-1.5 border-t border-white/[0.08] flex items-center justify-between">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-4 h-4 rounded bg-[#FF5B22]/25 border border-[#FF5B22]/50 inline-flex items-center justify-center">
-                    <Check className="w-2.5 h-2.5 text-[#FF885C]" strokeWidth={2.6} />
-                  </span>
-                  <span className="font-mono text-[10px] text-zinc-200">
-                    {t("bento.badgeCreole")}
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] text-zinc-300 tabular-nums">
-                  {lesson.duration}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {lesson.id === 1 && (
-            <div className="w-full max-w-[225px] rounded-xl bg-white/[0.05] backdrop-blur-md border border-white/[0.13] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_34px_rgba(0,0,0,0.48)] space-y-2.5">
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-200">
-                <span>{t("etapes.kreye.titre")}</span>
-                <Smartphone className="w-3 h-3 text-[#FF885C]" />
-              </div>
-              <div className="grid grid-cols-3 gap-1.5">
-                <div className="h-11 rounded-lg bg-[#FF5B22]/22 border border-[#FF5B22]/50 flex items-center justify-center font-mono text-[10px] text-[#FFA07A]">
-                  01
-                </div>
-                <div className="h-11 rounded-lg bg-white/[0.07] border border-white/15 flex items-center justify-center font-mono text-[10px] text-zinc-200">
-                  02
-                </div>
-                <div className="h-11 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center font-mono text-[10px] text-zinc-300">
-                  03
-                </div>
-              </div>
-              <div className="pt-1 border-t border-white/[0.08] flex items-center justify-between font-mono text-[10px] text-zinc-300 tabular-nums">
-                <span>{t("bento.badgeMobile")}</span>
-                <span className="text-[#FF885C] font-semibold">{lessonProgressPct}%</span>
-              </div>
-            </div>
-          )}
-
-          {lesson.id === 2 && (
-            <div className="w-full max-w-[225px] rounded-xl bg-white/[0.05] backdrop-blur-md border border-white/[0.13] p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_34px_rgba(0,0,0,0.48)] space-y-2.5">
-              <div className="flex items-center justify-between text-[10px] font-mono text-zinc-200">
-                <span>{t("etapes.avanse.titre")}</span>
-                <span className="text-emerald-400 font-semibold tabular-nums">
-                  {lessonProgressPct}%
-                </span>
-              </div>
-              <svg viewBox="0 0 160 44" className="w-full h-9 overflow-visible">
-                <defs>
-                  <linearGradient id="heroSlideCurve" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#E54813" />
-                    <stop offset="100%" stopColor="#FF966E" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M4 36 C 42 34, 58 18, 92 16 C 122 14, 134 6, 156 4"
-                  fill="none"
-                  stroke="url(#heroSlideCurve)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <circle cx="156" cy="4" r="3.5" fill="#FFFFFF" stroke="#FF5B22" strokeWidth="2" />
-              </svg>
-              <div className="pt-1 border-t border-white/[0.08] flex items-center justify-between font-mono text-[10px] text-zinc-300 tabular-nums">
-                <span>{t("bento.badgeRevoir")}</span>
-                <span className="text-[#FF885C]">{lesson.duration}</span>
-              </div>
-            </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
+const AUDIO_BAR_HEIGHTS = [34, 72, 48, 88, 60, 82, 44, 76, 56, 68];
 
 export function HeroPreview() {
-  const { t } = useI18n();
-  const lessons: PreviewLesson[] = [
+  const { t, localize } = useI18n();
+
+  const stages: StudioLessonStage[] = [
     {
       id: 0,
-      num: "01",
-      title: t("hero.apercu.lecon1"),
-      cleanTitle: t("hero.apercu.lecon1").replace(/^\d+\.\s*/, ""),
+      num: t("etapes.aprann.numero"),
+      pillarTitle: t("etapes.aprann.titre"),
+      pillarDesc: t("etapes.aprann.description"),
+      lessonTitle: t("hero.apercu.lecon1").replace(/^\d+\.\s*/, ""),
       duration: t("hero.apercu.lecon1Duree"),
       durationSec: parseTimeToSeconds(t("hero.apercu.lecon1Duree")) || 765,
-      initialElapsedSec: 192, // 03:12
-      tag: t("etapes.aprann.titre"),
-      slideSubtitle: t("fonctionnalites.creole.titre"),
+      initialElapsedSec: 192,
     },
     {
       id: 1,
-      num: "02",
-      title: t("hero.apercu.lecon2"),
-      cleanTitle: t("hero.apercu.lecon2").replace(/^\d+\.\s*/, ""),
+      num: t("etapes.kreye.numero"),
+      pillarTitle: t("etapes.kreye.titre"),
+      pillarDesc: t("etapes.kreye.description"),
+      lessonTitle: t("hero.apercu.lecon2").replace(/^\d+\.\s*/, ""),
       duration: t("hero.apercu.lecon2Duree"),
       durationSec: parseTimeToSeconds(t("hero.apercu.lecon2Duree")) || 1100,
-      initialElapsedSec: 684, // 11:24
-      tag: t("etapes.kreye.titre"),
-      slideSubtitle: t("catalogue.atoutMobile"),
+      initialElapsedSec: 684,
     },
     {
       id: 2,
-      num: "03",
-      title: t("hero.apercu.lecon3"),
-      cleanTitle: t("hero.apercu.lecon3").replace(/^\d+\.\s*/, ""),
+      num: t("etapes.avanse.numero"),
+      pillarTitle: t("etapes.avanse.titre"),
+      pillarDesc: t("etapes.avanse.description"),
+      lessonTitle: t("hero.apercu.lecon3").replace(/^\d+\.\s*/, ""),
       duration: t("hero.apercu.lecon3Duree"),
       durationSec: parseTimeToSeconds(t("hero.apercu.lecon3Duree")) || 1450,
-      initialElapsedSec: 1450, // 24:10
-      tag: t("etapes.avanse.titre"),
-      slideSubtitle: t("catalogue.atoutRythme"),
+      initialElapsedSec: 1450,
     },
+  ];
+
+  const workshopTasks = [
+    t("hero.studio.tache1"),
+    t("hero.studio.tache2"),
+    t("hero.studio.tache3"),
   ];
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speedIdx, setSpeedIdx] = useState(0);
-  const [isMuted, setIsMuted] = useState(false);
-  const [isTheater, setIsTheater] = useState(false);
-  const [elapsedByLesson, setElapsedByLesson] = useState<number[]>(() =>
-    lessons.map((l) => l.initialElapsedSec)
+  const [elapsedByStage, setElapsedByStage] = useState<number[]>(() =>
+    stages.map((s) => s.initialElapsedSec)
   );
+  const [checkedTasks, setCheckedTasks] = useState<boolean[]>([true, true, false]);
   const scrubberRef = useRef<HTMLDivElement>(null);
 
-  const current = lessons[activeIdx];
-  const nextLesson = lessons[(activeIdx + 1) % lessons.length];
-  const currentElapsedSec = elapsedByLesson[activeIdx] ?? current.initialElapsedSec;
-  const lessonProgressPct = computeLessonProgressPct(currentElapsedSec, current.durationSec);
+  const activeStage = stages[activeIdx];
+  const currentElapsedSec = elapsedByStage[activeIdx] ?? activeStage.initialElapsedSec;
+  const lessonProgressPct = computeLessonProgressPct(
+    currentElapsedSec,
+    activeStage.durationSec
+  );
   const courseOverallPct = computeCourseOverallPct(
     activeIdx,
     currentElapsedSec,
-    current.durationSec,
-    lessons.length
+    activeStage.durationSec,
+    stages.length
   );
-  const totalCourseMinutes = Math.round(
-    lessons.reduce((sum, l) => sum + l.durationSec, 0) / 60
-  );
+  const checklistPct = computeChecklistCompletionPct(checkedTasks);
 
-  // Real playback ticker when playing
   useEffect(() => {
     if (!isPlaying) return;
-    const speedMultiplier = getPlaybackSpeedMultiplier(SPEEDS[speedIdx]);
-    const intervalMs = Math.max(250, Math.round(1000 / speedMultiplier));
+    const multiplier = getPlaybackSpeedMultiplier(SPEEDS[speedIdx]);
+    const intervalMs = Math.max(250, Math.round(1000 / multiplier));
     const timer = window.setInterval(() => {
-      setElapsedByLesson((prev) => {
+      setElapsedByStage((prev) => {
         const next = [...prev];
         const curr = next[activeIdx] ?? 0;
-        const max = lessons[activeIdx]?.durationSec ?? 765;
+        const max = stages[activeIdx]?.durationSec ?? 765;
         next[activeIdx] = curr + 1 >= max ? 0 : curr + 1;
         return next;
       });
@@ -313,9 +125,12 @@ export function HeroPreview() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPlaying, activeIdx, speedIdx]);
 
-  const handleSelectLesson = (idx: number) => {
+  const handleSelectStage = (idx: number) => {
     setActiveIdx(idx);
-    setIsPlaying(true);
+  };
+
+  const handleStep = (direction: 1 | -1) => {
+    setActiveIdx((prev) => cycleStudioStepIndex(prev, direction, stages.length));
   };
 
   const handleScrub = (clientX: number) => {
@@ -324,8 +139,8 @@ export function HeroPreview() {
     const rect = track.getBoundingClientRect();
     if (rect.width <= 0) return;
     const ratio = (clientX - rect.left) / rect.width;
-    const seekSec = clampSeekSeconds(ratio, current.durationSec);
-    setElapsedByLesson((prev) => {
+    const seekSec = clampSeekSeconds(ratio, activeStage.durationSec);
+    setElapsedByStage((prev) => {
       const next = [...prev];
       next[activeIdx] = seekSec;
       return next;
@@ -336,540 +151,591 @@ export function HeroPreview() {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     const delta = e.key === "ArrowRight" ? 15 : -15;
-    setElapsedByLesson((prev) => {
+    setElapsedByStage((prev) => {
       const next = [...prev];
-      const target = Math.max(0, Math.min(current.durationSec, (next[activeIdx] ?? 0) + delta));
-      next[activeIdx] = target;
+      next[activeIdx] = Math.max(
+        0,
+        Math.min(activeStage.durationSec, (next[activeIdx] ?? 0) + delta)
+      );
       return next;
     });
   };
 
   return (
-    <div className="mt-12 sm:mt-16 w-full max-w-5xl relative animate-hero-4">
-      {/* Halo ambiant sobre ancré en haut de la fenêtre */}
+    <div
+      data-testid="hero-studio-showcase"
+      className="mt-10 sm:mt-14 w-full max-w-5xl relative animate-hero-4 text-left"
+    >
       <div
-        className="absolute -inset-8 -z-10 pointer-events-none opacity-45 dark:opacity-65"
+        className="absolute -inset-6 -z-10 pointer-events-none opacity-40 dark:opacity-60"
         style={{
           background:
-            "radial-gradient(ellipse 70% 46% at 50% 6%, var(--home-orange-glow) 0%, var(--home-orange-glow-soft) 48%, transparent 76%)",
+            "radial-gradient(ellipse 68% 48% at 62% 18%, var(--home-orange-glow) 0%, var(--home-orange-glow-soft) 48%, transparent 76%)",
         }}
         aria-hidden="true"
       />
 
-      {/* Double-bezel studio glass shell (nested radius: 26px outer -> 6px padding -> 20px inner) */}
-      <div className="p-1.5 sm:p-2 rounded-[26px] bg-slate-900/[0.035] dark:bg-white/[0.045] backdrop-blur-xl border border-slate-900/[0.12] dark:border-white/[0.12] shadow-[0_28px_72px_-20px_rgba(15,23,42,0.20),inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_32px_84px_-22px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.09)]">
-        <div className="rounded-[20px] bg-[var(--surface-browser)] border border-[var(--border-subtle)] dark:border-white/[0.09] overflow-hidden text-left">
-          {/* Barre supérieure navigateur */}
-          <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-b border-[var(--border-subtle)] bg-[var(--surface-sidebar)]">
-            <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-400/80 dark:bg-white/15 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-400/80 dark:bg-white/15 inline-block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-400/80 dark:bg-white/15 inline-block" />
-            </div>
-
-            <div className="px-3.5 py-1 rounded-lg bg-deep-navy dark:bg-[#13161F] border border-[var(--border-subtle)] text-[11px] font-mono text-slate-700 dark:text-zinc-300 inline-flex items-center gap-1.5 truncate max-w-[230px] sm:max-w-none shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none">
-              <Lock
-                className="w-3 h-3 text-[var(--home-orange-light)] shrink-0"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-              <span className="truncate">
-                bayondy.com / {t("hero.apercu.badge")}
-              </span>
-            </div>
-
-            <div className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] text-slate-600 dark:text-zinc-300 shrink-0 tabular-nums">
-              <MonitorPlay className="w-3.5 h-3.5 text-[var(--home-orange-vivid)]" aria-hidden="true" />
-              <span className="font-semibold text-slate-800 dark:text-zinc-200">1080p HD</span>
-              <span aria-hidden="true">·</span>
-              <span>{t("bento.badgeCreole")}</span>
-            </div>
-          </div>
-
-          {/* Corps unifié : Barre latérale + Scène vidéo cinéma */}
-          <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Barre latérale gauche */}
-            {!isTheater && (
-              <aside className="hidden md:flex md:col-span-4 border-r border-[var(--border-subtle)] bg-[var(--surface-sidebar)] p-4 lg:p-5 flex-col justify-between gap-4 min-w-0">
-                <div className="space-y-3.5">
-                  {/* En-tête formation */}
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-8 h-8 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6E38] dark:to-[var(--home-orange)] text-[var(--home-orange-fg)] inline-flex items-center justify-center font-display font-bold text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_4px_12px_rgba(201,48,4,0.28)] shrink-0">
-                        B
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-display font-semibold text-sm text-ice-white leading-tight truncate">
-                          {t("accueil.titre")}
-                        </p>
-                        <p className="font-mono text-[10px] text-slate-600 dark:text-zinc-300 truncate mt-0.5">
-                          {t("bento.badgeCreole")}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-[var(--home-orange-light)] tabular-nums shrink-0">
-                      {current.num}/{String(lessons.length).padStart(2, "0")}
-                    </span>
-                  </div>
-
-                  {/* Titre de liste + durée totale */}
-                  <div className="flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300 font-medium">
-                    <span>{t("hero.apercu.listeTitre")}</span>
-                    <span className="tabular-nums normal-case tracking-normal">
-                      {lessons.length} · {totalCourseMinutes}m
-                    </span>
-                  </div>
-
-                  {/* Liste interactive des 3 leçons */}
-                  <div className="space-y-2.5">
-                    {lessons.map((lesson, idx) => {
-                      const isActive = idx === activeIdx;
-                      const isCompleted = idx < activeIdx;
-                      return (
-                        <button
-                          key={lesson.id}
-                          type="button"
-                          onClick={() => handleSelectLesson(idx)}
-                          aria-pressed={isActive}
-                          className={`relative w-full text-left p-3 rounded-xl flex items-center gap-3 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] cursor-pointer ${
-                            isActive
-                              ? "text-ice-white"
-                              : "bg-white/95 dark:bg-[#12151E]/85 border border-[var(--border-subtle)] shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none text-slate-700 dark:text-zinc-300 hover:border-[var(--border-strong)] hover:text-ice-white dark:hover:bg-[#171B26]"
-                          }`}
-                        >
-                          {isActive && (
-                            <motion.span
-                              layoutId="hero-lesson-active"
-                              transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                              className="absolute inset-0 rounded-xl bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/55 shadow-[0_6px_18px_-8px_rgba(220,56,4,0.25),inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                              aria-hidden="true"
-                            />
-                          )}
-
-                          <span
-                            className={`relative z-10 w-6 h-6 rounded-lg font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 tabular-nums transition-colors ${
-                              isActive
-                                ? "bg-[var(--home-orange)] text-[var(--home-orange-fg)] shadow-xs"
-                                : isCompleted
-                                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30"
-                                  : "bg-[var(--surface-well)] text-slate-600 dark:text-zinc-300 border border-[var(--border-subtle)]"
-                            }`}
-                            aria-hidden="true"
-                          >
-                            {isCompleted ? (
-                              <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-                            ) : (
-                              lesson.num
-                            )}
-                          </span>
-
-                          <div className="relative z-10 flex-1 min-w-0">
-                            <p
-                              className={`text-xs leading-snug truncate ${
-                                isActive ? "font-semibold text-ice-white" : "font-medium"
-                              }`}
-                            >
-                              {lesson.cleanTitle}
-                            </p>
-                            <p className="font-mono text-[10px] text-slate-600 dark:text-zinc-300 mt-0.5 flex items-center gap-1.5">
-                              <span>{lesson.tag}</span>
-                              <span aria-hidden="true">·</span>
-                              <span className="tabular-nums">{lesson.duration}</span>
-                            </p>
-                          </div>
-
-                          {isActive && isPlaying && (
-                            <span
-                              className="relative z-10 flex items-end gap-0.5 h-3 shrink-0"
-                              aria-hidden="true"
-                            >
-                              {[0.55, 1, 0.7].map((scale, bIdx) => (
-                                <motion.span
-                                  key={bIdx}
-                                  className="w-0.5 rounded-full bg-[var(--home-orange)]"
-                                  animate={{ height: ["35%", `${scale * 100}%`, "40%"] }}
-                                  transition={{
-                                    duration: 0.75 + bIdx * 0.15,
-                                    repeat: Infinity,
-                                    repeatType: "reverse",
-                                  }}
-                                />
-                              ))}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Carte de progression globale segmentée */}
-                <div className="p-3.5 rounded-xl bg-white dark:bg-[#11141C] border border-[var(--border-subtle)] shadow-[0_2px_6px_rgba(15,23,42,0.04)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] space-y-2.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-700 dark:text-zinc-300 font-sans font-semibold">
-                      {t("hero.apercu.progression")}
-                    </span>
-                    <span className="font-mono font-semibold text-[var(--home-orange-light)] tabular-nums">
-                      {courseOverallPct}%
-                    </span>
-                  </div>
-
-                  {/* Barre segmentée par leçon */}
-                  <div className="grid grid-cols-3 gap-1.5" aria-hidden="true">
-                    {lessons.map((lesson, idx) => {
-                      const fillPct =
-                        idx < activeIdx
-                          ? 100
-                          : idx === activeIdx
-                            ? lessonProgressPct
-                            : 0;
-                      return (
-                        <div
-                          key={lesson.id}
-                          className="h-1.5 rounded-full bg-[var(--track-muted)] overflow-hidden"
-                        >
-                          <motion.div
-                            className="h-full rounded-full bg-gradient-to-r from-[var(--home-orange)] to-[var(--home-orange-vivid)]"
-                            initial={false}
-                            animate={{ width: `${fillPct}%` }}
-                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-600 dark:text-zinc-300 tabular-nums">
-                    <span>
-                      {activeIdx + 1}/{lessons.length} {t("catalogue.lecons")}
-                    </span>
-                    <span>
-                      {formatSecondsToTime(currentElapsedSec)} / {current.duration}
-                    </span>
-                  </div>
-                </div>
-              </aside>
-            )}
-
-            {/* Scène principale du lecteur vidéo */}
-            <div
-              className={`${
-                isTheater ? "md:col-span-12" : "md:col-span-8"
-              } p-4 sm:p-5 lg:p-6 bg-transparent flex flex-col justify-between gap-4 min-w-0`}
-            >
-              {/* En-tête de la leçon active */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--home-orange-light)] mb-0.5">
-                    {t("hero.apercu.badge")} · {current.num}
-                  </p>
-                  <p className="font-display font-semibold text-sm sm:text-base text-ice-white truncate">
-                    {current.title}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 text-xs font-mono shrink-0">
-                  <span className="text-[var(--home-orange-light)] font-semibold">
-                    {t("bento.badgeCreole")}
+      {/* Vitrine architecturale unifiée — zéro fausse barre de navigateur */}
+      <section
+        aria-label={t("hero.studio.etiquette")}
+        className="rounded-3xl surface-glass border border-[var(--border-subtle)] overflow-hidden"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* Colonne gauche : Sélecteur éditorial à filets fins */}
+          <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] flex flex-col justify-between bg-[var(--deep-navy)] dark:bg-transparent">
+            <div>
+              <div className="px-5 sm:px-6 pt-5 pb-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-7 h-7 rounded-lg bg-[var(--home-orange)] text-[var(--home-orange-fg)] inline-flex items-center justify-center font-display font-bold text-xs shrink-0 shadow-xs">
+                    B
                   </span>
-                  <span className="text-slate-600 dark:text-zinc-500" aria-hidden="true">
-                    ·
-                  </span>
-                  <span className="text-slate-700 dark:text-zinc-300 tabular-nums font-medium">
-                    {current.duration}
-                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--home-orange-light)] font-semibold truncate">
+                      {t("hero.studio.etiquette")}
+                    </p>
+                    <p className="font-display font-semibold text-sm text-ice-white truncate">
+                      {t("accueil.titre")}
+                    </p>
+                  </div>
                 </div>
+                <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums shrink-0">
+                  {t("hero.studio.dureeTotale")}
+                </span>
               </div>
 
-              {/* Écran vidéo cinéma avec contraste sombre élégant */}
-              <div className="min-h-[248px] sm:min-h-0 sm:aspect-video rounded-xl bg-gradient-to-br from-[#161B28] via-[#0D1018] to-[#07090D] border border-slate-900/20 dark:border-white/[0.11] shadow-[0_20px_48px_-14px_rgba(15,23,42,0.5)] flex flex-col justify-between relative p-3.5 sm:p-5 overflow-clip group/player">
-                {/* Lueur orange focale et anneaux architecturaux */}
-                <div
-                  className="absolute inset-0 pointer-events-none transition-opacity duration-500 opacity-85 group-hover/player:opacity-100"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 48%, rgba(255, 91, 34, 0.24) 0%, rgba(255, 91, 34, 0.06) 38%, transparent 66%)",
-                  }}
-                  aria-hidden="true"
-                />
-                <div
-                  className="absolute inset-0 opacity-20 pointer-events-none"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
-                    backgroundSize: "36px 36px",
-                  }}
-                  aria-hidden="true"
-                />
-                <div
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full border border-white/[0.045] pointer-events-none"
-                  aria-hidden="true"
-                />
-                <div
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] h-[240px] rounded-full border border-[#FF5B22]/10 pointer-events-none"
-                  aria-hidden="true"
-                />
-
-                {/* Rangée supérieure du slide vidéo */}
-                <div className="relative z-10 flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-zinc-200">
-                    <MonitorPlay
-                      className="w-3.5 h-3.5 text-[#FF885C]"
-                      strokeWidth={2}
-                      aria-hidden="true"
-                    />
-                    <span>
-                      {current.num} · {current.tag}
-                    </span>
-                  </div>
-
-                  <div className="hidden sm:flex items-center gap-1.5 font-mono text-[10px] text-zinc-300/85">
-                    <Smartphone className="w-3 h-3 text-[#FF885C]" aria-hidden="true" />
-                    <span>{t("bento.badgeMobile")}</span>
-                  </div>
-                </div>
-
-                {/* Scène centrale : grille 3 zones sans superposition (5-2-5) */}
-                <div className="relative z-10 flex-1 flex items-center justify-center my-2 sm:my-1">
-                  <LessonStageVisual
-                    lesson={current}
-                    isPlaying={isPlaying}
-                    lessonProgressPct={lessonProgressPct}
-                    centerControl={
-                      <div className="relative flex items-center justify-center">
-                        <span
-                          className={`absolute w-[68px] h-[68px] sm:w-20 sm:h-20 rounded-full border border-[#FF5B22]/40 pointer-events-none transition-transform duration-300 ${
-                            isPlaying ? "scale-105 opacity-75" : "scale-100 opacity-70"
-                          }`}
-                          aria-hidden="true"
-                        />
-                        <span
-                          className="absolute w-14 h-14 sm:w-[70px] sm:h-[70px] rounded-full bg-white/[0.08] backdrop-blur-md border border-white/25 pointer-events-none shadow-[0_8px_28px_rgba(0,0,0,0.45)]"
-                          aria-hidden="true"
-                        />
-                        <motion.button
-                          type="button"
-                          whileHover={{ scale: 1.07 }}
-                          whileTap={{ scale: 0.94 }}
-                          onClick={() => setIsPlaying((prev) => !prev)}
-                          aria-label={isPlaying ? current.title : t("lecteur.lancerVideo")}
-                          className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] text-[#07080A] flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_30px_rgba(255,91,34,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] cursor-pointer"
-                        >
-                          {isPlaying ? (
-                            <Pause
-                              className="w-5 h-5 sm:w-6 sm:h-6 fill-current"
-                              aria-hidden="true"
-                            />
-                          ) : (
-                            <Play
-                              className="w-5 h-5 sm:w-6 sm:h-6 translate-x-0.5 fill-current"
-                              aria-hidden="true"
-                            />
-                          )}
-                        </motion.button>
-                      </div>
-                    }
-                  />
-                </div>
-
-                {/* Barre de transport verre dépoli interactive */}
-                <div className="relative z-10 rounded-xl bg-black/65 backdrop-blur-xl border border-white/[0.13] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_28px_rgba(0,0,0,0.45)] px-3.5 py-2.5 space-y-2">
-                  {/* Curseur interactif */}
-                  <div
-                    ref={scrubberRef}
-                    role="slider"
-                    tabIndex={0}
-                    aria-label={t("hero.apercu.progression")}
-                    aria-valuemin={0}
-                    aria-valuemax={current.durationSec}
-                    aria-valuenow={currentElapsedSec}
-                    onClick={(e) => handleScrub(e.clientX)}
-                    onKeyDown={handleSliderKeyDown}
-                    className="group/scrub relative py-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] rounded"
-                  >
-                    <div className="relative h-1.5 bg-white/15 rounded-full overflow-visible">
-                      <motion.div
-                        className="h-full bg-gradient-to-r from-[#E54813] via-[#FF5B22] to-[#FF9269] rounded-full relative"
-                        initial={false}
-                        animate={{ width: `${lessonProgressPct}%` }}
-                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                      >
-                        <span
-                          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-2.5 h-2.5 group-hover/scrub:scale-125 transition-transform rounded-full bg-white shadow-[0_0_10px_rgba(255,91,34,0.95)] ring-2 ring-[#FF5B22]"
-                          aria-hidden="true"
-                        />
-                      </motion.div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2 text-zinc-200">
-                    <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-                      <button
-                        type="button"
-                        onClick={() => setIsPlaying((prev) => !prev)}
-                        aria-label={isPlaying ? current.title : t("lecteur.lancerVideo")}
-                        className="w-9 h-9 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-white hover:bg-white/10 hover:text-[#FF885C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
-                      >
-                        {isPlaying ? (
-                          <Pause className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                        ) : (
-                          <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleSelectLesson((activeIdx + 1) % lessons.length)
-                        }
-                        aria-label={nextLesson.title}
-                        className="w-9 h-9 sm:w-7 sm:h-7 rounded-lg inline-flex items-center justify-center text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
-                      >
-                        <SkipForward className="w-3.5 h-3.5" aria-hidden="true" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setIsMuted((prev) => !prev)}
-                        aria-label={
-                          isMuted
-                            ? t("hero.apercu.sonActif")
-                            : t("hero.apercu.sonCoupe")
-                        }
-                        aria-pressed={isMuted}
-                        className="hidden sm:inline-flex w-7 h-7 rounded-lg items-center justify-center text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
-                      >
-                        {isMuted ? (
-                          <VolumeX className="w-3.5 h-3.5 text-[#FF885C]" aria-hidden="true" />
-                        ) : (
-                          <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        )}
-                      </button>
-
-                      <span className="font-mono text-[11px] text-zinc-200 tabular-nums truncate">
-                        {formatSecondsToTime(currentElapsedSec)}{" "}
-                        <span className="text-zinc-300">/ {current.duration}</span>
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSpeedIdx((prev) => (prev + 1) % SPEEDS.length)
-                        }
-                        aria-label={`${t("hero.apercu.vitesseLecture")} ${SPEEDS[speedIdx]}`}
-                        className="min-h-[36px] sm:min-h-[30px] px-2.5 sm:px-2 py-1 rounded-md bg-white/10 hover:bg-white/18 border border-white/12 font-mono text-[10px] font-medium text-zinc-100 transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
-                      >
-                        {SPEEDS[speedIdx]}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setIsTheater((prev) => !prev)}
-                        aria-label={
-                          isTheater
-                            ? t("hero.apercu.afficherListe")
-                            : t("hero.apercu.modeCinema")
-                        }
-                        aria-pressed={isTheater}
-                        className="hidden md:inline-flex w-7 h-7 rounded-lg items-center justify-center text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
-                      >
-                        {isTheater ? (
-                          <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        ) : (
-                          <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Sélecteur lisible mobile (<md) */}
-              <div className="md:hidden grid grid-cols-1 gap-2">
-                {lessons.map((lesson, idx) => {
+              {/* Navigation compacte mobile (<lg) */}
+              <div className="lg:hidden grid grid-cols-3 border-b border-[var(--border-subtle)] bg-[var(--surface-well)]/55">
+                {stages.map((stage, idx) => {
                   const isActive = idx === activeIdx;
                   return (
                     <button
-                      key={lesson.id}
+                      key={stage.id}
                       type="button"
-                      onClick={() => handleSelectLesson(idx)}
+                      onClick={() => handleSelectStage(idx)}
                       aria-pressed={isActive}
-                      className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left border flex items-center justify-between gap-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                      className={`min-h-[48px] px-2 py-2.5 flex flex-col items-center justify-center gap-0.5 text-center border-r last:border-r-0 border-[var(--border-subtle)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
                         isActive
-                          ? "bg-[var(--surface-active)] border-[var(--home-orange-vivid)]/55 text-ice-white shadow-2xs"
-                          : "bg-[var(--surface-sidebar)] border-[var(--border-subtle)] text-slate-800 dark:text-zinc-300"
+                          ? "bg-[var(--surface-active)] text-ice-white"
+                          : "text-slate-700 dark:text-zinc-400 hover:bg-[var(--surface-glass)]"
                       }`}
                     >
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span
-                          className={`w-6 h-6 rounded-lg font-mono text-[11px] font-semibold inline-flex items-center justify-center shrink-0 tabular-nums ${
-                            isActive
-                              ? "bg-[var(--home-orange)] text-[var(--home-orange-fg)]"
-                              : "bg-white dark:bg-deep-navy border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300"
-                          }`}
-                        >
-                          {lesson.num}
-                        </span>
-                        <span className="text-xs font-medium truncate">
-                          {lesson.cleanTitle}
-                        </span>
-                      </div>
-                      <span className="font-mono text-[11px] font-semibold text-[var(--home-orange-light)] tabular-nums shrink-0">
-                        {lesson.duration}
+                      <span
+                        className={`font-mono text-[10px] font-semibold tabular-nums ${
+                          isActive
+                            ? "text-[var(--home-orange-light)]"
+                            : "text-slate-500 dark:text-zinc-500"
+                        }`}
+                      >
+                        {stage.num}
+                      </span>
+                      <span className="font-display font-semibold text-xs truncate max-w-full">
+                        {stage.pillarTitle}
                       </span>
                     </button>
                   );
                 })}
               </div>
 
-              {/* Pied du lecteur */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-[var(--border-subtle)] text-xs">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-700 dark:text-zinc-300 font-medium">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check
-                      className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                    <span>{t("bento.badgeCreole")}</span>
+              {/* Liste éditoriale desktop (lg+) */}
+              <div className="hidden lg:block divide-y divide-[var(--border-subtle)]">
+                {stages.map((stage, idx) => {
+                  const isActive = idx === activeIdx;
+                  return (
+                    <button
+                      key={stage.id}
+                      type="button"
+                      onClick={() => handleSelectStage(idx)}
+                      aria-pressed={isActive}
+                      className={`relative w-full text-left px-6 py-5 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
+                        isActive
+                          ? "bg-[var(--surface-active)]/65 dark:bg-white/[0.035]"
+                          : "hover:bg-[var(--surface-well)]/60 dark:hover:bg-white/[0.02]"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="hero-studio-rail-indicator"
+                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                          className="absolute left-0 top-0 bottom-0 w-[3px] bg-[var(--home-orange)]"
+                          aria-hidden="true"
+                        />
+                      )}
+
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-baseline gap-3.5 min-w-0">
+                          <span
+                            className={`font-mono text-sm font-semibold tabular-nums shrink-0 ${
+                              isActive
+                                ? "text-[var(--home-orange-light)]"
+                                : "text-slate-500 dark:text-zinc-500"
+                            }`}
+                          >
+                            {stage.num}
+                          </span>
+                          <div className="min-w-0">
+                            <p
+                              className={`font-display font-semibold text-base leading-snug ${
+                                isActive
+                                  ? "text-ice-white"
+                                  : "text-slate-700 dark:text-zinc-300"
+                              }`}
+                            >
+                              {stage.pillarTitle}
+                            </p>
+                            <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 mt-0.5 truncate">
+                              {stage.lessonTitle}
+                            </p>
+                            {isActive && (
+                              <p className="font-sans text-xs text-slate-700 dark:text-zinc-300 mt-2 leading-relaxed">
+                                {stage.pillarDesc}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums shrink-0 pt-0.5">
+                          {stage.duration}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="hidden lg:flex items-center justify-between gap-4 px-6 py-4 border-t border-[var(--border-subtle)] bg-[var(--surface-sidebar)]">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-slate-600 dark:text-zinc-400">
+                    {t("hero.apercu.progression")}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Check
-                      className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                    <span>{t("bento.badgeMobile")}</span>
-                  </span>
-                  <span className="hidden sm:inline-flex items-center gap-1.5">
-                    <Check
-                      className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                    <span>{t("bento.badgeRevoir")}</span>
+                  <span className="font-semibold text-[var(--home-orange-light)] tabular-nums">
+                    {courseOverallPct}%
                   </span>
                 </div>
+                <div className="grid grid-cols-3 gap-1" aria-hidden="true">
+                  {stages.map((stage, idx) => {
+                    const fill =
+                      idx < activeIdx
+                        ? 100
+                        : idx === activeIdx
+                          ? lessonProgressPct
+                          : 0;
+                    return (
+                      <div
+                        key={stage.id}
+                        className="h-1 rounded-full bg-[var(--track-muted)] overflow-hidden"
+                      >
+                        <div
+                          className="h-full rounded-full bg-[var(--home-orange)] transition-all duration-300"
+                          style={{ width: `${fill}%` }}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
 
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
-                  onClick={() =>
-                    handleSelectLesson((activeIdx + 1) % lessons.length)
-                  }
-                  className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] px-1 max-w-full font-mono text-[11px] font-semibold text-[var(--home-orange-light)] hover:underline cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+                  onClick={() => handleStep(-1)}
+                  aria-label={t("hero.studio.etapePrecedente")}
+                  className="w-10 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--deep-navy)] dark:bg-white/[0.04] text-slate-700 dark:text-zinc-300 hover:border-[var(--home-orange-vivid)]/60 hover:text-[var(--home-orange-light)] inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
                 >
-                  <span className="truncate">
-                    {nextLesson.num}. {nextLesson.cleanTitle}
-                  </span>
-                  <SkipForward className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleStep(1)}
+                  aria-label={t("hero.studio.etapeSuivante")}
+                  className="w-10 h-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--deep-navy)] dark:bg-white/[0.04] text-slate-700 dark:text-zinc-300 hover:border-[var(--home-orange-vivid)]/60 hover:text-[var(--home-orange-light)] inline-flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
           </div>
+
+          {/* Colonne droite : Scène studio dynamique */}
+          <div className="lg:col-span-7 relative p-4 sm:p-6 lg:p-8 bg-[var(--surface-well)]/55 dark:bg-[#090B10]/85 flex flex-col justify-between gap-5 overflow-hidden">
+            <div
+              className="absolute inset-0 pointer-events-none opacity-45 dark:opacity-25"
+              style={{
+                backgroundImage:
+                  "radial-gradient(var(--canvas-dots) 1px, transparent 1px)",
+                backgroundSize: "20px 20px",
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="absolute -top-24 -right-24 w-72 h-72 rounded-full pointer-events-none opacity-40 dark:opacity-55"
+              style={{
+                background:
+                  "radial-gradient(circle, var(--home-orange-glow-soft) 0%, transparent 70%)",
+              }}
+              aria-hidden="true"
+            />
+
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
+              <div className="min-w-0">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--home-orange-light)] font-semibold">
+                  {activeStage.num} · {activeStage.pillarTitle}
+                </p>
+                <p className="font-display font-semibold text-base sm:text-lg text-ice-white truncate mt-0.5">
+                  {activeStage.lessonTitle}
+                </p>
+              </div>
+
+              <span className="font-mono text-xs font-semibold text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
+                {activeStage.duration}
+              </span>
+            </div>
+
+            <div className="relative z-10 flex-1 flex items-center">
+              <AnimatePresence mode="wait">
+                {activeIdx === 0 && (
+                  <motion.div
+                    key="stage-0"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-5 items-stretch"
+                  >
+                    <div className="sm:col-span-6 rounded-2xl surface-contrast border border-white/[0.12] p-4 sm:p-5 flex flex-col justify-between gap-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#FF885C]">
+                          <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{t("bento.badgeMobile")}</span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSpeedIdx((prev) => (prev + 1) % SPEEDS.length)
+                          }
+                          aria-label={`${t("hero.apercu.vitesseLecture")} ${SPEEDS[speedIdx]}`}
+                          className="min-h-[34px] px-2.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] border border-white/12 font-mono text-[11px] font-semibold text-zinc-100 tabular-nums cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                        >
+                          {SPEEDS[speedIdx]}
+                        </button>
+                      </div>
+
+                      <div className="py-2 flex items-center gap-3.5">
+                        <button
+                          type="button"
+                          onClick={() => setIsPlaying((prev) => !prev)}
+                          aria-label={
+                            isPlaying
+                              ? activeStage.lessonTitle
+                              : t("lecteur.lancerVideo")
+                          }
+                          className="w-12 h-12 rounded-2xl bg-gradient-to-b from-[#FF7847] to-[#FF5B22] text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_rgba(255,91,34,0.45)] hover:brightness-105 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                        >
+                          {isPlaying ? (
+                            <Pause className="w-5 h-5 fill-current" aria-hidden="true" />
+                          ) : (
+                            <Play
+                              className="w-5 h-5 translate-x-0.5 fill-current"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </button>
+
+                        <div className="flex-1 min-w-0 space-y-2">
+                          <div className="flex items-end gap-1 h-6" aria-hidden="true">
+                            {AUDIO_BAR_HEIGHTS.map((heightPct, i) => (
+                              <motion.span
+                                key={i}
+                                className="flex-1 max-w-[6px] rounded-full bg-gradient-to-t from-[#FF5B22] to-[#FFA07A]"
+                                initial={false}
+                                animate={
+                                  isPlaying
+                                    ? {
+                                        height: [
+                                          `${Math.max(25, heightPct * 0.4)}%`,
+                                          `${heightPct}%`,
+                                          `${Math.max(30, heightPct * 0.55)}%`,
+                                        ],
+                                        opacity: [0.6, 1, 0.7],
+                                      }
+                                    : {
+                                        height: `${Math.max(24, heightPct * 0.35)}%`,
+                                        opacity: 0.45,
+                                      }
+                                }
+                                transition={
+                                  isPlaying
+                                    ? {
+                                        duration: 0.85 + (i % 3) * 0.14,
+                                        repeat: Infinity,
+                                        repeatType: "reverse",
+                                      }
+                                    : { duration: 0.2 }
+                                }
+                              />
+                            ))}
+                          </div>
+                          <p className="font-mono text-[10px] text-zinc-300 truncate">
+                            {t("bento.badgeCreole")} · 1080p HD
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div
+                          ref={scrubberRef}
+                          role="slider"
+                          tabIndex={0}
+                          aria-label={t("hero.apercu.progression")}
+                          aria-valuemin={0}
+                          aria-valuemax={activeStage.durationSec}
+                          aria-valuenow={currentElapsedSec}
+                          onClick={(e) => handleScrub(e.clientX)}
+                          onKeyDown={handleSliderKeyDown}
+                          className="py-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] rounded"
+                        >
+                          <div className="h-1.5 rounded-full bg-white/15 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-gradient-to-r from-[#FF5B22] to-[#FF9269] transition-all duration-200"
+                              style={{ width: `${lessonProgressPct}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between font-mono text-[11px] text-zinc-300 tabular-nums">
+                          <span>{formatSecondsToTime(currentElapsedSec)}</span>
+                          <span className="text-zinc-400">{activeStage.duration}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-6 rounded-2xl bg-[var(--deep-navy)] dark:bg-white/[0.04] border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col justify-between gap-4">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400">
+                            {t("hero.apercu.listeTitre")}
+                          </span>
+                          <span className="font-mono text-xs font-semibold text-[var(--home-orange-light)] tabular-nums">
+                            {lessonProgressPct}%
+                          </span>
+                        </div>
+
+                        <div className="divide-y divide-[var(--border-subtle)]">
+                          {stages.map((s, idx) => (
+                            <button
+                              key={s.id}
+                              type="button"
+                              onClick={() => handleSelectStage(idx)}
+                              className="w-full min-h-[40px] py-2 flex items-center justify-between gap-2 text-left group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+                            >
+                              <span className="flex items-center gap-2 min-w-0">
+                                <span
+                                  className={`font-mono text-[11px] font-semibold tabular-nums shrink-0 ${
+                                    idx === activeIdx
+                                      ? "text-[var(--home-orange-light)]"
+                                      : "text-slate-500 dark:text-zinc-500"
+                                  }`}
+                                >
+                                  {s.num}
+                                </span>
+                                <span
+                                  className={`text-xs truncate transition-colors ${
+                                    idx === activeIdx
+                                      ? "font-semibold text-ice-white"
+                                      : "text-slate-700 dark:text-zinc-300 group-hover:text-ice-white"
+                                  }`}
+                                >
+                                  {s.lessonTitle}
+                                </span>
+                              </span>
+                              <span className="font-mono text-[10px] text-slate-500 dark:text-zinc-400 tabular-nums shrink-0">
+                                {s.duration}
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs">
+                        <span className="font-medium text-slate-700 dark:text-zinc-300">
+                          {t("fonctionnalites.creole.titre")}
+                        </span>
+                        <span className="font-mono text-[11px] font-semibold text-[var(--home-orange-light)]">
+                          {t("bento.badgeCreole")}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeIdx === 1 && (
+                  <motion.div
+                    key="stage-1"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full rounded-2xl bg-[var(--deep-navy)] dark:bg-white/[0.04] border border-[var(--border-subtle)] p-4 sm:p-6 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--home-orange-light)] font-semibold flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{t("hero.studio.atelierTitre")}</span>
+                        </p>
+                        <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-zinc-300 mt-1">
+                          {t("hero.studio.atelierDesc")}
+                        </p>
+                      </div>
+                      <span className="font-display font-bold text-xl text-ice-white tabular-nums">
+                        {checklistPct}%
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5">
+                      {workshopTasks.map((taskLabel, tIdx) => {
+                        const isDone = Boolean(checkedTasks[tIdx]);
+                        return (
+                          <button
+                            key={taskLabel}
+                            type="button"
+                            onClick={() =>
+                              setCheckedTasks((prev) => toggleChecklistItem(prev, tIdx))
+                            }
+                            aria-pressed={isDone}
+                            className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                              isDone
+                                ? "bg-[var(--surface-active)]/70 border-[var(--home-orange-vivid)]/45 text-ice-white"
+                                : "bg-[var(--surface-well)]/60 dark:bg-white/[0.03] border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300 hover:border-[var(--border-strong)]"
+                            }`}
+                          >
+                            <span className="flex items-center gap-3 min-w-0">
+                              <span
+                                className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border transition-colors ${
+                                  isDone
+                                    ? "bg-[var(--home-orange)] border-[var(--home-orange)] text-[var(--home-orange-fg)]"
+                                    : "border-[var(--border-strong)] bg-transparent"
+                                }`}
+                                aria-hidden="true"
+                              >
+                                {isDone && <Check className="w-3.5 h-3.5" strokeWidth={2.6} />}
+                              </span>
+                              <span className="font-sans text-xs sm:text-sm font-medium truncate">
+                                {taskLabel}
+                              </span>
+                            </span>
+                            <span className="font-mono text-[10px] text-slate-500 dark:text-zinc-400 tabular-nums shrink-0">
+                              0{tIdx + 1}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="pt-1 space-y-1.5">
+                      <div className="h-1.5 w-full rounded-full bg-[var(--track-muted)] overflow-hidden">
+                        <motion.div
+                          className="h-full rounded-full bg-gradient-to-r from-[var(--home-orange)] to-[var(--home-orange-vivid)]"
+                          initial={false}
+                          animate={{ width: `${checklistPct}%` }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        />
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {activeIdx === 2 && (
+                  <motion.div
+                    key="stage-2"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-full space-y-4"
+                  >
+                    <div className="rounded-2xl surface-contrast border border-white/[0.12] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <span className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 inline-flex items-center justify-center shrink-0">
+                          <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-400 font-semibold">
+                            {t("paiement.methodeLocaleBadge")}
+                          </p>
+                          <p className="font-display font-semibold text-base text-white mt-0.5">
+                            {t("hero.studio.accesDebloque")}
+                          </p>
+                          <p className="font-sans text-xs text-zinc-300 mt-1">
+                            {t("paiement.uniquePaiement")}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#FF885C] shrink-0">
+                        <LockOpen className="w-4 h-4" aria-hidden="true" />
+                        <span>{t("bento.badgeAcces")}</span>
+                      </span>
+                    </div>
+
+                    <div className="rounded-2xl bg-[var(--deep-navy)] dark:bg-white/[0.04] border border-[var(--border-subtle)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="min-w-0 space-y-1">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--home-orange-light)] font-semibold">
+                          {t("fonctionnalites.progression.titre")}
+                        </p>
+                        <p className="font-sans text-sm font-semibold text-ice-white">
+                          {t("hero.studio.reprendre")}
+                        </p>
+                        <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400">
+                          3/3 {t("catalogue.lecons")} · {t("bento.badgeRevoir")}
+                        </p>
+                      </div>
+
+                      <Link
+                        href={localize("/formations")}
+                        className="min-h-[44px] px-4 py-2 rounded-xl bg-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+                      >
+                        <span>{t("hero.cta")}</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <div className="relative z-10 pt-3.5 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-700 dark:text-zinc-300 font-medium">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check
+                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  <span>{t("bento.badgeCreole")}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check
+                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                  <span>{t("bento.badgePaiement")}</span>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleStep(1)}
+                className="min-h-[36px] inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--home-orange-light)] hover:underline cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+              >
+                <span>{t("hero.studio.etapeSuivante")}</span>
+                <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

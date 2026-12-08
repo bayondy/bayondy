@@ -89,6 +89,19 @@
       "vitesseLecture": "Vitesse de lecture",
       "afficherListe": "Afficher la liste des leçons",
       "modeCinema": "Mode cinéma"
+    },
+    "studio": {
+      "etiquette": "Parcours interactif",
+      "dureeTotale": "55 min · 3 leçons",
+      "etapeSuivante": "Étape suivante",
+      "etapePrecedente": "Étape précédente",
+      "atelierTitre": "Atelier pratique",
+      "atelierDesc": "Appliquez chaque concept pas à pas, à votre rythme.",
+      "tache1": "Comprendre la méthode en créole",
+      "tache2": "Réaliser l'exercice guidé",
+      "tache3": "Valider votre premier projet",
+      "accesDebloque": "Accès immédiat activé",
+      "reprendre": "Reprise automatique là où vous étiez"
     }
   },
   "affirmation": {

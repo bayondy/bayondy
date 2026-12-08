@@ -89,6 +89,19 @@
       "vitesseLecture": "Playback speed",
       "afficherListe": "Show lesson list",
       "modeCinema": "Theater mode"
+    },
+    "studio": {
+      "etiquette": "Interactive track",
+      "dureeTotale": "55 min · 3 lessons",
+      "etapeSuivante": "Next step",
+      "etapePrecedente": "Previous step",
+      "atelierTitre": "Hands-on workshop",
+      "atelierDesc": "Apply each concept step by step, at your own pace.",
+      "tache1": "Grasp the method in Creole",
+      "tache2": "Complete the guided exercise",
+      "tache3": "Ship your first project",
+      "accesDebloque": "Instant access active",
+      "reprendre": "Auto-resume right where you stopped"
     }
   },
   "affirmation": {

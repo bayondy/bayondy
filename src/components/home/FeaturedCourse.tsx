@@ -1,10 +1,9 @@
 import React from "react";
-import { ArrowRight, BookOpen, Check } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Clock, Play } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routing";
 import { Button } from "@/components/ui/Button";
-import { PortalSymbol } from "@/components/ui/PortalSymbol";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
@@ -12,6 +11,27 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
     t("fonctionnalites.creole.titre", lang),
     t("catalogue.atoutMobile", lang),
     t("catalogue.atoutRythme", lang),
+  ];
+
+  const previewLessons = [
+    {
+      num: "01",
+      title: t("hero.apercu.lecon1", lang).replace(/^\d+\.\s*/, ""),
+      duration: t("hero.apercu.lecon1Duree", lang),
+      tag: t("etapes.aprann.titre", lang),
+    },
+    {
+      num: "02",
+      title: t("hero.apercu.lecon2", lang).replace(/^\d+\.\s*/, ""),
+      duration: t("hero.apercu.lecon2Duree", lang),
+      tag: t("etapes.kreye.titre", lang),
+    },
+    {
+      num: "03",
+      title: t("hero.apercu.lecon3", lang).replace(/^\d+\.\s*/, ""),
+      duration: t("hero.apercu.lecon3Duree", lang),
+      tag: t("etapes.avanse.titre", lang),
+    },
   ];
 
   return (
@@ -28,29 +48,34 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
             </h2>
           </div>
 
-          {/* Carte divisée 2 colonnes */}
-          <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 transition-all duration-300 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-stretch relative overflow-hidden">
-            {/* Colonne gauche : texte, bénéfices et CTA */}
-            <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-              <div>
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)] mb-3">
-                  <BookOpen className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]" aria-hidden="true" />
+          {/* Fiche éditoriale unifiée à filet central — zéro boîte noire vide imbriquée */}
+          <div className="rounded-3xl surface-glass border border-[var(--border-subtle)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-y lg:divide-y-0 divide-[var(--border-subtle)]">
+            {/* Colonne gauche : Présentation & action */}
+            <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-7">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)]">
+                  <BookOpen
+                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
+                    aria-hidden="true"
+                  />
                   <span>{t("catalogue.coursEnLangue.ht", lang)}</span>
-                </span>
-                <h3 className="font-display font-semibold text-2xl sm:text-3xl text-ice-white leading-snug mb-3 text-balance">
+                </div>
+
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-ice-white leading-snug text-balance">
                   {t("hero.apercu.titre", lang)}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-800 dark:text-zinc-200 leading-relaxed font-sans">
+
+                <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed font-sans">
                   {t("une.description", lang)}
                 </p>
               </div>
 
-              <div className="space-y-4">
-                <ul className="space-y-2.5 pt-4 border-t border-[var(--border-subtle)]">
+              <div className="space-y-6">
+                <ul className="space-y-2.5 pt-5 border-t border-[var(--border-subtle)]">
                   {highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-2.5 text-sm text-slate-800 dark:text-zinc-100 font-sans font-medium"
+                      className="flex items-center gap-2.5 text-sm text-ice-white font-sans font-medium"
                     >
                       <Check
                         className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
@@ -62,12 +87,12 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
                   ))}
                 </ul>
 
-                <div className="pt-2">
+                <div>
                   <Button
                     href={localizePath("/formations", lang)}
                     variant="principal"
                     accent="orange"
-                    className="w-full sm:w-auto min-h-[48px] pl-6 pr-2.5 py-2 justify-between sm:justify-center"
+                    className="w-full sm:w-auto pl-6 pr-2.5 py-2 justify-between sm:justify-center"
                   >
                     <span>{t("une.cta", lang)}</span>
                     <span
@@ -81,40 +106,60 @@ export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
               </div>
             </div>
 
-            {/* Colonne droite : Panneau visuel contraste obsidienne */}
-            <div className="lg:col-span-6 rounded-xl surface-contrast border border-white/10 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden min-h-[260px]">
-              <div
-                className="absolute inset-0 pointer-events-none opacity-65 group-hover:opacity-90 transition-opacity duration-500"
-                style={{
-                  background:
-                    "radial-gradient(circle at 82% 20%, rgba(255, 91, 34, 0.24) 0%, transparent 56%)",
-                }}
-                aria-hidden="true"
-              />
-              <div
-                className="absolute inset-0 pointer-events-none opacity-35"
-                style={{
-                  backgroundImage:
-                    "radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)",
-                  backgroundSize: "18px 18px",
-                }}
-                aria-hidden="true"
-              />
-
-              <div className="relative z-10 flex items-center justify-between">
-                <PortalSymbol size={48} accent="orange" />
-                <span className="font-mono text-xs font-medium text-[#FF885C] px-3 py-1 rounded-full bg-white/[0.06] border border-white/10">
+            {/* Colonne droite : Aperçu structuré du programme */}
+            <div className="lg:col-span-6 p-6 sm:p-10 bg-[var(--surface-well)]/45 dark:bg-white/[0.02] flex flex-col justify-between gap-6">
+              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-zinc-300">
+                  {t("hero.apercu.listeTitre", lang)}
+                </span>
+                <span className="font-mono text-xs font-semibold text-[var(--home-orange-light)]">
                   {t("bento.badgeCreole", lang)}
                 </span>
               </div>
 
-              <div className="relative z-10 mt-10 p-4 rounded-xl bg-white/[0.06] backdrop-blur-md border border-white/12 group-hover:-translate-y-1 group-hover:border-[#FF5B22]/45 transition-all duration-300">
-                <p className="font-display font-bold text-lg text-white">
-                  {t("hero.apercu.titre", lang)}
-                </p>
-                <p className="mt-1 text-xs text-zinc-300 font-sans">
-                  {t("affirmation.sousTexte", lang)}
-                </p>
+              <div className="divide-y divide-[var(--border-subtle)] flex-1 flex flex-col justify-center">
+                {previewLessons.map((lesson, idx) => (
+                  <div
+                    key={lesson.num}
+                    className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span
+                        className={`w-9 h-9 rounded-xl font-mono text-xs font-semibold inline-flex items-center justify-center shrink-0 ${
+                          idx === 0
+                            ? "bg-[var(--home-orange)] text-[var(--home-orange-fg)]"
+                            : "bg-[var(--deep-navy)] dark:bg-white/[0.05] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300"
+                        }`}
+                      >
+                        {idx === 0 ? (
+                          <Play className="w-3.5 h-3.5 translate-x-[1px] fill-current" aria-hidden="true" />
+                        ) : (
+                          lesson.num
+                        )}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-sans text-sm font-semibold text-ice-white truncate">
+                          {lesson.title}
+                        </p>
+                        <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 mt-0.5">
+                          {lesson.num} · {lesson.tag}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
+                      <Clock className="w-3 h-3 text-slate-500 dark:text-zinc-500" aria-hidden="true" />
+                      <span>{lesson.duration}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
+                <span>{t("affirmation.sousTexte", lang)}</span>
+                <span className="text-[var(--home-orange-light)] font-semibold">
+                  1080p HD
+                </span>
               </div>
             </div>
           </div>
