@@ -23,41 +23,34 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="border-t border-b border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
       {faqs.map((item, index) => {
         const isOpen = openIndex === index;
         const panelId = `faq-panel-${index}`;
         const buttonId = `faq-trigger-${index}`;
 
         return (
-          <div
-            key={index}
-            className={`rounded-xl surface-glass border transition-all duration-200 ${
-              isOpen
-                ? "border-[var(--home-orange-vivid)]/55 shadow-[var(--card-shadow-hover)]"
-                : "border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
-            }`}
-          >
+          <div key={index}>
             <button
               id={buttonId}
               type="button"
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left cursor-pointer select-none font-display font-semibold text-sm sm:text-base text-ice-white min-h-[52px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light hover:text-brand-light rounded-xl transition-colors"
+              className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer select-none font-display font-semibold text-base sm:text-lg text-ice-white min-h-[56px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] hover:text-[var(--home-orange-light)] transition-colors"
             >
-              <span className="pr-3 sm:pr-4">{item.q}</span>
+              <span className="pr-4">{item.q}</span>
               <motion.span
                 animate={{ rotate: isOpen ? 45 : 0 }}
-                transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200 border ${
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200 ${
                   isOpen
-                    ? "bg-[var(--surface-active)] border-[var(--home-orange-vivid)]/50 text-brand-light"
-                    : "bg-[var(--surface-well)] border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-zinc-200"
+                    ? "text-[var(--home-orange-light)]"
+                    : "text-slate-600 dark:text-zinc-400"
                 }`}
                 aria-hidden="true"
               >
-                <Plus className="w-4 h-4" strokeWidth={2.2} />
+                <Plus className="w-4 h-4" strokeWidth={2} />
               </motion.span>
             </button>
 
@@ -70,10 +63,10 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="px-4 sm:px-5 pb-4 pt-0.5 text-sm sm:text-base text-slate-700 dark:text-zinc-200 font-sans leading-relaxed pr-8 sm:pr-12">
+                  <div className="pb-5 text-sm sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
                     {item.a}
                   </div>
                 </motion.div>

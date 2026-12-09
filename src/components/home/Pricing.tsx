@@ -1,122 +1,68 @@
 import React from "react";
-import {
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  ShieldCheck,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routing";
-import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { MonCashMark } from "@/components/payment/MonCashPayButton";
 
 export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
-  const highlights = [
-    t("fonctionnalites.acces.titre", lang),
-    t("fonctionnalites.revoir.titre", lang),
-    t("fonctionnalites.mobile.titre", lang),
-  ];
-
   return (
-    <section className="w-full py-16 sm:py-28 bg-[var(--surface-band)] relative transition-colors duration-200">
-      <div className="section-hairline absolute top-0 inset-x-0 h-px" aria-hidden="true" />
+    <section className="w-full py-16 sm:py-24 bg-[var(--surface-band)] relative border-t border-[var(--border-subtle)] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Colonne gauche : Expression éditoriale ouverte directement sur le fond */}
-            <div className="lg:col-span-6 text-left space-y-6">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--home-orange-light)]">
-                <CreditCard
-                  className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
-                  aria-hidden="true"
-                />
-                <span>{t("tarifs.badge", lang)}</span>
-                <span aria-hidden="true">·</span>
-                <span>{t("bento.badgeCreole", lang)}</span>
-              </div>
+            <div className="lg:col-span-6 text-left space-y-5">
+              <p className="font-mono text-xs font-medium text-[var(--home-orange-light)]">
+                {t("tarifs.badge", lang)} · MonCash
+              </p>
 
-              <div className="space-y-4">
-                <h2 className="font-display font-bold text-3xl sm:text-5xl text-ice-white tracking-tight leading-[1.08] text-balance">
-                  {t("tarifs.titre", lang)}
-                </h2>
+              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-ice-white tracking-tight leading-[1.08] text-balance">
+                {t("tarifs.titre", lang)}
+              </h2>
 
-                <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-200 leading-relaxed font-sans max-w-xl">
-                  {t("tarifs.description", lang)}
-                </p>
-              </div>
+              <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed font-sans max-w-lg">
+                {t("tarifs.description", lang)}
+              </p>
 
-              <ul className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
-                {highlights.map((label) => (
-                  <li
-                    key={label}
-                    className="flex items-center gap-2.5 text-sm font-medium text-ice-white"
-                  >
-                    <Check
-                      className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
-                      strokeWidth={2.5}
-                      aria-hidden="true"
-                    />
-                    <span>{label}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
-                <Button
+              <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
+                <Link
                   href={localizePath("/inscription", lang)}
-                  variant="principal"
-                  accent="orange"
-                  className="pl-6 pr-2.5 py-2 w-full sm:w-auto justify-between sm:justify-center"
+                  className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
                 >
                   <span>{t("final.cta", lang)}</span>
-                  <span
-                    className="w-7 h-7 rounded-full bg-[var(--home-orange-fg)] text-[var(--home-orange)] inline-flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform duration-200"
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    strokeWidth={2.2}
                     aria-hidden="true"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />
-                  </span>
-                </Button>
+                  />
+                </Link>
 
-                <Button
+                <Link
                   href={localizePath("/formations", lang)}
-                  variant="secondaire"
-                  accent="orange"
-                  className="px-6 py-2.5 w-full sm:w-auto"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] py-2 font-sans text-sm font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
                 >
                   <span>{t("hero.cta", lang)}</span>
-                </Button>
+                </Link>
               </div>
             </div>
 
-            {/* Colonne droite : Registre de paiement net à filets fins (un seul niveau d'élévation) */}
-            <div className="lg:col-span-6 rounded-3xl surface-glass border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] overflow-hidden">
-              <div className="px-6 py-4 flex items-center justify-between gap-3 bg-[var(--surface-well)]/45 dark:bg-white/[0.02]">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-zinc-200">
+            <div className="lg:col-span-6 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+              <div className="px-5 sm:px-6 py-3.5 bg-[var(--surface-well)]/60">
+                <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-400">
                   {t("tarifs.moyensTitre", lang)}
                 </span>
-                <ShieldCheck
-                  className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
               </div>
 
-              {/* MonCash — Disponible */}
-              <div className="p-6 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-4 min-w-0">
-                  <MonCashMark
-                    size="sm"
-                    className="shadow-[0_4px_12px_-4px_rgba(214,0,42,0.4)] shrink-0"
-                  />
+              <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <MonCashMark size="sm" className="shrink-0" />
                   <div className="min-w-0">
                     <p className="font-display font-semibold text-base text-ice-white">
                       MonCash
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-zinc-300 truncate mt-0.5">
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate mt-0.5">
                       {t("fonctionnalites.acces.titre", lang)}
                     </p>
                   </div>
@@ -128,17 +74,16 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 </span>
               </div>
 
-              {/* NatCash — À venir */}
-              <div className="p-6 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-4 min-w-0">
-                  <span className="w-10 h-10 rounded-xl bg-[var(--surface-well)] dark:bg-white/[0.05] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300 flex items-center justify-center shrink-0">
+              <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="w-10 h-10 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-600 dark:text-zinc-400 flex items-center justify-center shrink-0">
                     <Clock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="font-display font-semibold text-base text-ice-white">
                       NatCash
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-700 dark:text-zinc-300 truncate mt-0.5">
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate mt-0.5">
                       {t("bento.badgePaiement", lang)}
                     </p>
                   </div>
@@ -149,12 +94,9 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 </span>
               </div>
 
-              {/* Garanties claires */}
-              <div className="px-6 py-4 bg-[var(--surface-well)]/35 dark:bg-white/[0.015] space-y-1">
-                <p className="font-sans text-xs sm:text-sm font-semibold text-ice-white">
-                  {t("paiement.uniquePaiement", lang)}
-                </p>
+              <div className="px-5 sm:px-6 py-4 bg-[var(--surface-well)]/40">
                 <p className="font-sans text-xs text-slate-700 dark:text-zinc-300">
+                  {t("paiement.uniquePaiement", lang)} ·{" "}
                   {t("paiement.garantieSecurite", lang)}
                 </p>
               </div>

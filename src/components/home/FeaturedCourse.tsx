@@ -1,165 +1,236 @@
 import React from "react";
-import { ArrowRight, BookOpen, Check, Clock, Play } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routing";
-import { Button } from "@/components/ui/Button";
+import { getPublishedCourses } from "@/lib/courses/queries";
+import { extractCourseExcerpt } from "@/lib/courses/description";
+import { formatDuration } from "@/lib/courses/format";
+import { PriceTag } from "@/components/course/PriceTag";
+import { CoverImage } from "@/components/ui/CoverImage";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
-  const highlights = [
-    t("fonctionnalites.creole.titre", lang),
-    t("catalogue.atoutMobile", lang),
-    t("catalogue.atoutRythme", lang),
-  ];
+export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
+  const courses = await getPublishedCourses();
+  const course = courses[0] ?? null;
+
+  if (course) {
+    const levelLabel = course.level
+      ? t(`catalogue.niveaux.${course.level}`, lang)
+      : "";
+    const languageLabel = course.language
+      ? t(`catalogue.coursEnLangue.${course.language}`, lang)
+      : "";
+    const durationText = formatDuration(course.durationMinutes);
+    const lessonsLabel =
+      course.lessonsCount > 0
+        ? `${course.lessonsCount} ${
+            course.lessonsCount > 1
+              ? t("catalogue.lecons", lang)
+              : t("catalogue.leconSingulier", lang)
+          }`
+        : "";
+    const metaParts = [levelLabel, languageLabel, lessonsLabel, durationText].filter(
+      Boolean
+    );
+
+    const excerpt = extractCourseExcerpt(
+      course.shortDescription,
+      course.description,
+      170
+    );
+
+    const firstLessons = (Array.isArray(course.syllabus) ? course.syllabus : [])
+      .flatMap((mod) =>
+        (Array.isArray(mod.lessons) ? mod.lessons : []).map((lesson) => ({
+          title: lesson.title,
+          moduleTitle: mod.title,
+        }))
+      )
+      .slice(0, 3);
+
+    const courseHref = localizePath(`/formations/${course.slug}`, lang);
+
+    return (
+      <section className="w-full py-16 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-5">
+                <Link
+                  href={courseHref}
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="block rounded-2xl overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--home-orange-vivid)]/50 transition-colors"
+                >
+                  <CoverImage
+                    src={course.coverUrl}
+                    alt={
+                      course.coverUrl
+                        ? `${t("catalogue.couvertureAlt", lang)} ${course.title}`
+                        : ""
+                    }
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    accent="orange"
+                    symbolSize={48}
+                  />
+                </Link>
+              </div>
+
+              <div className="lg:col-span-7 space-y-6">
+                <div className="space-y-3">
+                  {metaParts.length > 0 && (
+                    <p className="font-mono text-xs text-[var(--home-orange-light)] font-medium">
+                      {metaParts.join(" · ")}
+                    </p>
+                  )}
+
+                  <h2 className="font-display font-bold text-3xl sm:text-4xl text-ice-white tracking-tight leading-[1.1] text-balance">
+                    <Link
+                      href={courseHref}
+                      className="hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+                    >
+                      {course.title}
+                    </Link>
+                  </h2>
+
+                  {excerpt && (
+                    <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
+                      {excerpt}
+                    </p>
+                  )}
+                </div>
+
+                {firstLessons.length > 0 && (
+                  <div className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                    {firstLessons.map((lesson, idx) => (
+                      <div
+                        key={`${lesson.title}-${idx}`}
+                        className="py-3.5 flex items-baseline justify-between gap-4"
+                      >
+                        <div className="flex items-baseline gap-3 min-w-0">
+                          <span className="font-mono text-xs font-semibold tabular-nums text-[var(--home-orange-light)] shrink-0">
+                            0{idx + 1}
+                          </span>
+                          <p className="font-sans text-sm font-medium text-ice-white truncate">
+                            {lesson.title}
+                          </p>
+                        </div>
+                        {lesson.moduleTitle && (
+                          <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate shrink-0 max-w-[160px]">
+                            {lesson.moduleTitle}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                  <PriceTag
+                    priceUSD={course.priceUSD}
+                    priceHTG={course.priceHTG}
+                    size="sm"
+                    lang={lang}
+                  />
+
+                  <Link
+                    href={courseHref}
+                    className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                  >
+                    <span>{t("catalogue.gadeFormasyon", lang)}</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
 
   const previewLessons = [
     {
       num: "01",
       title: t("hero.apercu.lecon1", lang).replace(/^\d+\.\s*/, ""),
       duration: t("hero.apercu.lecon1Duree", lang),
-      tag: t("etapes.aprann.titre", lang),
     },
     {
       num: "02",
       title: t("hero.apercu.lecon2", lang).replace(/^\d+\.\s*/, ""),
       duration: t("hero.apercu.lecon2Duree", lang),
-      tag: t("etapes.kreye.titre", lang),
     },
     {
       num: "03",
       title: t("hero.apercu.lecon3", lang).replace(/^\d+\.\s*/, ""),
       duration: t("hero.apercu.lecon3Duree", lang),
-      tag: t("etapes.avanse.titre", lang),
     },
   ];
 
   return (
-    <section className="w-full py-16 sm:py-28 bg-transparent relative transition-colors duration-200">
-      <div className="section-hairline absolute top-0 inset-x-0 h-px" aria-hidden="true" />
+    <section className="w-full py-16 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-3 sm:mb-4">
-              {t("une.badge", lang)}
-            </p>
-            <h2 className="font-display font-bold text-3xl sm:text-5xl text-ice-white tracking-tight leading-[1.08] text-balance">
-              {t("une.titre", lang)}
-            </h2>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+            <div className="lg:col-span-6 space-y-5">
+              <p className="font-mono text-xs font-medium text-[var(--home-orange-light)]">
+                {t("une.badge", lang)} · {t("catalogue.coursEnLangue.ht", lang)}
+              </p>
 
-          {/* Fiche éditoriale unifiée à filet central — zéro boîte noire vide imbriquée */}
-          <div className="rounded-3xl surface-glass border border-[var(--border-subtle)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 lg:divide-x divide-y lg:divide-y-0 divide-[var(--border-subtle)]">
-            {/* Colonne gauche : Présentation & action */}
-            <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between gap-7">
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)]">
-                  <BookOpen
-                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)]"
+              <h2 className="font-display font-bold text-3xl sm:text-4xl text-ice-white tracking-tight leading-[1.1] text-balance">
+                {t("une.titre", lang)}
+              </h2>
+
+              <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed font-sans max-w-xl">
+                {t("une.description", lang)}
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  href={localizePath("/formations", lang)}
+                  className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                >
+                  <span>{t("une.cta", lang)}</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    strokeWidth={2.2}
                     aria-hidden="true"
                   />
-                  <span>{t("catalogue.coursEnLangue.ht", lang)}</span>
-                </div>
-
-                <h3 className="font-display font-bold text-2xl sm:text-3xl text-ice-white leading-snug text-balance">
-                  {t("hero.apercu.titre", lang)}
-                </h3>
-
-                <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed font-sans">
-                  {t("une.description", lang)}
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <ul className="space-y-2.5 pt-5 border-t border-[var(--border-subtle)]">
-                  {highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2.5 text-sm text-ice-white font-sans font-medium"
-                    >
-                      <Check
-                        className="w-4 h-4 text-[var(--home-orange-light)] dark:text-[var(--home-orange-vivid)] shrink-0"
-                        strokeWidth={2.5}
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div>
-                  <Button
-                    href={localizePath("/formations", lang)}
-                    variant="principal"
-                    accent="orange"
-                    className="w-full sm:w-auto pl-6 pr-2.5 py-2 justify-between sm:justify-center"
-                  >
-                    <span>{t("une.cta", lang)}</span>
-                    <span
-                      className="w-7 h-7 rounded-full bg-[var(--home-orange-fg)] text-[var(--home-orange)] inline-flex items-center justify-center shrink-0 group-hover:translate-x-0.5 transition-transform duration-200"
-                      aria-hidden="true"
-                    >
-                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.4} />
-                    </span>
-                  </Button>
-                </div>
+                </Link>
               </div>
             </div>
 
-            {/* Colonne droite : Aperçu structuré du programme */}
-            <div className="lg:col-span-6 p-6 sm:p-10 bg-[var(--surface-well)]/45 dark:bg-white/[0.02] flex flex-col justify-between gap-6">
-              <div className="flex items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-zinc-300">
-                  {t("hero.apercu.listeTitre", lang)}
-                </span>
-                <span className="font-mono text-xs font-semibold text-[var(--home-orange-light)]">
-                  {t("bento.badgeCreole", lang)}
-                </span>
+            <div className="lg:col-span-6">
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)] font-mono text-xs text-slate-600 dark:text-zinc-400">
+                <span>{t("hero.apercu.listeTitre", lang)}</span>
+                <span>1080p HD</span>
               </div>
 
-              <div className="divide-y divide-[var(--border-subtle)] flex-1 flex flex-col justify-center">
-                {previewLessons.map((lesson, idx) => (
+              <div className="divide-y divide-[var(--border-subtle)] border-b border-[var(--border-subtle)]">
+                {previewLessons.map((lesson) => (
                   <div
                     key={lesson.num}
-                    className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
+                    className="py-4 flex items-baseline justify-between gap-4"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <span
-                        className={`w-9 h-9 rounded-xl font-mono text-xs font-semibold inline-flex items-center justify-center shrink-0 ${
-                          idx === 0
-                            ? "bg-[var(--home-orange)] text-[var(--home-orange-fg)]"
-                            : "bg-[var(--deep-navy)] dark:bg-white/[0.05] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-300"
-                        }`}
-                      >
-                        {idx === 0 ? (
-                          <Play className="w-3.5 h-3.5 translate-x-[1px] fill-current" aria-hidden="true" />
-                        ) : (
-                          lesson.num
-                        )}
+                    <div className="flex items-baseline gap-3.5 min-w-0">
+                      <span className="font-mono text-xs font-semibold tabular-nums text-[var(--home-orange-light)] shrink-0">
+                        {lesson.num}
                       </span>
-                      <div className="min-w-0">
-                        <p className="font-sans text-sm font-semibold text-ice-white truncate">
-                          {lesson.title}
-                        </p>
-                        <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 mt-0.5">
-                          {lesson.num} · {lesson.tag}
-                        </p>
-                      </div>
+                      <p className="font-sans text-sm sm:text-base font-medium text-ice-white truncate">
+                        {lesson.title}
+                      </p>
                     </div>
-
-                    <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums shrink-0">
-                      <Clock className="w-3 h-3 text-slate-500 dark:text-zinc-500" aria-hidden="true" />
-                      <span>{lesson.duration}</span>
+                    <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums shrink-0">
+                      {lesson.duration}
                     </span>
                   </div>
                 ))}
-              </div>
-
-              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
-                <span>{t("affirmation.sousTexte", lang)}</span>
-                <span className="text-[var(--home-orange-light)] font-semibold">
-                  1080p HD
-                </span>
               </div>
             </div>
           </div>

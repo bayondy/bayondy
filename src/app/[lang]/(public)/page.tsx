@@ -1,11 +1,9 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
-import { Affirmation } from "@/components/home/Affirmation";
 import { Features } from "@/components/home/Features";
-import { HowItWorks } from "@/components/home/HowItWorks";
 import { FeaturedCourse } from "@/components/home/FeaturedCourse";
 import { Pricing } from "@/components/home/Pricing";
 import { Faq } from "@/components/home/Faq";
@@ -67,36 +65,20 @@ export default async function HomePage({ params }: PageProps) {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* 1. Navbar fine */}
+
       <Navbar />
 
       <main className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">
-        {/* 2. Hero centré avec symbole B-Portail & mockup vidéo */}
         <Hero lang={lang} />
-
-        {/* 3. Phrase d'affirmation cinématique */}
-        <Affirmation lang={lang} />
-
-        {/* 4. Grille bento "Tout ce dont tu as besoin" */}
         <Features lang={lang} />
-
-        {/* 5. Section "Kijan l mache" avec ligne lumineuse */}
-        <HowItWorks lang={lang} />
-
-        {/* 6. Formation à la une */}
-        <FeaturedCourse lang={lang} />
-
-        {/* 7. Tarifs */}
+        <Suspense fallback={null}>
+          <FeaturedCourse lang={lang} />
+        </Suspense>
         <Pricing lang={lang} />
-
-        {/* 8. FAQ avec "+" rotatif */}
         <Faq lang={lang} />
-
-        {/* 9. Appel final avec fond de lignes ondulées */}
         <FinalCta lang={lang} />
       </main>
 
-      {/* 10. Footer avec colonnes et mot BAYONDY géant */}
       <Footer />
     </div>
   );
