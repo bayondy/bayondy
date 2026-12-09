@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import heroStudioImage from "@/assets/images/hero_bayondy_academy_1796722039712.jpg";
 
@@ -50,7 +51,7 @@ export function HeroPreview() {
   return (
     <div
       data-testid="hero-studio-showcase"
-      className="animate-hero-4 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--deep-navy)] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]"
+      className="group animate-hero-4 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--deep-navy)] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] transition-shadow duration-300"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#12151C]">
         <Image
@@ -59,31 +60,41 @@ export function HeroPreview() {
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover object-center"
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
 
         <div
-          className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#090A0E]/92 via-[#090A0E]/45 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#090A0E]/92 via-[#090A0E]/48 to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-left">
-          <div className="flex items-center justify-between gap-3 font-mono text-[11px] font-semibold">
-            <span className="text-[#FF8C61]">
-              {activeStage.num} · {activeStage.pillarTitle}
-            </span>
-            <span className="text-zinc-200 tabular-nums">
-              {activeStage.duration}
-            </span>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeStage.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <div className="flex items-center justify-between gap-3 font-mono text-[11px] font-semibold">
+                <span className="text-[#FF8C61] tabular-nums">
+                  {activeStage.num} · {activeStage.pillarTitle}
+                </span>
+                <span className="text-zinc-200 tabular-nums">
+                  {activeStage.duration}
+                </span>
+              </div>
 
-          <p className="mt-1 font-display font-semibold text-base sm:text-lg text-white leading-snug">
-            {activeStage.lessonTitle}
-          </p>
+              <p className="mt-1 font-display font-semibold text-base sm:text-lg text-white leading-snug">
+                {activeStage.lessonTitle}
+              </p>
 
-          <p className="mt-1 text-xs sm:text-[13px] text-zinc-200/90 font-sans line-clamp-1">
-            {activeStage.pillarDesc}
-          </p>
+              <p className="mt-1 text-xs sm:text-[13px] text-zinc-200/90 font-sans line-clamp-1">
+                {activeStage.pillarDesc}
+              </p>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
@@ -100,14 +111,16 @@ export function HeroPreview() {
               type="button"
               onClick={() => setActiveIdx(idx)}
               aria-pressed={isActive}
-              className={`relative min-h-[52px] px-3 py-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
+              className={`relative min-h-[54px] px-3 py-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
                 isActive
                   ? "bg-[var(--surface-well)] text-ice-white"
                   : "text-slate-600 dark:text-zinc-400 hover:bg-[var(--surface-well)]/50 hover:text-ice-white"
               }`}
             >
               {isActive && (
-                <span
+                <motion.span
+                  layoutId="hero-stage-top-bar"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   className="absolute inset-x-0 top-0 h-[2px] bg-[var(--home-orange)]"
                   aria-hidden="true"
                 />

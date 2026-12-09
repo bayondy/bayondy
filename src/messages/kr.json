@@ -9,7 +9,8 @@
     "menu": "Meni",
     "fermer": "Fèmen",
     "profil": "Pwofil",
-    "apropos": "Konsènan"
+    "apropos": "Konsènan",
+    "contact": "Kontak"
   },
   "theme": {
     "label": "Tèm",
@@ -119,7 +120,9 @@
     "badgeAcces": "Otomatik",
     "badgeProgression": "Swivi",
     "badgeRevoir": "San limit",
-    "progressionCent": "100%"
+    "progressionCent": "100%",
+    "titrePrimary": "Tout sa w bezwen",
+    "titreMuted": "pou w avanse pi vit."
   },
   "etapes": {
     "titreSection": "Kijan l mache",
@@ -170,7 +173,9 @@
     "badge": "Fòmasyon k ap vini",
     "titre": "Premye fòmasyon an ap vini talè",
     "description": "N ap prepare premye kou a avèk anpil swen. Rete konekte pou w ka pami premye moun ki pral kòmanse.",
-    "cta": "Gade fòmasyon yo"
+    "cta": "Gade fòmasyon yo",
+    "sectionTitrePrimary": "Yon fòmasyon klè,",
+    "sectionTitreMuted": "pare sou telefòn ou."
   },
   "tarifs": {
     "titreSection": "Tarif klè e senp",
@@ -180,7 +185,9 @@
     "moyensTitre": "Mwayen peman aksepte :",
     "moyens": "MonCash, NatCash",
     "statutDisponible": "Disponib",
-    "statutAvenir": "Ap vini talè"
+    "statutAvenir": "Ap vini talè",
+    "titrePrimary": "Peman senp ak dirèk",
+    "titreMuted": "san frè kache."
   },
   "faq": {
     "titreSection": "Kesyon moun poze souvan",
@@ -194,7 +201,9 @@
     "q4": "Nan ki lang fòmasyon yo ye ?",
     "r4": "Tout fòmasyon yo fèt nan lang kreyòl ayisyen pou tout moun ka byen konprann.",
     "q5": "Kijan m ka jwenn èd si m gen yon pwoblèm ?",
-    "r5": "Ou ka kontakte sipò a nenpòt ki lè atravè paj kontak la oswa adrès sipò nou an."
+    "r5": "Ou ka kontakte sipò a nenpòt ki lè atravè paj kontak la oswa adrès sipò nou an.",
+    "titrePrimary": "Repons klè",
+    "titreMuted": "sou kesyon enpòtan yo."
   },
   "final": {
     "badge": "Kòmanse jodi a",
@@ -212,7 +221,8 @@
       "conditions": "Kondisyon itilizasyon",
       "confidentialite": "Politik konfidansyalite",
       "formations": "Fòmasyon yo",
-      "apropos": "Konsènan"
+      "apropos": "Konsènan",
+      "contact": "Kontak"
     },
     "reseauxTitre": "Rezo sosyal",
     "reseaux": {
@@ -415,7 +425,17 @@
     "inclus4": "Yon sèl peman ak MonCash",
     "navigationRapide": "Apèsi ak pwogram",
     "roadmapBadge": "Disponib talè",
-    "parcoursFormat": "Fòma mobil · Videyo pratik"
+    "parcoursFormat": "Fòma mobil · Videyo pratik",
+    "accueilFil": "Akèy",
+    "poserQuestion": "Poze yon kesyon",
+    "aideContactBouton": "Kontakte nou",
+    "sectionInclusEyebrow": "Enkli",
+    "sectionProgrammeEyebrow": "Pwogram",
+    "sectionAProposEyebrow": "Prezantasyon",
+    "sectionPaiementEyebrow": "Peman",
+    "sectionSimilairesEyebrow": "Kontinye",
+    "similairesTitre": "Lòt fòmasyon",
+    "similairesTitreMuted": "pou dekouvri."
   },
   "erreur404": {
     "badge": "Erè 404",
@@ -934,5 +954,91 @@
     "profilWhatsappNum": "+509 3813 3150",
     "profilWhatsappDesc": "Ekri Bayondy Edouard dirèkteman pou yon pwojè web oswa kesyon.",
     "profilWhatsappAction": "Ekri sou WhatsApp"
+  },
+  "marquee": {
+    "ariaLabel": "Avantaj Bayondy Akademi",
+    "item1": "100% an kreyòl ayisyen",
+    "item2": "Videyo HD sou telefòn",
+    "item3": "Peman lokal MonCash",
+    "item4": "Aksè tousuit pou tout tan",
+    "item5": "Swivi otomatik",
+    "item6": "Pratik etap pa etap"
+  },
+  "contact": {
+    "metaTitre": "Kontak",
+    "metaDescription": "Kontakte Bayondy Akademi sou WhatsApp (+509 3813 3150) oswa nan fòmilè anliy lan pou tout kesyon sou fòmasyon ak peman MonCash.",
+    "badge": "Asistans & Enfòmasyon",
+    "titreLigne1": "Ann pale de",
+    "titreLigne2Prefix": "pwochen ",
+    "titreLigne2Accent": "pwojè w la.",
+    "sousTitre": "Ou gen yon kesyon sou yon fòmasyon, peman MonCash oswa kont ou ? Ekri nou dirèkteman sou WhatsApp oswa ranpli fòmilè a.",
+    "ctaWhatsapp": "Ekri sou WhatsApp",
+    "ctaFormulaire": "Voye yon mesaj",
+    "metaEnLigne": "100% anliy",
+    "apercuTitre": "Sipò dirèk",
+    "apercuBadge": "WhatsApp & Anliy",
+    "apercuOnglet1": "Peman MonCash",
+    "apercuOnglet2": "Mobil",
+    "apercuQ1": "Konbyen tan sa pran pou m jwenn aksè apre m fin peye ak MonCash ?",
+    "apercuR1": "Aksè leson yo debloke otomatikman kou MonCash fin konfime tranzaksyon w lan.",
+    "apercuQ2": "Èske videyo yo mache byen sou telefòn ?",
+    "apercuR2": "Wi, tout fòmasyon yo optimize pou smartphone ak swivi pwogrè otomatik.",
+    "canauxEyebrow": "Mwayen",
+    "canauxTitrePrimary": "Chwazi kijan",
+    "canauxTitreMuted": "pou kontakte nou.",
+    "canal1Titre": "WhatsApp Dirèk",
+    "canal1Desc": "Pale dirèkteman ak Bayondy Akademi pou jwenn repons rapid sou enskripsyon oswa kou yo.",
+    "canal1Action": "Louvri WhatsApp",
+    "canal2Titre": "Mesaj anliy",
+    "canal2Desc": "Ekri demann ou an an detay nan fòmilè sekirize a selon kategori kesyon w lan.",
+    "canal2Action": "Ranpli fòmilè a",
+    "canal3Titre": "Telefòn & Kominote",
+    "canal3Desc": "Rele dirèkteman oswa antre nan gwoup kominote WhatsApp Bayondy Akademi.",
+    "canal3Communaute": "Kominote",
+    "formulaireEyebrow": "Mesaj",
+    "formulaireTitrePrimary": "Voye nou",
+    "formulaireTitreMuted": "yon mesaj.",
+    "formulaireSousTitre": "Chwazi yon sijè epi mete imèl ou pou nou ka reponn ou byen vit.",
+    "champCategorie": "Sijè demann ou an",
+    "sujets": {
+      "formation": "Fòmasyon",
+      "paiement": "Peman MonCash",
+      "inscription": "Kont & Aksè",
+      "autre": "Lòt"
+    },
+    "champNom": "Non konplè *",
+    "champNomPlaceholder": "Egzanp: Jean Baptiste",
+    "champEmail": "Adrès imèl *",
+    "champEmailPlaceholder": "oumenm@egzanp.com",
+    "champSujet": "Objè (opsyonèl)",
+    "champSujetPlaceholder": "Rezime kesyon w lan an kèk mo",
+    "champMessage": "Mesaj ou *",
+    "champMessagePlaceholder": "Eksplike nou kijan nou ka ede w...",
+    "noteConfidentialite": "Enfòmasyon w yo ap sèvi sèlman pou reponn demann ou an.",
+    "boutonEnvoyer": "Voye mesaj la",
+    "boutonEnvoiEnCours": "N ap voye...",
+    "succesTitre": "Mesaj la ale !",
+    "succesDesc": "Mèsi pou mesaj ou a. Nou byen resevwa demann ou an.",
+    "boutonAutreMessage": "Voye yon lòt mesaj",
+    "infosTitre": "Enfòmasyon",
+    "lieuLabel": "Kote n ye",
+    "lieuValeur": "Ayiti · 100% anliy",
+    "horairesLabel": "Orè sipò",
+    "horairesValeur": "Len – Sam · 8h00 – 19h00",
+    "telephoneLabel": "WhatsApp / Tel",
+    "finalBadge": "Repons rapid",
+    "finalTitre": "Ou bezwen yon repons tousuit sou WhatsApp ?",
+    "finalDesc": "Ekri nou dirèkteman sou WhatsApp oswa dekouvri fòmasyon an kreyòl ayisyen yo.",
+    "erreurs": {
+      "nomRequis": "Tanpri antre non w (omwen 2 karaktè).",
+      "nomLong": "Non an pa kapab depase 100 karaktè.",
+      "emailInvalide": "Tanpri antre yon adrès imèl ki valid.",
+      "sujetLong": "Objè a pa kapab depase 160 karaktè.",
+      "messageCourt": "Mesaj ou a dwe gen omwen 10 karaktè.",
+      "messageLong": "Mesaj la pa kapab depase 2000 karaktè.",
+      "tropDeMessages": "Ou voye twòp mesaj yon sèl kou. Tanpri tann yon ti moman anvan w reye.",
+      "serviceNonConfigure": "Fòmilè anliy lan poko aktive sou sèvè sa a. Ekri nou dirèkteman sou WhatsApp oswa rele :",
+      "generique": "Nou pa t kapab voye mesaj la kounye a. Eseye kontakte nou sou WhatsApp."
+    }
   }
 }

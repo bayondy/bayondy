@@ -3,11 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowDown,
+  ArrowRight,
   BarChart3,
   CheckCircle2,
   ChevronRight,
   Clock,
   Languages,
+  MessageCircle,
   PlayCircle,
   ShieldCheck,
   Smartphone,
@@ -16,7 +18,9 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CourseFilters } from "@/components/course/CourseFilters";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
-import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { HeroUnderlineWord } from "@/components/ui/HeroUnderlineWord";
+import { MonCashMark } from "@/components/payment/MonCashPayButton";
 import { getPublishedCourses } from "@/lib/courses/queries";
 import { computeCatalogStats } from "@/lib/courses/catalog";
 import { t } from "@/lib/i18n";
@@ -24,6 +28,8 @@ import type { AppLang } from "@/lib/i18n/config";
 import { buildLocalizedMetadata, resolvePageLang } from "@/lib/i18n/metadata";
 import { localizePath } from "@/lib/i18n/routing";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
+
+const WHATSAPP_URL = "https://wa.me/50938133150";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -46,12 +52,12 @@ export async function generateMetadata({
 function CatalogSkeleton() {
   return (
     <div className="space-y-8 animate-pulse" aria-busy="true">
-      <div className="h-16 rounded-2xl surface-glass border border-[var(--border-subtle)]" />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div className="h-44 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)]" />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
         {[0, 1, 2].map((i) => (
           <div
             key={i}
-            className="h-80 rounded-2xl surface-glass border border-[var(--border-subtle)]"
+            className="h-80 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)]"
           />
         ))}
       </div>
@@ -63,6 +69,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
   const courses = await getPublishedCourses();
   const { totalCourses, totalModules, totalLessons } = computeCatalogStats(courses);
   const faqHref = localizePath("/faq", lang);
+  const contactHref = localizePath("/contact", lang);
   const siteUrl = getSiteUrl();
   const catalogUrl = `${siteUrl}${localizePath("/formations", lang)}`;
   const homeUrl = `${siteUrl}${localizePath("/", lang)}`;
@@ -128,10 +135,11 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* 1. En-tête du catalogue avec lueur pleine largeur BAYONDY */}
-      <section className="relative w-full pt-8 pb-5 sm:pt-14 sm:pb-9 overflow-hidden bg-transparent transition-colors duration-200">
+
+      {/* 1. Split Hero Éditorial du Catalogue */}
+      <section className="relative w-full pt-8 pb-8 sm:pt-14 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
         <div
-          className="absolute inset-x-0 top-0 h-[440px] pointer-events-none opacity-45 dark:opacity-100"
+          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-45 dark:opacity-90"
           style={{
             background:
               "radial-gradient(ellipse 65% 55% at 50% 0%, var(--brand-glow) 0%, var(--brand-glow-soft) 48%, transparent 78%)",
@@ -139,179 +147,199 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-6">
-          <p className="animate-hero-1 font-mono text-xs uppercase tracking-[0.18em] text-brand-light font-semibold">
-            {t("catalogue.badge", lang)}
-          </p>
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
+              <p className="animate-hero-1 font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[var(--home-orange-light)] font-semibold">
+                {SITE_NAME} · {t("catalogue.badge", lang)}
+              </p>
 
-          <h1 className="animate-hero-2 font-display font-bold text-[2rem] sm:text-5xl lg:text-6xl tracking-[-0.025em] text-ice-white leading-[1.06] max-w-3xl text-balance">
-            <span className="block">{t("catalogue.titreLigne1", lang)}</span>
-            <span className="block">
-              {t("catalogue.titreLigne2Prefix", lang)}
-              <span className="font-serif italic font-normal bg-gradient-to-r from-[#C93004] via-[#B52800] to-[#8F1E00] dark:from-[#FF8C61] dark:to-[#FF5B22] bg-clip-text text-transparent pr-1.5">
-                {t("catalogue.titreLigne2Accent", lang)}
-              </span>
-            </span>
-          </h1>
-
-          <p className="animate-hero-2 font-sans text-base sm:text-lg text-slate-800 dark:text-zinc-200 leading-relaxed max-w-2xl text-balance">
-            {t("catalogue.sousTitre", lang)}
-          </p>
-
-          <div className="animate-hero-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 sm:gap-6 pt-1">
-            {totalCourses > 0 ? (
-              <Button
-                href="#disponibles"
-                variant="principal"
-                className="pl-6 pr-2.5 py-2 w-full sm:w-auto justify-between sm:justify-center"
-              >
-                <span>{t("catalogue.boutonExplorer", lang)}</span>
-                <span
-                  className="w-7 h-7 rounded-full bg-[var(--brand-fg)] text-brand inline-flex items-center justify-center shrink-0"
-                  aria-hidden="true"
-                >
-                  <ArrowDown className="w-3.5 h-3.5" strokeWidth={2.4} />
+              <h1 className="animate-hero-2 font-display font-extrabold text-[2rem] sm:text-5xl lg:text-[3.4rem] tracking-[-0.03em] text-ice-white leading-[1.06] text-balance">
+                <span className="block">{t("catalogue.titreLigne1", lang)}</span>
+                <span className="block mt-1">
+                  {t("catalogue.titreLigne2Prefix", lang)}
+                  <HeroUnderlineWord>
+                    {t("catalogue.titreLigne2Accent", lang)}
+                  </HeroUnderlineWord>
                 </span>
-              </Button>
-            ) : (
-              <Button href={faqHref} variant="secondaire" className="w-full sm:w-auto">
-                {t("catalogue.aideBouton", lang)}
-              </Button>
-            )}
+              </h1>
 
-            {(totalCourses > 0 || totalModules > 0 || totalLessons > 0) && (
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-700 dark:text-zinc-200 font-sans font-medium tabular-nums">
-                {totalCourses > 0 && (
-                  <div className="inline-flex items-baseline gap-2">
-                    <span className="font-mono font-semibold text-brand-light">
-                      {totalCourses}
-                    </span>
-                    <span>
-                      {totalCourses > 1
-                        ? t("catalogue.statFormations", lang)
-                        : t("catalogue.statFormationsSingulier", lang)}
-                    </span>
-                  </div>
-                )}
+              <p className="animate-hero-2 font-sans text-[15px] sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed max-w-xl text-balance">
+                {t("catalogue.sousTitre", lang)}
+              </p>
 
-                {totalCourses > 0 && totalModules > 0 && (
-                  <span
-                    className="text-slate-600 dark:text-zinc-400"
-                    aria-hidden="true"
+              <div className="animate-hero-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-5 pt-1">
+                {totalCourses > 0 ? (
+                  <a
+                    href="#disponibles"
+                    className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
                   >
-                    ·
-                  </span>
-                )}
-
-                {totalModules > 0 && (
-                  <div className="inline-flex items-baseline gap-2">
-                    <span className="font-mono font-semibold text-brand-light">
-                      {totalModules}
-                    </span>
-                    <span>
-                      {totalModules > 1
-                        ? t("catalogue.statModules", lang)
-                        : t("catalogue.statModulesSingulier", lang)}
-                    </span>
-                  </div>
-                )}
-
-                {(totalCourses > 0 || totalModules > 0) && totalLessons > 0 && (
-                  <span
-                    className="text-slate-600 dark:text-zinc-400"
-                    aria-hidden="true"
+                    <span>{t("catalogue.boutonExplorer", lang)}</span>
+                    <ArrowDown className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link
+                    href={contactHref}
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all duration-200 whitespace-nowrap"
                   >
-                    ·
-                  </span>
+                    <span>{t("catalogue.aideContactBouton", lang)}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                  </Link>
                 )}
 
-                {totalLessons > 0 && (
-                  <div className="inline-flex items-baseline gap-2">
-                    <span className="font-mono font-semibold text-brand-light">
-                      {totalLessons}
-                    </span>
-                    <span>
-                      {totalLessons > 1
-                        ? t("catalogue.statLecons", lang)
-                        : t("catalogue.statLeconsSingulier", lang)}
-                    </span>
+                {(totalCourses > 0 || totalModules > 0 || totalLessons > 0) && (
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 font-sans font-medium tabular-nums">
+                    {totalCourses > 0 && (
+                      <div className="inline-flex items-baseline gap-1.5">
+                        <span className="font-mono font-bold text-[var(--home-orange-light)]">
+                          {String(totalCourses).padStart(2, "0")}
+                        </span>
+                        <span>
+                          {totalCourses > 1
+                            ? t("catalogue.statFormations", lang)
+                            : t("catalogue.statFormationsSingulier", lang)}
+                        </span>
+                      </div>
+                    )}
+
+                    {totalCourses > 0 && totalModules > 0 && (
+                      <span className="text-slate-400 dark:text-zinc-600" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+
+                    {totalModules > 0 && (
+                      <div className="inline-flex items-baseline gap-1.5">
+                        <span className="font-mono font-bold text-[var(--home-orange-light)]">
+                          {String(totalModules).padStart(2, "0")}
+                        </span>
+                        <span>
+                          {totalModules > 1
+                            ? t("catalogue.statModules", lang)
+                            : t("catalogue.statModulesSingulier", lang)}
+                        </span>
+                      </div>
+                    )}
+
+                    {(totalCourses > 0 || totalModules > 0) && totalLessons > 0 && (
+                      <span className="text-slate-400 dark:text-zinc-600" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+
+                    {totalLessons > 0 && (
+                      <div className="inline-flex items-baseline gap-1.5">
+                        <span className="font-mono font-bold text-[var(--home-orange-light)]">
+                          {String(totalLessons).padStart(2, "0")}
+                        </span>
+                        <span>
+                          {totalLessons > 1
+                            ? t("catalogue.statLecons", lang)
+                            : t("catalogue.statLeconsSingulier", lang)}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
-            )}
+            </div>
+
+            {/* Colonne droite : Fiche studio structurée (ce que comprend chaque formation) */}
+            <div className="lg:col-span-5 animate-hero-4">
+              <div className="rounded-2xl surface-contrast border border-white/10 p-5 sm:p-6 space-y-4 relative overflow-hidden">
+                <div
+                  className="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full opacity-55"
+                  style={{
+                    background:
+                      "radial-gradient(circle, rgba(255, 91, 34, 0.24) 0%, transparent 70%)",
+                  }}
+                  aria-hidden="true"
+                />
+
+                <div className="relative z-10 flex items-center justify-between gap-3 pb-3 border-b border-white/10">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#FF885C]">
+                    {t("catalogue.apercuTitre", lang)}
+                  </p>
+                  <MonCashMark size="sm" className="shrink-0" />
+                </div>
+
+                <ul className="relative z-10 divide-y divide-white/10 text-sm text-zinc-200">
+                  <li className="py-2.5 first:pt-0 flex items-start gap-3">
+                    <PlayCircle
+                      className="w-4 h-4 text-[#FF885C] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{t("catalogue.apercuPoint1", lang)}</span>
+                  </li>
+                  <li className="py-2.5 flex items-start gap-3">
+                    <BarChart3
+                      className="w-4 h-4 text-[#FF885C] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{t("catalogue.apercuPoint2", lang)}</span>
+                  </li>
+                  <li className="py-2.5 last:pb-0 flex items-start gap-3">
+                    <CheckCircle2
+                      className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <span>{t("catalogue.apercuPoint3", lang)}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Corps du catalogue : formations d'abord, puis atouts et bandeau d'aide */}
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 sm:pb-24 space-y-8 sm:space-y-10">
+      {/* 2. Corps du catalogue */}
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 sm:pb-24 space-y-10 sm:space-y-12">
         {courses.length === 0 ? (
-          <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-7 p-6 sm:p-10 space-y-5 text-left">
+          <section className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                  <PortalSymbol accent="brand" size={28} className="opacity-95" />
+                <div className="w-11 h-11 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                  <PortalSymbol accent="brand" size={26} className="opacity-95" />
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-light">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)]">
                   <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{t("catalogue.roadmapBadge", lang)}</span>
                 </span>
               </div>
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-ice-white tracking-tight text-balance">
                   {t("catalogue.vide", lang)}
                 </h2>
-                <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200 max-w-xl leading-relaxed">
+                <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-300 max-w-xl leading-relaxed">
                   {t("catalogue.videDescription", lang)}
                 </p>
               </div>
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                <Button href={localizePath("/inscription", lang)} variant="principal" className="w-full sm:w-auto">
-                  {t("final.cta", lang)}
-                </Button>
-                <Button href={faqHref} variant="carbon" className="w-full sm:w-auto">
-                  {t("catalogue.aideBouton", lang)}
-                </Button>
-              </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[var(--surface-well)]/75 dark:bg-white/[0.02] border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] p-6 sm:p-8 flex flex-col justify-center space-y-4">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-light pb-3 border-b border-[var(--border-subtle)]">
-                {t("catalogue.apercuTitre", lang)}
-              </p>
-              <ul className="divide-y divide-[var(--border-faint)] text-sm text-slate-800 dark:text-zinc-200">
-                <li className="py-2.5 first:pt-0 flex items-start gap-3">
-                  <PlayCircle
-                    className="w-4 h-4 text-brand-light shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{t("catalogue.apercuPoint1", lang)}</span>
-                </li>
-                <li className="py-2.5 flex items-start gap-3">
-                  <BarChart3
-                    className="w-4 h-4 text-brand-light shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{t("catalogue.apercuPoint2", lang)}</span>
-                </li>
-                <li className="py-2.5 last:pb-0 flex items-start gap-3">
-                  <CheckCircle2
-                    className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <span>{t("catalogue.apercuPoint3", lang)}</span>
-                </li>
-              </ul>
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch gap-3">
+              <Link
+                href={localizePath("/inscription", lang)}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold transition-all whitespace-nowrap"
+              >
+                <span>{t("final.cta", lang)}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              </Link>
+              <Link
+                href={faqHref}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] hover:border-[var(--home-orange)]/45 text-ice-white font-sans text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>{t("catalogue.aideBouton", lang)}</span>
+              </Link>
             </div>
           </section>
         ) : (
           <CourseFilters courses={courses} />
         )}
 
-        {/* Barre éditoriale compacte 3 atouts (affichée sous les formations) */}
+        {/* 3. Bandeau 3 atouts */}
         <section
           aria-label={t("catalogue.apercuTitre", lang)}
-          className="rounded-2xl surface-glass border border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] overflow-hidden"
+          className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] overflow-hidden"
         >
           {[
             {
@@ -333,13 +361,13 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
               Icon: ShieldCheck,
             },
           ].map(({ num, title, desc, Icon }) => (
-            <div key={num} className="p-4 sm:p-5 flex items-start gap-3.5 min-w-0">
-              <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light flex items-center justify-center shrink-0 mt-0.5">
+            <div key={num} className="p-5 sm:p-6 flex items-start gap-3.5 min-w-0 h-full">
+              <span className="w-10 h-10 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-[var(--home-orange-light)] flex items-center justify-center shrink-0 mt-0.5">
                 <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
               </span>
               <div className="min-w-0 space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-brand-light tabular-nums">
+                  <span className="font-mono text-[11px] font-bold text-[var(--home-orange-light)] tabular-nums">
                     {num}
                   </span>
                   <h2 className="font-display font-semibold text-sm sm:text-base text-ice-white leading-snug">
@@ -354,29 +382,55 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
           ))}
         </section>
 
-        {/* 3. Bandeau d'aide en bas de page */}
-        <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/40 transition-colors p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-          <div className="space-y-1.5">
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-tight">
-              {t("catalogue.aideTitre", lang)}
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200">
-              {t("aide.sousTitre", lang)}
-            </p>
-          </div>
-
-          <Link
-            href={faqHref}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-[#12141B] text-white dark:bg-[var(--surface-well)] dark:border dark:border-[var(--border-strong)] hover:bg-[#1B1E28] dark:hover:border-brand/55 dark:text-ice-white hover:text-brand-light text-sm font-semibold shadow-sm transition-colors whitespace-nowrap shrink-0 w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
-          >
-            <span>{t("catalogue.aideBouton", lang)}</span>
-            <ChevronRight
-              className="w-4 h-4 shrink-0"
-              strokeWidth={2}
+        {/* 4. Bandeau d'aide & contact */}
+        <Reveal delayMs={60}>
+          <section className="rounded-2xl surface-contrast border border-white/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative overflow-hidden">
+            <div
+              className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-50"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(255, 91, 34, 0.22) 0%, transparent 68%)",
+              }}
               aria-hidden="true"
             />
-          </Link>
-        </section>
+            <div className="relative z-10 space-y-1.5 max-w-xl">
+              <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
+                {t("catalogue.aideTitre", lang)}
+              </h2>
+              <p className="font-sans text-sm sm:text-base text-zinc-300">
+                {t("aide.sousTitre", lang)}
+              </p>
+            </div>
+
+            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <Link
+                href={contactHref}
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#FF5B22] hover:brightness-110 text-[#07080A] text-sm font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+              >
+                <span>{t("catalogue.aideContactBouton", lang)}</span>
+                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              </Link>
+
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+
+              <Link
+                href={faqHref}
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap"
+              >
+                <span>{t("catalogue.aideBouton", lang)}</span>
+                <ChevronRight className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        </Reveal>
       </div>
     </>
   );
@@ -390,7 +444,7 @@ export default async function FormationsPage({ params }: PageProps) {
     <div className="min-h-screen flex flex-col bg-transparent text-ice-white selection:bg-brand/30 selection:text-brand-light overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">
         <Suspense
           fallback={
             <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-12">

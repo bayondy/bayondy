@@ -9,7 +9,8 @@
     "menu": "Menu",
     "fermer": "Fermer",
     "profil": "Profil",
-    "apropos": "À propos"
+    "apropos": "À propos",
+    "contact": "Contact"
   },
   "theme": {
     "label": "Thème",
@@ -119,7 +120,9 @@
     "badgeAcces": "Automatique",
     "badgeProgression": "Suivi",
     "badgeRevoir": "Illimité",
-    "progressionCent": "100%"
+    "progressionCent": "100%",
+    "titrePrimary": "Tout ce dont vous avez besoin",
+    "titreMuted": "pour progresser vite."
   },
   "etapes": {
     "titreSection": "Comment ça marche",
@@ -170,7 +173,9 @@
     "badge": "Formation à venir",
     "titre": "La première formation arrive très bientôt",
     "description": "Nous préparons le premier cours avec grand soin. Inscrivez-vous dès maintenant pour ne pas manquer le lancement.",
-    "cta": "Voir les formations"
+    "cta": "Voir les formations",
+    "sectionTitrePrimary": "Une formation claire,",
+    "sectionTitreMuted": "prête sur votre mobile."
   },
   "tarifs": {
     "titreSection": "Tarifs clairs et accessibles",
@@ -180,7 +185,9 @@
     "moyensTitre": "Moyens de paiement acceptés :",
     "moyens": "MonCash, NatCash",
     "statutDisponible": "Disponible",
-    "statutAvenir": "À venir"
+    "statutAvenir": "À venir",
+    "titrePrimary": "Paiement simple et direct",
+    "titreMuted": "sans frais cachés."
   },
   "faq": {
     "titreSection": "Foire aux questions",
@@ -194,7 +201,9 @@
     "q4": "En quelle langue sont dispensés les cours ?",
     "r4": "Toutes les formations sont entièrement dispensées en créole haïtien pour une assimilation parfaite.",
     "q5": "Comment obtenir de l'aide en cas de problème ?",
-    "r5": "Vous pouvez contacter l'assistance à tout moment via la page de contact ou notre adresse de support."
+    "r5": "Vous pouvez contacter l'assistance à tout moment via la page de contact ou notre adresse de support.",
+    "titrePrimary": "Réponses claires",
+    "titreMuted": "aux questions clés."
   },
   "final": {
     "badge": "Commencez aujourd'hui",
@@ -212,7 +221,8 @@
       "conditions": "Conditions d'utilisation",
       "confidentialite": "Politique de confidentialité",
       "formations": "Formations",
-      "apropos": "À propos"
+      "apropos": "À propos",
+      "contact": "Contact"
     },
     "reseauxTitre": "Réseaux sociaux",
     "reseaux": {
@@ -415,7 +425,17 @@
     "inclus4": "Paiement unique via MonCash",
     "navigationRapide": "Aperçu & programme",
     "roadmapBadge": "Prochainement disponible",
-    "parcoursFormat": "Format mobile · Vidéos pratiques"
+    "parcoursFormat": "Format mobile · Vidéos pratiques",
+    "accueilFil": "Accueil",
+    "poserQuestion": "Poser une question",
+    "aideContactBouton": "Nous contacter",
+    "sectionInclusEyebrow": "Inclus",
+    "sectionProgrammeEyebrow": "Programme",
+    "sectionAProposEyebrow": "Présentation",
+    "sectionPaiementEyebrow": "Paiement",
+    "sectionSimilairesEyebrow": "Continuer",
+    "similairesTitre": "Autres formations",
+    "similairesTitreMuted": "à découvrir."
   },
   "erreur404": {
     "badge": "Erreur 404",
@@ -934,5 +954,91 @@
     "profilWhatsappNum": "+509 3813 3150",
     "profilWhatsappDesc": "Écrire directement à Bayondy Edouard pour un projet web ou une question.",
     "profilWhatsappAction": "Écrire sur WhatsApp"
+  },
+  "marquee": {
+    "ariaLabel": "Points forts de Bayondy Akademi",
+    "item1": "100% en créole haïtien",
+    "item2": "Vidéos HD sur mobile",
+    "item3": "Paiement local MonCash",
+    "item4": "Accès immédiat à vie",
+    "item5": "Suivi automatique",
+    "item6": "Pratique & guidé"
+  },
+  "contact": {
+    "metaTitre": "Contact",
+    "metaDescription": "Contactez Bayondy Akademi sur WhatsApp (+509 3813 3150) ou via notre formulaire en ligne pour toute question sur les formations ou paiements MonCash.",
+    "badge": "Assistance & Informations",
+    "titreLigne1": "Parlons de votre",
+    "titreLigne2Prefix": "prochain ",
+    "titreLigne2Accent": "projet.",
+    "sousTitre": "Une question sur une formation, un paiement MonCash ou votre compte ? Écrivez-nous directement sur WhatsApp ou via le formulaire.",
+    "ctaWhatsapp": "Écrire sur WhatsApp",
+    "ctaFormulaire": "Envoyer un message",
+    "metaEnLigne": "100% en ligne",
+    "apercuTitre": "Support direct",
+    "apercuBadge": "WhatsApp & En ligne",
+    "apercuOnglet1": "Paiement MonCash",
+    "apercuOnglet2": "Mobile",
+    "apercuQ1": "Combien de temps faut-il pour recevoir l'accès après paiement MonCash ?",
+    "apercuR1": "L'accès aux leçons est débloqué automatiquement dès que MonCash confirme votre transaction.",
+    "apercuQ2": "Est-ce que les vidéos fonctionnent bien sur téléphone ?",
+    "apercuR2": "Oui, toutes les formations sont pensées pour smartphone avec reprise automatique de progression.",
+    "canauxEyebrow": "Canaux",
+    "canauxTitrePrimary": "Choisissez comment",
+    "canauxTitreMuted": "nous joindre.",
+    "canal1Titre": "WhatsApp Direct",
+    "canal1Desc": "Échangez directement avec Bayondy Akademi pour obtenir une réponse claire sur votre inscription ou formation.",
+    "canal1Action": "Ouvrir WhatsApp",
+    "canal2Titre": "Message en ligne",
+    "canal2Desc": "Décrivez votre demande en détail via notre formulaire sécurisé, avec suivi selon votre catégorie.",
+    "canal2Action": "Remplir le formulaire",
+    "canal3Titre": "Téléphone & Communauté",
+    "canal3Desc": "Appelez directement ou rejoignez le groupe WhatsApp communautaire de Bayondy Akademi.",
+    "canal3Communaute": "Communauté",
+    "formulaireEyebrow": "Message",
+    "formulaireTitrePrimary": "Envoyez-nous",
+    "formulaireTitreMuted": "un message.",
+    "formulaireSousTitre": "Sélectionnez un sujet et indiquez votre adresse e-mail afin que nous puissions vous répondre.",
+    "champCategorie": "Sujet de votre demande",
+    "sujets": {
+      "formation": "Formation",
+      "paiement": "Paiement MonCash",
+      "inscription": "Compte & Accès",
+      "autre": "Autre"
+    },
+    "champNom": "Nom complet *",
+    "champNomPlaceholder": "Ex. Jean Baptiste",
+    "champEmail": "Adresse e-mail *",
+    "champEmailPlaceholder": "vous@exemple.com",
+    "champSujet": "Objet (optionnel)",
+    "champSujetPlaceholder": "Précisez votre demande en quelques mots",
+    "champMessage": "Votre message *",
+    "champMessagePlaceholder": "Expliquez comment nous pouvons vous aider...",
+    "noteConfidentialite": "Vos informations servent uniquement à traiter votre demande.",
+    "boutonEnvoyer": "Envoyer le message",
+    "boutonEnvoiEnCours": "Envoi en cours...",
+    "succesTitre": "Message envoyé !",
+    "succesDesc": "Merci pour votre message. Nous avons bien enregistré votre demande.",
+    "boutonAutreMessage": "Envoyer un autre message",
+    "infosTitre": "Informations",
+    "lieuLabel": "Localisation",
+    "lieuValeur": "Haïti · 100% en ligne",
+    "horairesLabel": "Disponibilité",
+    "horairesValeur": "Lun – Sam · 8h00 – 19h00",
+    "telephoneLabel": "WhatsApp / Tél",
+    "finalBadge": "Réponse rapide",
+    "finalTitre": "Besoin d'une réponse immédiate sur WhatsApp ?",
+    "finalDesc": "Discutez directement avec nous sur WhatsApp ou explorez nos formations en créole haïtien.",
+    "erreurs": {
+      "nomRequis": "Veuillez indiquer votre nom (au moins 2 caractères).",
+      "nomLong": "Le nom ne peut pas dépasser 100 caractères.",
+      "emailInvalide": "Veuillez saisir une adresse e-mail valide.",
+      "sujetLong": "L'objet ne peut pas dépasser 160 caractères.",
+      "messageCourt": "Votre message doit contenir au moins 10 caractères.",
+      "messageLong": "Le message ne peut pas dépasser 2000 caractères.",
+      "tropDeMessages": "Trop de messages envoyés récemment. Veuillez patienter avant de réessayer.",
+      "serviceNonConfigure": "L'envoi en ligne n'est pas encore activé sur ce serveur. Écrivez-nous directement sur WhatsApp ou par téléphone :",
+      "generique": "Impossible d'envoyer votre message pour le moment. Essayez via WhatsApp."
+    }
   }
 }

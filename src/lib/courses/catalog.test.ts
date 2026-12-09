@@ -125,3 +125,27 @@ test("filterCatalogCourses filters by level, language, query, and sorts results"
     ["c2", "c1", "c3"]
   );
 });
+
+test("computeCatalogFilterCounts and getSimilarCourses compute accurate aggregates", async () => {
+  const { computeCatalogFilterCounts, getSimilarCourses } = await import("./catalog");
+  const courses = [
+    makeCourse({ id: "c1", level: "debutant", language: "ht" }),
+    makeCourse({ id: "c2", level: "debutant", language: "fr" }),
+    makeCourse({ id: "c3", level: "intermediaire", language: "ht" }),
+    makeCourse({ id: "c4", level: "avance", language: "en" }),
+  ];
+
+  assert.deepEqual(computeCatalogFilterCounts(courses), {
+    all: 4,
+    byLevel: { debutant: 2, intermediaire: 1, avance: 1 },
+    byLanguage: { ht: 2, fr: 1, en: 1 },
+  });
+
+  const similar = getSimilarCourses(courses, "c1", 2);
+  assert.deepEqual(
+    similar.map((c) => c.id),
+    ["c2", "c3"]
+  );
+  assert.equal(similar.some((c) => c.id === "c1"), false);
+});
+

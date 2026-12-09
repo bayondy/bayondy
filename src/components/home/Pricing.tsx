@@ -5,31 +5,54 @@ import { t } from "@/lib/i18n";
 import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routing";
 import { Reveal } from "@/components/ui/Reveal";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { MonCashMark } from "@/components/payment/MonCashPayButton";
 
 export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
+  const checkoutSteps = [
+    { num: "01", label: t("paiement.etape1", lang) },
+    { num: "02", label: t("paiement.etape2", lang) },
+    { num: "03", label: t("paiement.etape3", lang) },
+  ];
+
   return (
     <section className="w-full py-16 sm:py-24 bg-[var(--surface-band)] relative border-t border-[var(--border-subtle)] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 text-left space-y-5">
-              <p className="font-mono text-xs font-medium text-[var(--home-orange-light)]">
-                {t("tarifs.badge", lang)} · MonCash
-              </p>
+          <SectionHeader
+            index="03"
+            eyebrow={`${t("tarifs.badge", lang)} · MonCash`}
+            titlePrimary={t("tarifs.titrePrimary", lang)}
+            titleMuted={t("tarifs.titreMuted", lang)}
+            description={t("tarifs.description", lang)}
+          />
+        </Reveal>
 
-              <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] text-ice-white tracking-tight leading-[1.08] text-balance">
-                {t("tarifs.titre", lang)}
-              </h2>
+        <Reveal delayMs={60}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-6 space-y-6">
+              <div className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
+                {checkoutSteps.map((step) => (
+                  <div
+                    key={step.num}
+                    className="py-4 flex items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <span className="font-mono text-xs font-semibold text-[var(--home-orange-light)] tabular-nums">
+                        {step.num}
+                      </span>
+                      <span className="font-sans text-sm sm:text-base font-medium text-ice-white">
+                        {step.label}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-              <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 leading-relaxed font-sans max-w-lg">
-                {t("tarifs.description", lang)}
-              </p>
-
-              <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-6">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <Link
                   href={localizePath("/inscription", lang)}
-                  className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
                 >
                   <span>{t("final.cta", lang)}</span>
                   <ArrowRight
@@ -48,14 +71,17 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] overflow-hidden">
-              <div className="px-5 sm:px-6 py-3.5 bg-[var(--surface-well)]/60">
+            <div className="lg:col-span-6 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+              <div className="px-5 sm:px-6 py-3.5 bg-[var(--surface-well)]/60 flex items-center justify-between gap-3">
                 <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-400">
                   {t("tarifs.moyensTitre", lang)}
                 </span>
+                <span className="font-mono text-[11px] font-semibold text-[var(--home-orange-light)]">
+                  HTG · USD
+                </span>
               </div>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-[var(--surface-well)]/35 transition-colors">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <MonCashMark size="sm" className="shrink-0" />
                   <div className="min-w-0">

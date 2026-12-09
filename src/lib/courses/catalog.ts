@@ -143,3 +143,67 @@ export function filterCatalogCourses(
 
   return sortCatalogCourses(filtered, sort);
 }
+
+export interface CatalogFilterCounts {
+  all: number;
+  byLevel: Record<CourseLevel, number>;
+  byLanguage: Record<CourseLanguage, number>;
+}
+
+export function computeCatalogFilterCounts(
+  courses: readonly PublicCourse[]
+): CatalogFilterCounts {
+  const byLevel: Record<CourseLevel, number> = {
+    debutant: 0,
+    intermediaire: 0,
+    avance: 0,
+  };
+  const byLanguage: Record<CourseLanguage, number> = {
+    ht: 0,
+    fr: 0,
+    en: 0,
+  };
+
+  for (const course of courses) {
+    if (course.level && course.level in byLevel) {
+      byLevel[course.level] += 1;
+    }
+    if (course.language && course.language in byLanguage) {
+      byLanguage[course.language] += 1;
+    }
+  }
+
+  return {
+    all: courses.length,
+    byLevel,
+    byLanguage,
+  };
+}
+
+export function getSimilarCourses(
+  courses: readonly PublicCourse[],
+  currentCourseId: string,
+  limit = 3
+): PublicCourse[] {
+  if (!Array.isArray(courses) || limit <= 0) return [];
+  const current = courses.find((c) => c.id === currentCourseId);
+  const candidates = courses.filter((c) => c.id !== currentCourseId);
+
+  if (!current) {
+    return candidates.slice(0, limit);
+  }
+
+  return candidates
+    .slice()
+    .sort((a, b) => {
+      const scoreA =
+        (a.level === current.level ? 2 : 0) +
+        (a.language === current.language ? 1 : 0);
+      const scoreB =
+        (b.level === current.level ? 2 : 0) +
+        (b.language === current.language ? 1 : 0);
+      return scoreB - scoreA;
+    })
+    .slice(0, limit);
+}
+

@@ -28,6 +28,11 @@ export function NavLinks() {
       isActive: cleanPath === "/a-propos",
     },
     {
+      href: localize("/contact"),
+      label: t("nav.contact"),
+      isActive: cleanPath === "/contact",
+    },
+    {
       href: localize("/faq"),
       label: t("nav.faq"),
       isActive: cleanPath === "/faq",

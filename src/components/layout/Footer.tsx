@@ -72,6 +72,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href={localize("/contact")}
+                  className="hover:text-ice-white transition-colors min-h-[38px] inline-flex items-center"
+                >
+                  {t("footer.liens.contact")}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={localize("/faq")}
                   className="hover:text-ice-white transition-colors min-h-[38px] inline-flex items-center"
                 >

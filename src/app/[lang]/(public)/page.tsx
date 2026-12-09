@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
+import { KineticMarquee } from "@/components/ui/KineticMarquee";
 import { Features } from "@/components/home/Features";
 import { FeaturedCourse } from "@/components/home/FeaturedCourse";
 import { Pricing } from "@/components/home/Pricing";
@@ -70,6 +71,7 @@ export default async function HomePage({ params }: PageProps) {
 
       <main className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">
         <Hero lang={lang} />
+        <KineticMarquee />
         <Features lang={lang} />
         <Suspense fallback={null}>
           <FeaturedCourse lang={lang} />

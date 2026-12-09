@@ -62,6 +62,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...buildBilingualEntries(siteUrl, "/a-propos", "monthly", 0.7, {
       lastModified: now,
     }),
+    ...buildBilingualEntries(siteUrl, "/contact", "monthly", 0.7, {
+      lastModified: now,
+    }),
     ...(LEGAL_DRAFT
       ? []
       : [

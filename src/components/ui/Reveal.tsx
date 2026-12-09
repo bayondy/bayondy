@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -12,13 +12,23 @@ interface RevealProps {
 }
 
 export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <div data-revealed="true" className={className}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.01 }}
       transition={{
-        duration: 0.5,
+        duration: 0.48,
         ease: EASE_OUT_EXPO,
         delay: delayMs > 0 ? delayMs / 1000 : 0,
       }}
@@ -34,6 +44,36 @@ export function Reveal({ children, className = "", delayMs = 0 }: RevealProps) {
   );
 }
 
+export function RevealClip({
+  children,
+  className = "",
+  delayMs = 0,
+}: RevealProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <span className={`block ${className}`}>{children}</span>;
+  }
+
+  return (
+    <span className={`block overflow-hidden ${className}`}>
+      <motion.span
+        className="block"
+        initial={{ y: "100%", opacity: 0 }}
+        whileInView={{ y: "0%", opacity: 1 }}
+        viewport={{ once: true, amount: 0.01 }}
+        transition={{
+          duration: 0.56,
+          ease: EASE_OUT_EXPO,
+          delay: delayMs > 0 ? delayMs / 1000 : 0,
+        }}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
 export function RevealStagger({
   children,
   className = "",
@@ -43,11 +83,21 @@ export function RevealStagger({
   className?: string;
   staggerDelay?: number;
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return (
+      <div data-revealed="true" className={className}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={{
         hidden: {},
         visible: {
@@ -75,10 +125,16 @@ export function RevealItem({
   children: React.ReactNode;
   className?: string;
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 14 },
         visible: {
           opacity: 1,
           y: 0,

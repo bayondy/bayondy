@@ -9,7 +9,8 @@
     "menu": "Menu",
     "fermer": "Close",
     "profil": "Profile",
-    "apropos": "About"
+    "apropos": "About",
+    "contact": "Contact"
   },
   "theme": {
     "label": "Theme",
@@ -119,7 +120,9 @@
     "badgeAcces": "Automatic",
     "badgeProgression": "Tracking",
     "badgeRevoir": "Unlimited",
-    "progressionCent": "100%"
+    "progressionCent": "100%",
+    "titrePrimary": "Everything you need",
+    "titreMuted": "to advance faster."
   },
   "etapes": {
     "titreSection": "How it works",
@@ -170,7 +173,9 @@
     "badge": "Upcoming course",
     "titre": "First course coming soon",
     "description": "We are preparing our first course with high quality. Register now to be among the first to start.",
-    "cta": "Browse courses"
+    "cta": "Browse courses",
+    "sectionTitrePrimary": "A clear course,",
+    "sectionTitreMuted": "ready on your phone."
   },
   "tarifs": {
     "titreSection": "Clear & simple pricing",
@@ -180,7 +185,9 @@
     "moyensTitre": "Accepted payment methods:",
     "moyens": "MonCash, NatCash",
     "statutDisponible": "Available",
-    "statutAvenir": "Coming soon"
+    "statutAvenir": "Coming soon",
+    "titrePrimary": "Simple direct checkout",
+    "titreMuted": "with no hidden fees."
   },
   "faq": {
     "titreSection": "Frequently asked questions",
@@ -194,7 +201,9 @@
     "q4": "What language are the courses taught in?",
     "r4": "All courses are entirely taught in Haitian Creole for clear and complete comprehension.",
     "q5": "How can I get help if I run into an issue?",
-    "r5": "You can reach support anytime through our contact page or support email."
+    "r5": "You can reach support anytime through our contact page or support email.",
+    "titrePrimary": "Clear answers",
+    "titreMuted": "to key questions."
   },
   "final": {
     "badge": "Start today",
@@ -212,7 +221,8 @@
       "conditions": "Terms of service",
       "confidentialite": "Privacy policy",
       "formations": "Courses",
-      "apropos": "About"
+      "apropos": "About",
+      "contact": "Contact"
     },
     "reseauxTitre": "Social media",
     "reseaux": {
@@ -415,7 +425,17 @@
     "inclus4": "One-time payment via MonCash",
     "navigationRapide": "Overview & syllabus",
     "roadmapBadge": "Coming soon",
-    "parcoursFormat": "Mobile-ready · Hands-on videos"
+    "parcoursFormat": "Mobile-ready · Hands-on videos",
+    "accueilFil": "Home",
+    "poserQuestion": "Ask a question",
+    "aideContactBouton": "Contact us",
+    "sectionInclusEyebrow": "Included",
+    "sectionProgrammeEyebrow": "Curriculum",
+    "sectionAProposEyebrow": "Overview",
+    "sectionPaiementEyebrow": "Checkout",
+    "sectionSimilairesEyebrow": "Keep learning",
+    "similairesTitre": "More courses",
+    "similairesTitreMuted": "to explore."
   },
   "erreur404": {
     "badge": "404 Error",
@@ -934,5 +954,91 @@
     "profilWhatsappNum": "+509 3813 3150",
     "profilWhatsappDesc": "Message Bayondy Edouard directly for a web project or inquiry.",
     "profilWhatsappAction": "Message on WhatsApp"
+  },
+  "marquee": {
+    "ariaLabel": "Bayondy Akademi highlights",
+    "item1": "100% Haitian Creole",
+    "item2": "Mobile HD video",
+    "item3": "MonCash local checkout",
+    "item4": "Instant lifetime access",
+    "item5": "Auto progress tracking",
+    "item6": "Practical & hands-on"
+  },
+  "contact": {
+    "metaTitre": "Contact",
+    "metaDescription": "Reach Bayondy Akademi on WhatsApp (+509 3813 3150) or via our online contact form for questions about courses or MonCash payments.",
+    "badge": "Support & Information",
+    "titreLigne1": "Let's talk about your",
+    "titreLigne2Prefix": "next ",
+    "titreLigne2Accent": "project.",
+    "sousTitre": "Have a question about a course, MonCash checkout, or your account? Message us directly on WhatsApp or use the form below.",
+    "ctaWhatsapp": "Message on WhatsApp",
+    "ctaFormulaire": "Send a message",
+    "metaEnLigne": "100% online",
+    "apercuTitre": "Direct support",
+    "apercuBadge": "WhatsApp & Online",
+    "apercuOnglet1": "MonCash Checkout",
+    "apercuOnglet2": "Mobile",
+    "apercuQ1": "How long does it take to get access after paying with MonCash?",
+    "apercuR1": "Lesson access unlocks automatically as soon as MonCash confirms your payment.",
+    "apercuQ2": "Do the training videos run smoothly on mobile phones?",
+    "apercuR2": "Yes, every course is built mobile-first with automatic progress tracking.",
+    "canauxEyebrow": "Channels",
+    "canauxTitrePrimary": "Choose how",
+    "canauxTitreMuted": "to reach us.",
+    "canal1Titre": "Direct WhatsApp",
+    "canal1Desc": "Chat directly with Bayondy Akademi for fast answers on enrollment or training details.",
+    "canal1Action": "Open WhatsApp",
+    "canal2Titre": "Online message",
+    "canal2Desc": "Share your request in detail via our contact form, routed by category.",
+    "canal2Action": "Open form",
+    "canal3Titre": "Phone & Community",
+    "canal3Desc": "Call directly or join the Bayondy Akademi WhatsApp community group.",
+    "canal3Communaute": "Community",
+    "formulaireEyebrow": "Message",
+    "formulaireTitrePrimary": "Send us",
+    "formulaireTitreMuted": "a message.",
+    "formulaireSousTitre": "Select a topic and enter your email address so we can reply promptly.",
+    "champCategorie": "Request category",
+    "sujets": {
+      "formation": "Courses",
+      "paiement": "MonCash Payment",
+      "inscription": "Account & Access",
+      "autre": "Other"
+    },
+    "champNom": "Full name *",
+    "champNomPlaceholder": "e.g. Jean Baptiste",
+    "champEmail": "Email address *",
+    "champEmailPlaceholder": "you@example.com",
+    "champSujet": "Subject (optional)",
+    "champSujetPlaceholder": "Summarize your question briefly",
+    "champMessage": "Message *",
+    "champMessagePlaceholder": "Tell us how we can help...",
+    "noteConfidentialite": "Your details are used solely to reply to your inquiry.",
+    "boutonEnvoyer": "Send message",
+    "boutonEnvoiEnCours": "Sending...",
+    "succesTitre": "Message sent!",
+    "succesDesc": "Thank you for reaching out. We have received your message.",
+    "boutonAutreMessage": "Send another message",
+    "infosTitre": "Details",
+    "lieuLabel": "Location",
+    "lieuValeur": "Haiti · 100% online",
+    "horairesLabel": "Availability",
+    "horairesValeur": "Mon – Sat · 8:00 – 19:00",
+    "telephoneLabel": "WhatsApp / Phone",
+    "finalBadge": "Fast support",
+    "finalTitre": "Need an immediate reply on WhatsApp?",
+    "finalDesc": "Message us directly on WhatsApp or explore our Haitian Creole video courses.",
+    "erreurs": {
+      "nomRequis": "Please enter your name (at least 2 characters).",
+      "nomLong": "Name cannot exceed 100 characters.",
+      "emailInvalide": "Please enter a valid email address.",
+      "sujetLong": "Subject cannot exceed 160 characters.",
+      "messageCourt": "Your message must be at least 10 characters long.",
+      "messageLong": "Message cannot exceed 2000 characters.",
+      "tropDeMessages": "Too many messages sent recently. Please wait before trying again.",
+      "serviceNonConfigure": "Online message storage is not active on this server yet. Please contact us directly on WhatsApp or by phone:",
+      "generique": "Unable to send your message right now. Please try WhatsApp instead."
+    }
   }
 }
