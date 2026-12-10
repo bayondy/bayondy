@@ -1,41 +1,40 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Mode clair BAYONDY — Papier Architectural & Encre Nette */
+/* Mode clair BAYONDY — Blanc Pur Architectural & Encre Nette */
 :root {
-  --obsidian: #FAF9F6;
+  --obsidian: #FFFFFF;
   --deep-navy: #FFFFFF;
-  --surface-subtle: #EAECEF;
+  --surface-subtle: #F1F3F5;
   --surface-elevated: #FFFFFF;
   --surface-glass: #FFFFFF;
-  --surface-contrast: #101217;
-  --surface-well: #F2F3F5;
-  --surface-band: #F4F3EF;
+  --surface-contrast: #0D0F14;
+  --surface-well: #F5F6F8;
+  --surface-band: #F9FAFB;
   --surface-browser: #FFFFFF;
-  --surface-sidebar: #F6F5F2;
-  --surface-active: #FFF1EB;
-  --surface-nav: rgba(250, 249, 246, 0.92);
-  --surface-grid-line: rgba(15, 23, 42, 0.08);
-  --border-subtle: rgba(15, 23, 42, 0.11);
-  --border-faint: rgba(15, 23, 42, 0.07);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --track-muted: rgba(15, 23, 42, 0.12);
+  --surface-sidebar: #FAFAFB;
+  --surface-active: #FFF2ED;
+  --surface-nav: rgba(255, 255, 255, 0.94);
+  --surface-grid-line: rgba(15, 23, 42, 0.07);
+  --border-subtle: rgba(15, 23, 42, 0.085);
+  --border-faint: rgba(15, 23, 42, 0.05);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --track-muted: rgba(15, 23, 42, 0.10);
   --card-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 28px -16px rgba(15, 23, 42, 0.09);
+    0 1px 2px rgba(15, 23, 42, 0.03),
+    0 8px 24px -16px rgba(15, 23, 42, 0.07);
   --card-shadow-hover:
-    0 2px 6px rgba(15, 23, 42, 0.06),
-    0 16px 36px -14px rgba(15, 23, 42, 0.13);
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 14px 32px -14px rgba(15, 23, 42, 0.11);
   --contrast-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 40px -16px rgba(15, 23, 42, 0.28);
-  --canvas-ambient:
-    radial-gradient(ellipse 72% 40% at 50% -10%, rgba(201, 48, 4, 0.055) 0%, transparent 65%);
-  --canvas-grid: rgba(15, 23, 42, 0.032);
-  --canvas-dots: rgba(15, 23, 42, 0.08);
-  --surface-gloss: rgba(255, 255, 255, 0.99);
-  --canvas-vignette: rgba(244, 243, 239, 0.24);
-  --portal-shadow: drop-shadow(0 6px 14px rgba(201, 48, 4, 0.18));
+    0 18px 40px -16px rgba(15, 23, 42, 0.24);
+  --canvas-ambient: none;
+  --canvas-grid: rgba(15, 23, 42, 0.022);
+  --canvas-dots: rgba(15, 23, 42, 0.045);
+  --surface-gloss: rgba(255, 255, 255, 1);
+  --canvas-vignette: rgba(248, 250, 252, 0.10);
+  --portal-shadow: drop-shadow(0 6px 14px rgba(201, 48, 4, 0.16));
 
   --brand: #C93004;
   --brand-vivid: #C93004;

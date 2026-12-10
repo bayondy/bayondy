@@ -139,7 +139,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
       {/* 1. Split Hero Éditorial du Catalogue */}
       <section className="relative w-full pt-8 pb-8 sm:pt-14 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
         <div
-          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-45 dark:opacity-90"
+          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-0 dark:opacity-85"
           style={{
             background:
               "radial-gradient(ellipse 65% 55% at 50% 0%, var(--brand-glow) 0%, var(--brand-glow-soft) 48%, transparent 78%)",

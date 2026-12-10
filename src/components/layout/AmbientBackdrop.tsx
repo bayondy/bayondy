@@ -17,7 +17,7 @@ export function AmbientBackdrop() {
 
       {/* Trame architecturale légère limitée au haut de la page */}
       <div
-        className="absolute inset-x-0 top-0 h-[560px] opacity-65 dark:opacity-50"
+        className="absolute inset-x-0 top-0 h-[560px] opacity-25 dark:opacity-50"
         style={{
           backgroundImage:
             "linear-gradient(to right, var(--canvas-grid) 1px, transparent 1px), linear-gradient(to bottom, var(--canvas-grid) 1px, transparent 1px)",

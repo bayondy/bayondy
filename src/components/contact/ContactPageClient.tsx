@@ -164,7 +164,7 @@ export function ContactPageClient({
       {/* 1. Split Hero Contact */}
       <section className="relative w-full pt-8 pb-12 sm:pt-14 sm:pb-20 overflow-hidden bg-transparent">
         <div
-          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-45 dark:opacity-90"
+          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-0 dark:opacity-85"
           style={{
             background:
               "radial-gradient(ellipse 65% 55% at 50% 0%, var(--brand-glow) 0%, var(--brand-glow-soft) 48%, transparent 78%)",
