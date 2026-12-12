@@ -6,6 +6,7 @@ import Image from "next/image";
 import { ArrowRight, BookOpen, Clock, PlayCircle, X } from "lucide-react";
 import type { PublicCourse } from "@/types/firestore";
 import { formatDuration } from "@/lib/courses/format";
+import { formatMonCashAmountHTG } from "@/lib/moncash/buttonDisplay";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { EnrollButton } from "@/components/course/EnrollButton";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
@@ -51,6 +52,11 @@ export function CoursePaymentModal({
   const levelLabel = course.level
     ? t(`catalogue.niveaux.${course.level}`)
     : "";
+  const formattedHTG = formatMonCashAmountHTG(course.priceHTG);
+  const hasUSD =
+    typeof course.priceUSD === "number" &&
+    Number.isFinite(course.priceUSD) &&
+    course.priceUSD > 0;
 
   return (
     <div
@@ -64,8 +70,8 @@ export function CoursePaymentModal({
         className="relative w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* En-tête studio sombre */}
-        <div className="relative overflow-hidden bg-[#0B0D12] text-white px-4 py-4 sm:px-6 sm:py-5 border-b border-white/10">
+        {/* En-tête studio sombre intégrant le cours + le total */}
+        <div className="relative overflow-hidden bg-[#0B0D12] text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-white/10">
           <div
             className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-40"
             style={{
@@ -76,14 +82,14 @@ export function CoursePaymentModal({
           />
 
           <div className="relative z-10 flex items-start justify-between gap-3">
-            <div className="flex items-start gap-3 min-w-0">
-              <div className="relative w-14 h-10 rounded-xl overflow-hidden bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="relative w-[72px] aspect-video rounded-lg overflow-hidden bg-white/5 border border-white/15 shrink-0 flex items-center justify-center mt-0.5">
                 {course.coverUrl ? (
                   <Image
                     src={course.coverUrl}
                     alt={course.title}
                     fill
-                    sizes="56px"
+                    sizes="72px"
                     referrerPolicy="no-referrer"
                     className="object-cover"
                   />
@@ -94,7 +100,7 @@ export function CoursePaymentModal({
 
               <div className="min-w-0 space-y-1">
                 {levelLabel && (
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FF5B22]">
+                  <p className="font-sans text-[11px] font-semibold text-[#FF885C]">
                     {levelLabel}
                   </p>
                 )}
@@ -148,10 +154,28 @@ export function CoursePaymentModal({
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
+
+          {formattedHTG && (
+            <div className="relative z-10 mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-sans text-xs font-medium text-zinc-400">
+                {t("paiement.totalAPayer")}
+              </span>
+              <div className="flex items-baseline gap-2 tabular-nums">
+                <span className="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white whitespace-nowrap">
+                  {formattedHTG}
+                </span>
+                {hasUSD && (
+                  <span className="font-mono text-xs text-zinc-400 whitespace-nowrap">
+                    ≈ ${Math.round(course.priceUSD!)} USD
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Sélecteur MonCash / NatCash (à venir) */}
-        <div className="p-4 sm:p-6 space-y-3.5">
+        <div className="p-5 sm:p-6">
           <EnrollButton
             courseId={course.id}
             courseSlug={course.slug}
@@ -159,19 +183,18 @@ export function CoursePaymentModal({
             priceUSD={course.priceUSD}
             priceHTG={course.priceHTG}
             redirectBasePath="/catalogue"
-            showPriceSummary
           />
+        </div>
 
-          <div className="pt-2 flex items-center justify-center border-t border-[var(--border-faint)]">
-            <Link
-              href={localize(`/catalogue/${course.slug}`)}
-              onClick={onClose}
-              className="inline-flex items-center gap-1.5 py-1.5 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors whitespace-nowrap"
-            >
-              <span>{t("paiement.voirProgrammeComplet")}</span>
-              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            </Link>
-          </div>
+        <div className="px-5 py-3 sm:px-6 bg-slate-50/90 dark:bg-white/[0.02] border-t border-[var(--border-faint)] flex items-center justify-center">
+          <Link
+            href={localize(`/catalogue/${course.slug}`)}
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 py-1 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors whitespace-nowrap"
+          >
+            <span>{t("paiement.voirProgrammeComplet")}</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>

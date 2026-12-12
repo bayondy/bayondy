@@ -115,18 +115,18 @@ export function MonCashPayButton({
 
   return (
     <div className={`min-w-0 space-y-3.5 ${className}`.trim()}>
-      {/* Résumé compact optionnel (utilisé dans la modale catalogue) */}
+      {/* Résumé compact optionnel */}
       {showSummary && formattedAmount && (
-        <div className="rounded-xl bg-[#0B0D12] border border-white/10 px-4 py-3 text-white flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+        <div className="rounded-xl bg-[var(--surface-well)] dark:bg-white/[0.04] border border-[var(--border-subtle)] px-4 py-3 flex flex-wrap items-baseline justify-between gap-2">
+          <span className="font-sans text-xs font-medium text-slate-600 dark:text-zinc-400">
             {t("paiement.totalAPayer")}
           </span>
           <div className="flex items-baseline gap-2 tabular-nums">
-            <span className="font-display font-bold text-lg sm:text-xl tracking-tight text-white whitespace-nowrap">
+            <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-ice-white whitespace-nowrap">
               {formattedAmount}
             </span>
             {hasUSD && (
-              <span className="font-mono text-[11px] text-zinc-400 whitespace-nowrap">
+              <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 whitespace-nowrap">
                 ≈ ${Math.round(priceUSD!)} USD
               </span>
             )}
@@ -134,9 +134,9 @@ export function MonCashPayButton({
         </div>
       )}
 
-      {/* Sélecteur de méthode : lignes horizontales propres (zéro coupure sur sidebar étroite) */}
+      {/* Sélecteur de méthode : lignes tactiles avec indicateur radio */}
       <div className="space-y-2">
-        <p className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-zinc-400">
+        <p className="font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300">
           {t("paiement.choisirMethode")}
         </p>
 
@@ -151,25 +151,39 @@ export function MonCashPayButton({
             role="radio"
             aria-checked={selectedMethod === "moncash"}
             onClick={() => setSelectedMethod("moncash")}
-            className={`group w-full min-h-[56px] flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+            className={`group w-full min-h-[58px] flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
               selectedMethod === "moncash"
-                ? "bg-white dark:bg-[#161923] border-[#e6002c] ring-1 ring-[#e6002c]/30 shadow-xs"
+                ? "bg-white dark:bg-[#171B26] border-[#e6002c] ring-1 ring-[#e6002c]/25 shadow-xs"
                 : "bg-[var(--surface-well)]/75 dark:bg-white/[0.03] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
+              <span
+                className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                  selectedMethod === "moncash"
+                    ? "border-[#e6002c] bg-[#e6002c]"
+                    : "border-slate-400 dark:border-zinc-500 bg-transparent"
+                }`}
+                aria-hidden="true"
+              >
+                {selectedMethod === "moncash" && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                )}
+              </span>
+
               <PaymentBrandLogo method="moncash" size="sm" />
+
               <div className="min-w-0 flex-1">
                 <p className="font-display font-bold text-sm text-ice-white leading-tight">
                   {t("paiement.moncashTitre")}
                 </p>
-                <p className="font-sans text-[11px] text-slate-600 dark:text-zinc-400 leading-snug mt-0.5 truncate">
+                <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 leading-snug mt-0.5 truncate">
                   {t("paiement.moncashDesc")}
                 </p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t("paiement.statutDisponible")}</span>
             </span>
@@ -181,29 +195,43 @@ export function MonCashPayButton({
             role="radio"
             aria-checked={selectedMethod === "natcash"}
             onClick={() => setSelectedMethod("natcash")}
-            className={`group w-full min-h-[56px] flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+            className={`group w-full min-h-[58px] flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
               selectedMethod === "natcash"
-                ? "bg-amber-50/70 dark:bg-amber-950/25 border-amber-500/80 ring-1 ring-amber-500/30"
+                ? "bg-amber-50/75 dark:bg-amber-950/25 border-amber-500/80 ring-1 ring-amber-500/25"
                 : "bg-[var(--surface-well)]/55 dark:bg-white/[0.02] border-[var(--border-subtle)] opacity-85 hover:opacity-100 hover:border-[var(--border-strong)]"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
+              <span
+                className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                  selectedMethod === "natcash"
+                    ? "border-amber-600 bg-amber-600"
+                    : "border-slate-400 dark:border-zinc-500 bg-transparent"
+                }`}
+                aria-hidden="true"
+              >
+                {selectedMethod === "natcash" && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                )}
+              </span>
+
               <PaymentBrandLogo
                 method="natcash"
                 size="sm"
                 className={selectedMethod === "natcash" ? "" : "saturate-90"}
               />
+
               <div className="min-w-0 flex-1">
                 <p className="font-display font-bold text-sm text-ice-white leading-tight">
                   {t("paiement.natcashTitre")}
                 </p>
-                <p className="font-sans text-[11px] text-slate-600 dark:text-zinc-400 leading-snug mt-0.5 truncate">
+                <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 leading-snug mt-0.5 truncate">
                   {t("paiement.natcashDesc")}
                 </p>
               </div>
             </div>
 
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap shrink-0">
               <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t("paiement.statutAvenir")}</span>
             </span>
@@ -246,9 +274,9 @@ export function MonCashPayButton({
                 <PaymentBrandLogo
                   method="moncash"
                   size="sm"
-                  className="w-7 h-7 rounded-lg ring-1 ring-white/30"
+                  className="w-7 h-7 rounded-lg ring-2 ring-white/45 shadow-sm"
                 />
-                <span className="font-display font-bold text-[13px] sm:text-sm tracking-tight text-white whitespace-nowrap">
+                <span className="font-display font-bold text-sm tracking-tight text-white whitespace-nowrap">
                   {t("paiement.payerMonCash")}
                 </span>
               </span>
