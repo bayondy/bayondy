@@ -7,17 +7,28 @@ import {
   ArrowLeft,
   BookOpen,
   Calculator,
+  Check,
   CheckCircle2,
+  Circle,
+  ExternalLink,
   FileText,
+  Link2,
   PlayCircle,
+  Plus,
+  Rocket,
+  Save,
   Trash2,
 } from "lucide-react";
 import { adminFetch } from "@/lib/admin/apiClient";
 import {
+  computeCourseReadiness,
   computeTotalLessonsDuration,
   groupLessonsByModule,
+  normalizeDraftInitialLessons,
   slugifyCourseText,
+  type DraftInitialLesson,
 } from "@/lib/admin/courseHelpers";
+import { parseLessonVideoInput } from "@/lib/video/lessonVideo";
 import { CoverImageField } from "@/components/admin/CoverImageField";
 import { CourseCardPreview } from "@/components/admin/CourseCardPreview";
 import {
@@ -86,7 +97,7 @@ function SectionPanel({
           <span className="w-7 h-7 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] font-mono text-xs font-semibold text-brand-light tabular-nums flex items-center justify-center shrink-0">
             {step}
           </span>
-          <h2 className="font-display font-semibold text-ice-white text-base">
+          <h2 className="font-display font-bold tracking-[-0.015em] text-ice-white text-base sm:text-lg">
             {title}
           </h2>
         </div>
@@ -125,7 +136,13 @@ function AdminFormationDetailContent() {
     priceUSD: "",
     priceHTG: "",
   });
+  const [initialSnapshot, setInitialSnapshot] = useState<string>("");
   const [slugTouched, setSlugTouched] = useState(false);
+
+  // Initial draft lessons when creating a new course
+  const [draftLessons, setDraftLessons] = useState<DraftInitialLesson[]>([]);
+  const [publishAfterCreate, setPublishAfterCreate] = useState(false);
+  const [savingPhase, setSavingPhase] = useState<string | null>(null);
 
   const [saving, setSaving] = useState(false);
   const [courseErrors, setCourseErrors] = useState<string[]>([]);
@@ -137,9 +154,53 @@ function AdminFormationDetailContent() {
 
   const moduleGroups = useMemo(() => groupLessonsByModule(lessons), [lessons]);
   const totalLessonsDuration = useMemo(
-    () => computeTotalLessonsDuration(lessons),
-    [lessons]
+    () =>
+      isNew
+        ? computeTotalLessonsDuration(draftLessons)
+        : computeTotalLessonsDuration(lessons),
+    [isNew, draftLessons, lessons]
   );
+
+  const effectiveLessonsCount = useMemo(() => {
+    if (!isNew) return lessons.length;
+    return draftLessons.filter((d) => {
+      if (!d.title.trim() || !d.videoSource.trim()) return false;
+      return parseLessonVideoInput(d.videoSource).ok;
+    }).length;
+  }, [isNew, lessons.length, draftLessons]);
+
+  const effectiveModulesCount = useMemo(() => {
+    if (!isNew) return moduleGroups.length;
+    const modSet = new Set(
+      draftLessons
+        .filter((d) => d.title.trim() && d.videoSource.trim())
+        .map((d) => slugifyCourseText(d.moduleTitle.trim() || "Module 1", 80) || "modil-01")
+    );
+    return modSet.size;
+  }, [isNew, moduleGroups.length, draftLessons]);
+
+  const readiness = useMemo(
+    () =>
+      computeCourseReadiness({
+        title: form.title,
+        description: form.description,
+        coverUrl: form.coverUrl,
+        priceHTG: form.priceHTG,
+        priceUSD: form.priceUSD,
+        lessonsCount: effectiveLessonsCount,
+      }),
+    [
+      form.title,
+      form.description,
+      form.coverUrl,
+      form.priceHTG,
+      form.priceUSD,
+      effectiveLessonsCount,
+    ]
+  );
+
+  const currentSnapshot = useMemo(() => JSON.stringify(form), [form]);
+  const isDirty = !isNew && initialSnapshot !== "" && initialSnapshot !== currentSnapshot;
 
   const loadCourse = useCallback(async () => {
     if (isNew) return;
@@ -152,7 +213,7 @@ function AdminFormationDetailContent() {
       };
       setCourse(data.course);
       setLessons(data.lessons.filter((l) => !l.archived));
-      setForm({
+      const nextForm = {
         slug: data.course.slug,
         title: data.course.title,
         shortDescription: data.course.shortDescription,
@@ -164,7 +225,9 @@ function AdminFormationDetailContent() {
         coverUrl: data.course.coverUrl ?? "",
         priceUSD: data.course.priceUSD !== null ? String(data.course.priceUSD) : "",
         priceHTG: data.course.priceHTG !== null ? String(data.course.priceHTG) : "",
-      });
+      };
+      setForm(nextForm);
+      setInitialSnapshot(JSON.stringify(nextForm));
     } catch {
       // Ignorer erreur de refresh silencieux
     }
@@ -188,7 +251,7 @@ function AdminFormationDetailContent() {
           const activeLessons = data.lessons.filter((l) => !l.archived);
           setCourse(data.course);
           setLessons(activeLessons);
-          setForm({
+          const nextForm = {
             slug: data.course.slug,
             title: data.course.title,
             shortDescription: data.course.shortDescription,
@@ -200,13 +263,17 @@ function AdminFormationDetailContent() {
             coverUrl: data.course.coverUrl ?? "",
             priceUSD: data.course.priceUSD !== null ? String(data.course.priceUSD) : "",
             priceHTG: data.course.priceHTG !== null ? String(data.course.priceHTG) : "",
-          });
-          if (
-            typeof window !== "undefined" &&
-            new URLSearchParams(window.location.search).get("created") === "1"
-          ) {
-            setJustCreated(true);
-            setActiveTab("curriculum");
+          };
+          setForm(nextForm);
+          setInitialSnapshot(JSON.stringify(nextForm));
+          if (typeof window !== "undefined") {
+            const sp = new URLSearchParams(window.location.search);
+            if (sp.get("created") === "1") {
+              setJustCreated(true);
+              setActiveTab("curriculum");
+            } else if (sp.get("tab") === "details") {
+              setActiveTab("details");
+            }
           }
         }
       } catch {
@@ -229,12 +296,76 @@ function AdminFormationDetailContent() {
     }));
   };
 
+  const addDraftLessonRow = () => {
+    const lastModTitle =
+      draftLessons[draftLessons.length - 1]?.moduleTitle ||
+      t("admin.lecon.champModuleTitrePlaceholder");
+    setDraftLessons((prev) => [
+      ...prev,
+      {
+        id: `draft-${Date.now()}-${prev.length}`,
+        moduleTitle: lastModTitle,
+        title: "",
+        videoSource: "",
+        durationMinutes: 0,
+        isFreePreview: prev.length === 0,
+      },
+    ]);
+  };
+
+  const updateDraftLesson = (
+    draftId: string,
+    patch: Partial<DraftInitialLesson>
+  ) => {
+    setDraftLessons((prev) =>
+      prev.map((row) => (row.id === draftId ? { ...row, ...patch } : row))
+    );
+  };
+
+  const removeDraftLesson = (draftId: string) => {
+    setDraftLessons((prev) => prev.filter((row) => row.id !== draftId));
+  };
+
   const saveCourse = async () => {
-    setSaving(true);
     setCourseErrors([]);
     setCourseSuccess(false);
 
+    // Validate draft lessons first if creating
+    const activeDrafts = isNew
+      ? draftLessons.filter(
+          (d) => d.title.trim().length > 0 || d.videoSource.trim().length > 0
+        )
+      : [];
+
+    if (isNew && activeDrafts.length > 0) {
+      const draftValidationErrors: string[] = [];
+      activeDrafts.forEach((d, idx) => {
+        if (!d.title.trim()) {
+          draftValidationErrors.push(
+            `${t("catalogue.leconSingulier")} ${idx + 1} : ${t("admin.lecon.champTitre")}`
+          );
+        }
+        const parsed = parseLessonVideoInput(d.videoSource);
+        if (!parsed.ok) {
+          draftValidationErrors.push(
+            `${t("catalogue.leconSingulier")} ${idx + 1} : ${parsed.error}`
+          );
+        }
+      });
+      if (draftValidationErrors.length > 0) {
+        setCourseErrors(draftValidationErrors);
+        return;
+      }
+    }
+
+    setSaving(true);
+    setSavingPhase(isNew ? t("admin.formations.creationEnCours") : null);
+
     const normalizedSlug = slugifyCourseText(form.slug.trim() || form.title.trim(), 80);
+    const computedDraftDuration =
+      isNew && form.durationMinutes === 0 && activeDrafts.length > 0
+        ? computeTotalLessonsDuration(activeDrafts)
+        : form.durationMinutes;
 
     const payload: Record<string, unknown> = {
       title: form.title,
@@ -243,7 +374,7 @@ function AdminFormationDetailContent() {
       level: form.level,
       language: form.language,
       status: form.status,
-      durationMinutes: parseInt(String(form.durationMinutes), 10) || 0,
+      durationMinutes: parseInt(String(computedDraftDuration), 10) || 0,
       coverUrl: form.coverUrl.trim() || null,
       priceUSD: form.priceUSD !== "" ? parseFloat(form.priceUSD) : null,
       priceHTG: form.priceHTG !== "" ? parseFloat(form.priceHTG) : null,
@@ -259,6 +390,34 @@ function AdminFormationDetailContent() {
         });
         if (res.ok) {
           const data = (await res.json()) as { id: string };
+
+          // Create drafted initial lessons sequentially
+          if (activeDrafts.length > 0) {
+            setSavingPhase(t("admin.formations.creationLeconsEnCours"));
+            const normalized = normalizeDraftInitialLessons(activeDrafts);
+            for (const lessonPayload of normalized) {
+              const lessonRes = await adminFetch(
+                `/api/admin/courses/${data.id}/lessons`,
+                {
+                  method: "POST",
+                  body: JSON.stringify({ ...lessonPayload, courseId: data.id }),
+                }
+              );
+              if (!lessonRes.ok) {
+                // Redirect to curriculum editor if a lesson failed so admin doesn't lose the created course
+                router.replace(`/admin/formations/${data.id}?created=1`);
+                return;
+              }
+            }
+
+            if (publishAfterCreate && readiness.readyToPublish) {
+              await adminFetch(`/api/admin/courses/${data.id}`, {
+                method: "PATCH",
+                body: JSON.stringify({ status: "published" }),
+              }).catch(() => undefined);
+            }
+          }
+
           setJustCreated(true);
           router.replace(`/admin/formations/${data.id}?created=1`);
           return;
@@ -287,6 +446,7 @@ function AdminFormationDetailContent() {
       setCourseErrors([t("admin.erreurServeur")]);
     } finally {
       setSaving(false);
+      setSavingPhase(null);
     }
   };
 
@@ -337,7 +497,7 @@ function AdminFormationDetailContent() {
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-8 bg-[var(--surface-subtle)] rounded-xl w-64" />
+        <div className="h-36 bg-[#0B0D12] rounded-3xl border border-white/10" />
         <div className="h-48 bg-deep-navy rounded-2xl border border-[var(--border-subtle)]" />
       </div>
     );
@@ -345,97 +505,194 @@ function AdminFormationDetailContent() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Fil d'Ariane + En-tête */}
-      <div className="space-y-3">
-        <Link
-          href="/admin/formations"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-slate-600 dark:text-ice-white/65 hover:text-brand-light transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{t("admin.formations.retourListe")}</span>
-        </Link>
+      {/* Top Studio Header */}
+      <section className="relative overflow-hidden rounded-3xl bg-[#0B0D12] border border-white/10 text-white px-6 py-6 sm:px-8 sm:py-7 shadow-[0_24px_60px_-24px_rgba(7,8,10,0.4)]">
+        <div
+          className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full border border-white/[0.07]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-80"
+          style={{
+            background:
+              "radial-gradient(circle at 90% 15%, rgba(255,91,34,0.2) 0%, rgba(255,91,34,0.04) 38%, transparent 65%)",
+          }}
+          aria-hidden="true"
+        />
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="flex-1 min-w-0">
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-ice-white truncate">
-              {isNew ? t("admin.formations.nouvelle") : course?.title ?? ""}
-            </h1>
-            {course && (
-              <div className="flex items-center gap-2 mt-1 flex-wrap font-mono text-xs">
-                <span
-                  className={
+        <div className="relative z-10 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/admin/formations"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-zinc-300 hover:text-[#FF7A47] transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{t("admin.formations.retourListe")}</span>
+            </Link>
+
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF7A47]">
+              {isNew
+                ? t("admin.formations.heroNouvelleBadge")
+                : t("admin.formations.heroModifierBadge")}
+            </span>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <h1 className="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] leading-[1.08] text-white truncate">
+                {isNew
+                  ? form.title.trim() || t("admin.formations.nouvelle")
+                  : course?.title ?? ""}
+              </h1>
+              {course ? (
+                <div className="flex items-center gap-2.5 flex-wrap font-mono text-xs">
+                  <span
+                    className={
+                      course.status === "published"
+                        ? "text-emerald-400 font-semibold"
+                        : "text-amber-300 font-medium"
+                    }
+                  >
+                    {course.status === "published"
+                      ? t("admin.statut.publie")
+                      : t("admin.statut.brouillon")}
+                  </span>
+                  <span aria-hidden="true" className="text-zinc-600">
+                    ·
+                  </span>
+                  <span className="text-zinc-400">/{course.slug}</span>
+                  {isDirty && (
+                    <>
+                      <span aria-hidden="true" className="text-zinc-600">
+                        ·
+                      </span>
+                      <span className="text-[#FF7A47] font-medium">
+                        {t("admin.formations.modificationsNonEnregistrees")}
+                      </span>
+                    </>
+                  )}
+                </div>
+              ) : (
+                <p className="font-sans text-xs sm:text-sm text-zinc-300 max-w-2xl">
+                  {t("admin.formations.creationNote")}
+                </p>
+              )}
+            </div>
+
+            {!isNew && course && (
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {course.status === "published" && (
+                  <Link
+                    href={localize(`/formations/${course.slug}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-sans font-medium text-xs sm:text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-[#FF7A47] shrink-0" aria-hidden="true" />
+                    <span>{t("admin.formations.voirPagePublique")}</span>
+                  </Link>
+                )}
+                {lessons.length > 0 && (
+                  <Link
+                    href={localize(`/mes-formations/${course.slug}`)}
+                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-sans font-medium text-xs sm:text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                  >
+                    <PlayCircle className="w-4 h-4 text-[#FF7A47] shrink-0" aria-hidden="true" />
+                    <span>{t("catalogue.boutonAcceder")}</span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={toggleStatus}
+                  disabled={saving}
+                  className={`shrink-0 min-h-[42px] px-5 py-2 rounded-xl font-sans font-semibold text-xs sm:text-sm transition-all duration-200 disabled:opacity-50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     course.status === "published"
-                      ? "text-emerald-700 dark:text-emerald-300 font-semibold"
-                      : "text-slate-600 dark:text-ice-white/60 font-medium"
-                  }
+                      ? "bg-white text-[#0B0D12] hover:bg-zinc-100"
+                      : "bg-[#FF5B22] text-white hover:bg-[#E84D15]"
+                  }`}
                 >
-                  {course.status === "published"
-                    ? t("admin.statut.publie")
-                    : t("admin.statut.brouillon")}
-                </span>
-                <span aria-hidden="true" className="text-slate-600 dark:text-ice-white/30">
-                  ·
-                </span>
-                <span className="text-slate-600 dark:text-ice-white/55">/{course.slug}</span>
+                  {saving
+                    ? t("admin.enregistrement")
+                    : course.status === "published"
+                    ? t("admin.formations.depublier")
+                    : t("admin.formations.publier")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDeleteCourseError(null);
+                    setDeleteDialogOpen(true);
+                  }}
+                  disabled={saving || deletingCourse}
+                  className="shrink-0 inline-flex items-center gap-1.5 min-h-[42px] px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-300 hover:bg-red-500/25 font-sans font-medium text-xs sm:text-sm transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                >
+                  <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{t("admin.formations.supprimer")}</span>
+                </button>
               </div>
             )}
           </div>
 
-          {!isNew && course && (
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              {lessons.length > 0 && (
-                <Link
-                  href={localize(`/mes-formations/${course.slug}`)}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[var(--surface-elevated)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-slate-800 dark:text-ice-white/90 hover:text-brand-light hover:border-brand/50 font-sans font-medium text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
-                >
-                  <PlayCircle className="w-4 h-4 text-brand-light shrink-0" aria-hidden="true" />
-                  <span>{t("catalogue.boutonAcceder")}</span>
-                </Link>
+          {/* 3-Step Creation/Publishing Progress Strip */}
+          <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-mono">
+            <button
+              type="button"
+              onClick={() => {
+                if (!isNew) setActiveTab("details");
+              }}
+              className={`px-3.5 py-2 rounded-xl border flex items-center justify-between gap-2 text-left transition-colors ${
+                activeTab === "details"
+                  ? "bg-white/[0.1] border-white/25 text-white"
+                  : "bg-white/[0.03] border-white/10 text-zinc-300 hover:bg-white/[0.06]"
+              } ${!isNew ? "cursor-pointer" : "cursor-default"}`}
+            >
+              <span className="truncate">{t("admin.formations.etapeFiche")}</span>
+              {readiness.hasTitle && readiness.hasDescription ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              ) : (
+                <Circle className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
               )}
-              <button
-                type="button"
-                onClick={toggleStatus}
-                disabled={saving}
-                className={`shrink-0 min-h-[44px] px-5 py-2 rounded-full font-sans font-semibold text-sm transition-all duration-200 disabled:opacity-50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
-                  course.status === "published"
-                    ? "bg-white dark:bg-[var(--surface-elevated)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-slate-800 dark:text-ice-white/85 hover:border-brand/40"
-                    : "bg-brand text-[var(--brand-fg)] hover:bg-brand-dark dark:hover:bg-brand-light"
-                }`}
-              >
-                {saving
-                  ? t("admin.enregistrement")
-                  : course.status === "published"
-                  ? t("admin.formations.depublier")
-                  : t("admin.formations.publier")}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setDeleteCourseError(null);
-                  setDeleteDialogOpen(true);
-                }}
-                disabled={saving || deletingCourse}
-                className="shrink-0 inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 font-sans font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
-              >
-                <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{t("admin.formations.supprimer")}</span>
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
+            </button>
 
-      {isNew ? (
-        <div className="p-4 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/80 text-sm">
-          {t("admin.formations.creationNote")}
-        </div>
-      ) : (
-        justCreated && (
-          <div className="p-4 rounded-2xl bg-[var(--surface-active)] dark:bg-brand/10 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-ice-white text-sm flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 text-brand-light shrink-0" aria-hidden="true" />
-            <span>{t("admin.formations.creeeBanniere")}</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (!isNew) setActiveTab("curriculum");
+              }}
+              disabled={isNew}
+              className={`px-3.5 py-2 rounded-xl border flex items-center justify-between gap-2 text-left transition-colors ${
+                activeTab === "curriculum"
+                  ? "bg-white/[0.1] border-white/25 text-white"
+                  : "bg-white/[0.03] border-white/10 text-zinc-300 hover:bg-white/[0.06]"
+              } disabled:opacity-75 disabled:cursor-default ${!isNew ? "cursor-pointer" : ""}`}
+            >
+              <span className="truncate">{t("admin.formations.etapeProgramme")}</span>
+              {readiness.hasLessons ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              ) : (
+                <Circle className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
+              )}
+            </button>
+
+            <div className="px-3.5 py-2 rounded-xl border bg-white/[0.03] border-white/10 text-zinc-300 flex items-center justify-between gap-2">
+              <span className="truncate">{t("admin.formations.etapePublication")}</span>
+              {course?.status === "published" ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+              ) : readiness.readyToPublish ? (
+                <Rocket className="w-4 h-4 text-[#FF7A47] shrink-0" aria-hidden="true" />
+              ) : (
+                <Circle className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
+              )}
+            </div>
           </div>
-        )
+        </div>
+      </section>
+
+      {!isNew && justCreated && (
+        <div className="p-4 rounded-2xl bg-[var(--surface-active)] dark:bg-brand/10 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-ice-white text-sm flex items-center gap-3">
+          <CheckCircle2 className="w-5 h-5 text-brand-light shrink-0" aria-hidden="true" />
+          <span>{t("admin.formations.creeeBanniere")}</span>
+        </div>
       )}
 
       {/* Onglets de travail pour une formation existante */}
@@ -452,7 +709,7 @@ function AdminFormationDetailContent() {
             onClick={() => setActiveTab("curriculum")}
             className={`min-h-[42px] px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
               activeTab === "curriculum"
-                ? "bg-[#12141B] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
+                ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
                 : "text-slate-700 dark:text-ice-white/70 hover:text-ice-white"
             }`}
           >
@@ -470,7 +727,7 @@ function AdminFormationDetailContent() {
             onClick={() => setActiveTab("details")}
             className={`min-h-[42px] px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
               activeTab === "details"
-                ? "bg-[#12141B] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
+                ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
                 : "text-slate-700 dark:text-ice-white/70 hover:text-ice-white"
             }`}
           >
@@ -491,20 +748,24 @@ function AdminFormationDetailContent() {
         />
       )}
 
-      {/* Vue Fiche & Description structurée en 4 sections + aperçu catalogue */}
+      {/* Vue Fiche, Tarifs, Visuel, Premières leçons & Aperçu Studio */}
       {(isNew || activeTab === "details") && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-8 space-y-6">
             {courseErrors.length > 0 && (
-              <div className="p-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-300 text-xs space-y-1">
+              <div
+                role="alert"
+                className="p-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-300 text-xs space-y-1"
+              >
                 {courseErrors.map((e, i) => (
                   <div key={i}>{e}</div>
                 ))}
               </div>
             )}
             {courseSuccess && (
-              <div className="p-4 rounded-xl bg-[var(--surface-active)] dark:bg-brand/15 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-brand-light text-xs font-medium">
-                {t("admin.formations.succesEnregistrement")}
+              <div className="p-4 rounded-xl bg-[var(--surface-active)] dark:bg-brand/15 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-brand-light text-xs font-medium flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{t("admin.formations.succesEnregistrement")}</span>
               </div>
             )}
 
@@ -588,7 +849,7 @@ function AdminFormationDetailContent() {
               step="03"
               title={t("admin.formations.sectionTarifs")}
               action={
-                !isNew && totalLessonsDuration > 0 ? (
+                totalLessonsDuration > 0 ? (
                   <button
                     type="button"
                     onClick={() =>
@@ -663,19 +924,278 @@ function AdminFormationDetailContent() {
               />
             </SectionPanel>
 
+            {/* Quick Initial Lessons section during creation */}
+            {isNew && (
+              <SectionPanel
+                step="05"
+                title={t("admin.formations.sectionPremieresLecons")}
+                action={
+                  <button
+                    type="button"
+                    onClick={addDraftLessonRow}
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-sans text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
+                  >
+                    <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t("admin.formations.ajouterLeconInitiale")}</span>
+                  </button>
+                }
+              >
+                <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-ice-white/65">
+                  {t("admin.formations.premieresLeconsDesc")}
+                </p>
+
+                {draftLessons.length === 0 ? (
+                  <div className="p-5 rounded-xl bg-[var(--surface-well)] border border-dashed border-[var(--border-strong)] text-center space-y-3">
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-ice-white/60">
+                      {t("admin.formations.aucuneLeconInitiale")}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={addDraftLessonRow}
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-xs font-sans font-semibold text-ice-white hover:border-brand/50 hover:text-brand-light inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
+                      <span>{t("admin.formations.ajouterLeconInitiale")}</span>
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    {draftLessons.map((draft, dIdx) => {
+                      const parsed = draft.videoSource.trim()
+                        ? parseLessonVideoInput(draft.videoSource)
+                        : null;
+
+                      return (
+                        <div
+                          key={draft.id}
+                          className="p-4 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] space-y-3"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-xs font-semibold text-brand-light tabular-nums">
+                              {String(dIdx + 1).padStart(2, "0")} ·{" "}
+                              {t("catalogue.leconSingulier")}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removeDraftLesson(draft.id)}
+                              aria-label={t("admin.formations.supprimer")}
+                              className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-100 flex items-center justify-center cursor-pointer transition-colors"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            </button>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input
+                              type="text"
+                              value={draft.moduleTitle}
+                              onChange={(e) =>
+                                updateDraftLesson(draft.id, {
+                                  moduleTitle: e.target.value,
+                                })
+                              }
+                              placeholder={t("admin.lecon.champModuleTitrePlaceholder")}
+                              className={inputClass()}
+                            />
+                            <input
+                              type="text"
+                              value={draft.title}
+                              onChange={(e) =>
+                                updateDraftLesson(draft.id, { title: e.target.value })
+                              }
+                              placeholder={t("admin.lecon.champTitrePlaceholder")}
+                              className={inputClass()}
+                            />
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-[1fr_130px] gap-3 items-start">
+                            <div className="space-y-1">
+                              <div className="relative">
+                                <Link2
+                                  className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                                  aria-hidden="true"
+                                />
+                                <input
+                                  type="text"
+                                  value={draft.videoSource}
+                                  onChange={(e) =>
+                                    updateDraftLesson(draft.id, {
+                                      videoSource: e.target.value,
+                                    })
+                                  }
+                                  placeholder={t("admin.lecon.champVideoSourcePlaceholder")}
+                                  className={`${inputClass()} pl-10`}
+                                />
+                              </div>
+                              {parsed && (
+                                <p
+                                  className={`text-xs font-mono ${
+                                    parsed.ok
+                                      ? "text-emerald-700 dark:text-emerald-300"
+                                      : "text-red-600 dark:text-red-400"
+                                  }`}
+                                >
+                                  {parsed.ok
+                                    ? parsed.provider === "tiktok"
+                                      ? t("admin.lecon.sourceDetecteeTikTok")
+                                      : t("admin.lecon.sourceDetecteeYoutube")
+                                    : parsed.error}
+                                </p>
+                              )}
+                            </div>
+
+                            <input
+                              type="number"
+                              min={0}
+                              value={draft.durationMinutes}
+                              onChange={(e) =>
+                                updateDraftLesson(draft.id, {
+                                  durationMinutes: parseInt(e.target.value, 10) || 0,
+                                })
+                              }
+                              placeholder={t("admin.lecon.champDuree")}
+                              aria-label={t("admin.lecon.champDuree")}
+                              className={inputClass()}
+                            />
+                          </div>
+
+                          <label className="inline-flex items-center gap-2 text-xs font-sans text-slate-700 dark:text-ice-white/80 cursor-pointer select-none">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(draft.isFreePreview)}
+                              onChange={(e) =>
+                                updateDraftLesson(draft.id, {
+                                  isFreePreview: e.target.checked,
+                                })
+                              }
+                              className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer"
+                            />
+                            <span>{t("admin.lecon.champApercu")}</span>
+                          </label>
+                        </div>
+                      );
+                    })}
+
+                    {readiness.readyToPublish && (
+                      <label className="p-3.5 rounded-xl bg-[var(--surface-active)] dark:bg-brand/12 border border-[var(--home-orange-vivid)]/40 flex items-center gap-3 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={publishAfterCreate}
+                          onChange={(e) => setPublishAfterCreate(e.target.checked)}
+                          className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer shrink-0"
+                        />
+                        <span className="font-sans text-xs sm:text-sm font-semibold text-ice-white">
+                          {t("admin.formations.publierApresCreation")}
+                        </span>
+                      </label>
+                    )}
+                  </div>
+                )}
+              </SectionPanel>
+            )}
+
             <div className="flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={saveCourse}
                 disabled={saving}
-                className="min-h-[48px] px-7 py-3 rounded-full bg-brand text-[var(--brand-fg)] font-sans font-semibold text-sm hover:bg-brand-dark dark:hover:bg-brand-light disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[48px] px-7 py-3 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
               >
-                {saving ? t("admin.enregistrement") : t("admin.enregistrer")}
+                <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {savingPhase
+                    ? savingPhase
+                    : saving
+                    ? t("admin.enregistrement")
+                    : isNew
+                    ? publishAfterCreate && readiness.readyToPublish
+                      ? t("admin.formations.creerEtPublier")
+                      : t("admin.formations.creerEtContinuer")
+                    : t("admin.enregistrer")}
+                </span>
               </button>
             </div>
           </div>
 
-          <aside className="lg:col-span-4 lg:sticky lg:top-6">
+          <aside className="lg:col-span-4 lg:sticky lg:top-6 space-y-5">
+            {/* Dark Studio Readiness & Quick Save Panel */}
+            <div className="rounded-2xl bg-[#0B0D12] border border-white/10 p-5 text-white space-y-4 shadow-[0_18px_40px_-20px_rgba(7,8,10,0.45)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400">
+                  {t("admin.formations.etatPublication")}
+                </span>
+                <span
+                  className={`font-mono text-xs font-semibold tabular-nums ${
+                    readiness.readyToPublish ? "text-emerald-400" : "text-amber-300"
+                  }`}
+                >
+                  {readiness.readyToPublish
+                    ? t("admin.formations.pretAPublier")
+                    : t("admin.formations.nonPretAPublier")}{" "}
+                  · {readiness.completedRequired}/{readiness.totalRequired}
+                </span>
+              </div>
+
+              <ul className="divide-y divide-white/10 text-xs">
+                {[
+                  { label: t("admin.formations.checkTitre"), ok: readiness.hasTitle },
+                  {
+                    label: t("admin.formations.checkDescription"),
+                    ok: readiness.hasDescription,
+                  },
+                  { label: t("admin.formations.checkLecons"), ok: readiness.hasLessons },
+                  {
+                    label: t("admin.formations.checkCouverture"),
+                    ok: readiness.hasCover,
+                  },
+                  { label: t("admin.formations.checkTarif"), ok: readiness.hasPrice },
+                ].map((item, idx) => (
+                  <li
+                    key={`ready-${idx}`}
+                    className="py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2.5"
+                  >
+                    <span
+                      className={item.ok ? "text-zinc-100" : "text-zinc-400"}
+                    >
+                      {item.label}
+                    </span>
+                    {item.ok ? (
+                      <Check
+                        className="w-3.5 h-3.5 text-emerald-400 shrink-0"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Circle
+                        className="w-3.5 h-3.5 text-zinc-600 shrink-0"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                onClick={saveCourse}
+                disabled={saving}
+                className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
+              >
+                <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {savingPhase
+                    ? savingPhase
+                    : saving
+                    ? t("admin.enregistrement")
+                    : isNew
+                    ? publishAfterCreate && readiness.readyToPublish
+                      ? t("admin.formations.creerEtPublier")
+                      : t("admin.formations.creerEtContinuer")
+                    : t("admin.enregistrer")}
+                </span>
+              </button>
+            </div>
+
             <CourseCardPreview
               title={form.title}
               shortDescription={form.shortDescription}
@@ -683,9 +1203,13 @@ function AdminFormationDetailContent() {
               level={form.level}
               language={form.language}
               coverUrl={form.coverUrl}
-              durationMinutes={form.durationMinutes}
-              modulesCount={moduleGroups.length}
-              lessonsCount={lessons.length}
+              durationMinutes={
+                form.durationMinutes > 0
+                  ? form.durationMinutes
+                  : totalLessonsDuration
+              }
+              modulesCount={effectiveModulesCount}
+              lessonsCount={effectiveLessonsCount}
               priceUSD={form.priceUSD}
               priceHTG={form.priceHTG}
             />
@@ -717,7 +1241,7 @@ export default function AdminFormationDetailPage() {
     <Suspense
       fallback={
         <div className="space-y-6 animate-pulse">
-          <div className="h-8 bg-[var(--surface-subtle)] rounded-xl w-64" />
+          <div className="h-36 bg-[#0B0D12] rounded-3xl border border-white/10" />
           <div className="h-48 bg-deep-navy rounded-2xl border border-[var(--border-subtle)]" />
         </div>
       }

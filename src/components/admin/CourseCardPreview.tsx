@@ -76,7 +76,7 @@ export function CourseCardPreview({
               </p>
             )}
 
-            <h3 className="font-display font-bold text-lg text-ice-white line-clamp-2 leading-snug">
+            <h3 className="font-display font-bold text-lg tracking-[-0.02em] text-ice-white line-clamp-2 leading-snug">
               {title.trim() || t("admin.formations.champTitrePlaceholder")}
             </h3>
 

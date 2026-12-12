@@ -135,16 +135,16 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
-                  ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
+                  ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs font-semibold"
                   : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0 truncate">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
+                    active ? "text-[#FF5B22] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />
@@ -166,16 +166,16 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
-                  ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
+                  ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs font-semibold"
                   : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0 truncate">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
+                    active ? "text-[#FF5B22] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />

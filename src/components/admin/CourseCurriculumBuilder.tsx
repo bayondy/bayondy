@@ -1,15 +1,22 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import {
   Check,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  Copy,
+  ExternalLink,
+  Eye,
+  FileText,
   FolderPlus,
   Link2,
   Pencil,
+  Play,
   Plus,
+  Trash2,
   Video,
   X,
 } from "lucide-react";
@@ -50,6 +57,8 @@ interface CourseCurriculumBuilderProps {
   onLessonSaved?: () => void;
 }
 
+const HTTP_URL_RE = /^https?:\/\/.{1,2000}$/i;
+
 function fieldInputClass(error?: boolean) {
   return `w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border ${
     error ? "border-red-500 dark:border-red-400" : "border-[var(--border-strong)]"
@@ -72,7 +81,7 @@ function LessonFormPanel({
   forceNewModule?: boolean;
   defaultOrder: number;
   existingModules: Array<{ moduleId: string; moduleTitle: string }>;
-  onSave: (targetModuleKey: string) => Promise<void> | void;
+  onSave: (targetModuleKey: string, keepAdding?: boolean) => Promise<void> | void;
   onCancel: () => void;
 }) {
   const { t } = useI18n();
@@ -93,11 +102,16 @@ function LessonFormPanel({
     order: initial?.order ?? defaultOrder,
     videoSource: initialVideoSource,
     durationMinutes: initial?.durationMinutes ?? 0,
+    isFreePreview: Boolean(initial?.isFreePreview),
+    resources: Array.isArray(initial?.resources)
+      ? initial.resources.map((r) => ({ label: r.label, url: r.url }))
+      : ([] as Array<{ label: string; url: string }>),
   });
   const [moduleIdTouched, setModuleIdTouched] = useState(
     Boolean(initial?.moduleId || presetModule?.moduleId)
   );
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showIframePreview, setShowIframePreview] = useState(false);
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -105,6 +119,16 @@ function LessonFormPanel({
     if (!form.videoSource.trim()) return null;
     return parseLessonVideoInput(form.videoSource);
   }, [form.videoSource]);
+
+  const videoPreview = useMemo(() => {
+    if (!parsedVideo || !parsedVideo.ok) return null;
+    return getLessonPlaybackInfo({
+      videoProvider: parsedVideo.provider,
+      videoId: parsedVideo.videoId,
+      videoUrl: parsedVideo.videoUrl,
+      youtubeVideoId: parsedVideo.youtubeVideoId,
+    });
+  }, [parsedVideo]);
 
   const handleModuleTitleChange = (value: string) => {
     setForm((prev) => ({
@@ -125,9 +149,51 @@ function LessonFormPanel({
     }));
   };
 
-  const save = async () => {
-    setSaving(true);
+  const addResourceRow = () => {
+    if (form.resources.length >= 20) return;
+    setForm((prev) => ({
+      ...prev,
+      resources: [...prev.resources, { label: "", url: "" }],
+    }));
+  };
+
+  const updateResourceRow = (
+    idx: number,
+    field: "label" | "url",
+    value: string
+  ) => {
+    setForm((prev) => ({
+      ...prev,
+      resources: prev.resources.map((r, i) =>
+        i === idx ? { ...r, [field]: value } : r
+      ),
+    }));
+  };
+
+  const removeResourceRow = (idx: number) => {
+    setForm((prev) => ({
+      ...prev,
+      resources: prev.resources.filter((_, i) => i !== idx),
+    }));
+  };
+
+  const save = async (keepAdding = false) => {
     setErrors([]);
+
+    // Validate non-empty resource rows client-side before request
+    const nonEmptyResources = form.resources
+      .map((r) => ({ label: r.label.trim(), url: r.url.trim() }))
+      .filter((r) => r.label.length > 0 || r.url.length > 0);
+
+    const hasInvalidResource = nonEmptyResources.some(
+      (r) => !r.label || !HTTP_URL_RE.test(r.url)
+    );
+    if (hasInvalidResource) {
+      setErrors([t("admin.lecon.erreurRessourceInvalide")]);
+      return;
+    }
+
+    setSaving(true);
 
     const resolvedModuleId =
       form.moduleId.trim() || slugifyCourseText(form.moduleTitle, 80) || "modil-01";
@@ -139,7 +205,8 @@ function LessonFormPanel({
       order: form.order,
       videoSource: form.videoSource,
       durationMinutes: form.durationMinutes,
-      isFreePreview: false,
+      isFreePreview: form.isFreePreview,
+      resources: nonEmptyResources,
     };
 
     try {
@@ -162,7 +229,21 @@ function LessonFormPanel({
         );
         return;
       }
-      await onSave(resolvedModuleId);
+
+      if (keepAdding && !initial) {
+        setShowIframePreview(false);
+        setForm((prev) => ({
+          ...prev,
+          moduleId: resolvedModuleId,
+          title: "",
+          order: prev.order + 1,
+          videoSource: "",
+          durationMinutes: 0,
+          isFreePreview: false,
+          resources: [],
+        }));
+      }
+      await onSave(resolvedModuleId, keepAdding && !initial);
     } catch {
       setErrors([t("admin.erreurServeur")]);
     } finally {
@@ -171,9 +252,9 @@ function LessonFormPanel({
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-[var(--surface-well)] border border-[var(--home-orange-vivid)]/40 space-y-4">
+    <div className="p-4 sm:p-6 rounded-2xl bg-[var(--surface-well)] border border-[var(--home-orange-vivid)]/40 space-y-5">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-display font-semibold text-ice-white text-sm">
+        <h3 className="font-display font-bold text-ice-white text-base tracking-[-0.015em]">
           {initial
             ? t("admin.lecon.modifier")
             : forceNewModule
@@ -183,7 +264,7 @@ function LessonFormPanel({
       </div>
 
       {errors.length > 0 && (
-        <div className="p-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-300 text-xs space-y-1">
+        <div className="p-3.5 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-300 text-xs space-y-1">
           {errors.map((e, i) => (
             <div key={i}>{e}</div>
           ))}
@@ -191,7 +272,7 @@ function LessonFormPanel({
       )}
 
       {existingModules.length > 0 && !presetModule && (
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
             {t("admin.lecon.moduleSelectionne")}
           </span>
@@ -204,9 +285,9 @@ function LessonFormPanel({
                   key={`${mod.moduleId}-${mod.moduleTitle}`}
                   type="button"
                   onClick={() => selectExistingModule(mod)}
-                  className={`min-h-[40px] px-3 py-1.5 rounded-lg border text-xs font-sans transition-colors cursor-pointer ${
+                  className={`min-h-[40px] px-3.5 py-1.5 rounded-lg border text-xs font-sans transition-colors cursor-pointer ${
                     selected
-                      ? "bg-brand text-[var(--brand-fg)] border-brand font-semibold"
+                      ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] border-transparent font-semibold"
                       : "bg-white dark:bg-[var(--surface-elevated)] border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-ice-white/80 hover:border-brand/40"
                   }`}
                 >
@@ -220,7 +301,7 @@ function LessonFormPanel({
                 setModuleIdTouched(false);
                 setForm((prev) => ({ ...prev, moduleId: "", moduleTitle: "" }));
               }}
-              className={`min-h-[40px] px-3 py-1.5 rounded-lg border border-dashed text-xs font-sans font-medium cursor-pointer transition-colors ${
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-lg border border-dashed text-xs font-sans font-medium cursor-pointer transition-colors ${
                 form.moduleTitle === "" && !moduleIdTouched
                   ? "border-brand bg-brand/10 text-brand-light"
                   : "border-[var(--border-strong)] bg-white/75 dark:bg-transparent text-slate-700 dark:text-ice-white/70 hover:text-ice-white hover:border-brand/40"
@@ -275,7 +356,23 @@ function LessonFormPanel({
           />
         </div>
 
-        <div className="sm:col-span-2 space-y-1.5">
+        <div className="flex items-end pb-1">
+          <label className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] flex items-center gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={form.isFreePreview}
+              onChange={(e) =>
+                setForm((p) => ({ ...p, isFreePreview: e.target.checked }))
+              }
+              className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer shrink-0"
+            />
+            <span className="font-sans text-xs sm:text-sm font-medium text-ice-white">
+              {t("admin.lecon.champApercu")}
+            </span>
+          </label>
+        </div>
+
+        <div className="sm:col-span-2 space-y-2">
           <label className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/65 block">
             {t("admin.lecon.champVideoSource")}
           </label>
@@ -287,7 +384,10 @@ function LessonFormPanel({
             <input
               className={`${fieldInputClass(Boolean(parsedVideo && !parsedVideo.ok))} pl-10`}
               value={form.videoSource}
-              onChange={(e) => setForm((p) => ({ ...p, videoSource: e.target.value }))}
+              onChange={(e) => {
+                setShowIframePreview(false);
+                setForm((p) => ({ ...p, videoSource: e.target.value }));
+              }}
               placeholder={t("admin.lecon.champVideoSourcePlaceholder")}
             />
           </div>
@@ -296,26 +396,147 @@ function LessonFormPanel({
           </p>
 
           {parsedVideo && (
-            <div className="pt-0.5">
-              {parsedVideo.ok ? (
-                <p className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 dark:text-emerald-300">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {parsedVideo.provider === "tiktok"
-                      ? parsedVideo.needsShortResolve
-                        ? t("admin.lecon.sourceLienCourt")
-                        : `${t("admin.lecon.sourceDetecteeTikTok")} (${parsedVideo.videoId})`
-                      : `${t("admin.lecon.sourceDetecteeYoutube")} (${parsedVideo.videoId})`}
-                  </span>
-                </p>
+            <div className="pt-1 space-y-2.5">
+              {parsedVideo.ok && videoPreview ? (
+                <div className="rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {videoPreview.thumbnailUrl ? (
+                      <div className="relative w-20 aspect-video rounded-lg overflow-hidden bg-[#0B0D12] shrink-0 border border-white/10">
+                        <Image
+                          src={videoPreview.thumbnailUrl}
+                          alt={form.title || t("admin.lecon.apercuVideo")}
+                          fill
+                          referrerPolicy="no-referrer"
+                          sizes="80px"
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-14 h-10 rounded-lg bg-[#0B0D12] text-[#FF5B22] flex items-center justify-center shrink-0">
+                        <Video className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                    )}
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 dark:text-emerald-300 font-medium">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">
+                          {parsedVideo.provider === "tiktok"
+                            ? parsedVideo.needsShortResolve
+                              ? t("admin.lecon.sourceLienCourt")
+                              : `${t("admin.lecon.sourceDetecteeTikTok")} (${parsedVideo.videoId})`
+                            : `${t("admin.lecon.sourceDetecteeYoutube")} (${parsedVideo.videoId})`}
+                        </span>
+                      </p>
+                      <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                        {videoPreview.externalUrl || parsedVideo.videoUrl}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    {videoPreview.playableInIframe && videoPreview.embedUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setShowIframePreview((prev) => !prev)}
+                        className="min-h-[36px] px-3 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-well)] text-xs font-sans font-medium text-ice-white hover:border-brand/50 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <Play className="w-3.5 h-3.5 text-brand shrink-0" aria-hidden="true" />
+                        <span>{t("admin.formations.modeApercu")}</span>
+                      </button>
+                    )}
+                    {videoPreview.externalUrl && (
+                      <a
+                        href={videoPreview.externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("admin.lecon.apercuVideo")}
+                        className="w-9 h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-well)] text-slate-600 dark:text-zinc-300 hover:text-brand-light flex items-center justify-center transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </div>
               ) : (
                 <p className="text-xs text-red-600 dark:text-red-400">
-                  {parsedVideo.error}
+                  {!parsedVideo.ok ? parsedVideo.error : ""}
                 </p>
+              )}
+
+              {showIframePreview && videoPreview?.playableInIframe && videoPreview.embedUrl && (
+                <div className="aspect-video w-full max-w-md rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-black">
+                  <iframe
+                    src={videoPreview.embedUrl}
+                    title={form.title || t("admin.lecon.apercuVideo")}
+                    className="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
               )}
             </div>
           )}
         </div>
+      </div>
+
+      {/* Resources section */}
+      <div className="space-y-2.5 pt-2 border-t border-[var(--border-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-ice-white/65 block">
+              {t("admin.lecon.ressourcesLabel")}
+            </span>
+            <p className="text-xs text-slate-600 dark:text-ice-white/50 mt-0.5">
+              {t("admin.lecon.ressourcesHint")}
+            </p>
+          </div>
+          {form.resources.length < 20 && (
+            <button
+              type="button"
+              onClick={addResourceRow}
+              className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-xs font-sans font-medium text-ice-white hover:border-brand/50 hover:text-brand-light inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{t("admin.lecon.ajouterRessource")}</span>
+            </button>
+          )}
+        </div>
+
+        {form.resources.length > 0 && (
+          <div className="space-y-2">
+            {form.resources.map((resItem, rIdx) => (
+              <div
+                key={`res-row-${rIdx}`}
+                className="grid grid-cols-1 sm:grid-cols-[1fr_1.3fr_auto] gap-2 items-center"
+              >
+                <input
+                  type="text"
+                  value={resItem.label}
+                  onChange={(e) => updateResourceRow(rIdx, "label", e.target.value)}
+                  placeholder={t("admin.lecon.ressourceNomPlaceholder")}
+                  maxLength={200}
+                  className={fieldInputClass()}
+                />
+                <input
+                  type="url"
+                  value={resItem.url}
+                  onChange={(e) => updateResourceRow(rIdx, "url", e.target.value)}
+                  placeholder={t("admin.lecon.ressourceUrlPlaceholder")}
+                  className={fieldInputClass()}
+                />
+                <button
+                  type="button"
+                  onClick={() => removeResourceRow(rIdx)}
+                  aria-label={t("admin.lecon.supprimerRessource")}
+                  title={t("admin.lecon.supprimerRessource")}
+                  className="w-11 h-11 rounded-xl border border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-500/20 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                >
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div>
@@ -370,20 +591,32 @@ function LessonFormPanel({
         )}
       </div>
 
-      <div className="flex items-center gap-3 pt-1">
+      <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="button"
-          onClick={save}
+          onClick={() => void save(false)}
           disabled={saving}
-          className="min-h-[44px] px-5 py-2.5 rounded-full bg-brand text-[var(--brand-fg)] font-sans font-semibold text-sm hover:bg-brand-dark dark:hover:bg-brand-light disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FF5B22] text-white font-sans font-semibold text-sm hover:bg-[#E84D15] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
         >
           {saving ? t("admin.enregistrement") : t("admin.enregistrer")}
         </button>
+
+        {!initial && (
+          <button
+            type="button"
+            onClick={() => void save(true)}
+            disabled={saving}
+            className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#0B0D12] text-white dark:bg-[var(--surface-elevated)] dark:border dark:border-[var(--border-strong)] font-sans font-semibold text-sm hover:bg-[#1E222B] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+          >
+            {t("admin.lecon.enregistrerEtNouvelle")}
+          </button>
+        )}
+
         <button
           type="button"
           onClick={onCancel}
           disabled={saving}
-          className="min-h-[44px] px-5 py-2.5 rounded-full bg-white dark:bg-[var(--surface-elevated)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-slate-800 dark:text-ice-white/80 font-sans font-medium text-sm hover:text-slate-950 dark:hover:text-ice-white hover:border-brand/40 disabled:opacity-50 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="min-h-[44px] px-5 py-2.5 rounded-full bg-white dark:bg-[var(--surface-elevated)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-slate-800 dark:text-ice-white/80 font-sans font-medium text-sm hover:text-slate-950 dark:hover:text-ice-white hover:border-brand/40 disabled:opacity-50 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
         >
           {t("admin.annuler")}
         </button>
@@ -423,6 +656,7 @@ export function CourseCurriculumBuilder({
   const [renameValue, setRenameValue] = useState("");
   const [busyModuleKey, setBusyModuleKey] = useState<string | null>(null);
   const [movingLessonId, setMovingLessonId] = useState<string | null>(null);
+  const [duplicatingLessonId, setDuplicatingLessonId] = useState<string | null>(null);
   const [archivingLessonId, setArchivingLessonId] = useState<string | null>(null);
 
   const allCollapsed =
@@ -505,6 +739,34 @@ export function CourseCurriculumBuilder({
     }
   };
 
+  const duplicateLesson = async (lesson: CurriculumLesson) => {
+    const videoSource =
+      lesson.videoUrl || lesson.videoId || lesson.youtubeVideoId || "";
+    if (!videoSource) return;
+    setDuplicatingLessonId(lesson.id);
+    try {
+      const res = await adminFetch(`/api/admin/courses/${courseId}/lessons`, {
+        method: "POST",
+        body: JSON.stringify({
+          courseId,
+          moduleId: lesson.moduleId,
+          moduleTitle: lesson.moduleTitle,
+          title: `${lesson.title} (copie)`.slice(0, 300),
+          order: nextLessonOrder,
+          videoSource,
+          durationMinutes: lesson.durationMinutes ?? 0,
+          isFreePreview: Boolean(lesson.isFreePreview),
+          resources: Array.isArray(lesson.resources) ? lesson.resources : [],
+        }),
+      });
+      if (res.ok) {
+        await onRefresh();
+      }
+    } finally {
+      setDuplicatingLessonId(null);
+    }
+  };
+
   const archiveLesson = async (lessonId: string) => {
     setArchivingLessonId(lessonId);
     try {
@@ -526,10 +788,12 @@ export function CourseCurriculumBuilder({
     return (lastInModule.order || nextLessonOrder - 1) + 1;
   };
 
-  const handleSaved = async (targetModuleKey: string) => {
-    setGlobalFormMode(null);
-    setAddingInModuleKey(null);
-    setEditingLessonId(null);
+  const handleSaved = async (targetModuleKey: string, keepAdding = false) => {
+    if (!keepAdding) {
+      setGlobalFormMode(null);
+      setAddingInModuleKey(null);
+      setEditingLessonId(null);
+    }
     setCollapsedModules((prev) => {
       if (!prev.has(targetModuleKey)) return prev;
       const next = new Set(prev);
@@ -545,7 +809,7 @@ export function CourseCurriculumBuilder({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h2 className="font-display font-semibold text-ice-white text-lg">
+            <h2 className="font-display font-bold text-ice-white text-lg tracking-[-0.02em]">
               {t("admin.lecons.titre")}
             </h2>
             <span className="font-mono text-xs text-brand-light tabular-nums">
@@ -597,7 +861,7 @@ export function CourseCurriculumBuilder({
               setAddingInModuleKey(null);
               setEditingLessonId(null);
             }}
-            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-brand text-[var(--brand-fg)] font-sans font-semibold text-xs sm:text-sm hover:bg-brand-dark dark:hover:bg-brand-light transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t("admin.lecons.ajouter")}</span>
@@ -679,7 +943,7 @@ export function CourseCurriculumBuilder({
                       </div>
                     ) : (
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-display font-semibold text-sm sm:text-base text-ice-white truncate">
+                        <h3 className="font-display font-bold text-sm sm:text-base tracking-[-0.01em] text-ice-white truncate">
                           {group.moduleTitle || t("admin.lecons.moduleSansTitre")}
                         </h3>
                         <p className="font-mono text-[11px] text-slate-600 dark:text-ice-white/55 tabular-nums">
@@ -787,6 +1051,10 @@ export function CourseCurriculumBuilder({
 
                     {group.lessons.map((lesson, lessonIdx) => {
                       const playback = getLessonPlaybackInfo(lesson);
+                      const resourcesCount = Array.isArray(lesson.resources)
+                        ? lesson.resources.length
+                        : 0;
+
                       return (
                         <div key={lesson.id}>
                           {editingLessonId === lesson.id ? (
@@ -830,7 +1098,7 @@ export function CourseCurriculumBuilder({
                                     <span className="font-mono text-xs text-brand-light shrink-0 tabular-nums">
                                       {String(lessonIdx + 1).padStart(2, "0")}
                                     </span>
-                                    <span className="font-sans font-medium text-ice-white text-sm truncate">
+                                    <span className="font-sans font-semibold text-ice-white text-sm truncate">
                                       {lesson.title}
                                     </span>
                                   </div>
@@ -845,11 +1113,42 @@ export function CourseCurriculumBuilder({
                                         </span>
                                       </>
                                     )}
+                                    {lesson.isFreePreview && (
+                                      <>
+                                        <span aria-hidden="true">·</span>
+                                        <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300 font-medium">
+                                          <Eye className="w-3 h-3" aria-hidden="true" />
+                                          {t("admin.lecon.apercu")}
+                                        </span>
+                                      </>
+                                    )}
+                                    {resourcesCount > 0 && (
+                                      <>
+                                        <span aria-hidden="true">·</span>
+                                        <span className="inline-flex items-center gap-1">
+                                          <FileText className="w-3 h-3" aria-hidden="true" />
+                                          {resourcesCount}{" "}
+                                          {resourcesCount > 1
+                                            ? t("admin.lecon.nbRessources")
+                                            : t("admin.lecon.nbRessourceSingulier")}
+                                        </span>
+                                      </>
+                                    )}
                                   </div>
                                 </div>
                               </div>
 
                               <div className="flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--border-faint)]">
+                                <button
+                                  type="button"
+                                  onClick={() => duplicateLesson(lesson)}
+                                  disabled={duplicatingLessonId === lesson.id}
+                                  title={t("admin.lecon.dupliquer")}
+                                  aria-label={`${t("admin.lecon.dupliquer")} ${lesson.title}`}
+                                  className="w-10 h-10 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-700 dark:text-ice-white/75 hover:text-brand-light hover:border-brand/40 flex items-center justify-center disabled:opacity-40 cursor-pointer transition-colors"
+                                >
+                                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
                                 <button
                                   type="button"
                                   onClick={() => {

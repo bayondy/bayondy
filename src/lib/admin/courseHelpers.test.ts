@@ -1,12 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  computeCourseReadiness,
   computeNextLessonOrder,
   computeOrderUpdatesForLessonInModule,
   computeOrderUpdatesForModuleMove,
   computeOrderUpdatesForMove,
   computeTotalLessonsDuration,
   groupLessonsByModule,
+  normalizeDraftInitialLessons,
   slugifyCourseText,
 } from "./courseHelpers";
 
@@ -86,4 +88,64 @@ test("computeOrderUpdatesForModuleMove reorders full modules sequentially", () =
     { id: "l2", order: 3 },
   ]);
 });
+
+test("computeCourseReadiness validates required publish fields and optional polish", () => {
+  const incomplete = computeCourseReadiness({
+    title: "React",
+    description: "",
+    coverUrl: "",
+    priceHTG: "",
+    priceUSD: "",
+    lessonsCount: 0,
+  });
+  assert.equal(incomplete.readyToPublish, false);
+  assert.equal(incomplete.completedRequired, 1);
+  assert.equal(incomplete.totalRequired, 3);
+  assert.equal(incomplete.hasCover, false);
+  assert.equal(incomplete.hasPrice, false);
+
+  const ready = computeCourseReadiness({
+    title: "React",
+    description: "Apprendre React",
+    coverUrl: "https://example.com/cover.jpg",
+    priceHTG: "2500",
+    priceUSD: "",
+    lessonsCount: 2,
+  });
+  assert.equal(ready.readyToPublish, true);
+  assert.equal(ready.completedRequired, 3);
+  assert.equal(ready.hasCover, true);
+  assert.equal(ready.hasPrice, true);
+});
+
+test("normalizeDraftInitialLessons derives moduleIds and sequential orders", () => {
+  const normalized = normalizeDraftInitialLessons([
+    {
+      id: "d1",
+      moduleTitle: "Modil 1 : Baz yo",
+      title: "  Entwodiksyon  ",
+      videoSource: " https://youtu.be/dQw4w9WgXcQ ",
+      durationMinutes: 12,
+      isFreePreview: true,
+    },
+    {
+      id: "d2",
+      moduleTitle: "",
+      title: "Dezyèm leson",
+      videoSource: "dQw4w9WgXcQ",
+      durationMinutes: -5,
+    },
+  ]);
+
+  assert.equal(normalized.length, 2);
+  assert.equal(normalized[0].moduleId, "modil-1-baz-yo");
+  assert.equal(normalized[0].title, "Entwodiksyon");
+  assert.equal(normalized[0].order, 1);
+  assert.equal(normalized[0].isFreePreview, true);
+  assert.equal(normalized[1].moduleTitle, "Module 1");
+  assert.equal(normalized[1].order, 2);
+  assert.equal(normalized[1].durationMinutes, 0);
+  assert.equal(normalized[1].isFreePreview, false);
+});
+
 

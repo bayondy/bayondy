@@ -183,3 +183,93 @@ export function computeTotalLessonsDuration(
   }, 0);
 }
 
+export interface CourseReadinessInput {
+  title: string;
+  description: string;
+  coverUrl?: string | null;
+  priceHTG?: string | number | null;
+  priceUSD?: string | number | null;
+  lessonsCount: number;
+}
+
+export interface CourseReadinessResult {
+  hasTitle: boolean;
+  hasDescription: boolean;
+  hasLessons: boolean;
+  hasCover: boolean;
+  hasPrice: boolean;
+  readyToPublish: boolean;
+  completedRequired: number;
+  totalRequired: number;
+}
+
+function hasValidNumericPrice(v: string | number | null | undefined): boolean {
+  if (v === null || v === undefined || v === "") return false;
+  const num = typeof v === "number" ? v : Number.parseFloat(String(v));
+  return Number.isFinite(num) && num >= 0;
+}
+
+export function computeCourseReadiness(
+  input: CourseReadinessInput
+): CourseReadinessResult {
+  const hasTitle = input.title.trim().length > 0;
+  const hasDescription = input.description.trim().length > 0;
+  const hasLessons = input.lessonsCount >= 1;
+  const hasCover = typeof input.coverUrl === "string" && input.coverUrl.trim().length > 0;
+  const hasPrice =
+    hasValidNumericPrice(input.priceHTG) || hasValidNumericPrice(input.priceUSD);
+
+  const requiredChecks = [hasTitle, hasDescription, hasLessons];
+  const completedRequired = requiredChecks.filter(Boolean).length;
+
+  return {
+    hasTitle,
+    hasDescription,
+    hasLessons,
+    hasCover,
+    hasPrice,
+    readyToPublish: hasTitle && hasDescription && hasLessons,
+    completedRequired,
+    totalRequired: requiredChecks.length,
+  };
+}
+
+export interface DraftInitialLesson {
+  id: string;
+  moduleTitle: string;
+  title: string;
+  videoSource: string;
+  durationMinutes: number;
+  isFreePreview?: boolean;
+}
+
+export function normalizeDraftInitialLessons(
+  drafts: ReadonlyArray<DraftInitialLesson>
+): Array<{
+  moduleId: string;
+  moduleTitle: string;
+  title: string;
+  order: number;
+  videoSource: string;
+  durationMinutes: number;
+  isFreePreview: boolean;
+}> {
+  return drafts.map((draft, idx) => {
+    const moduleTitle = draft.moduleTitle.trim() || "Module 1";
+    const moduleId = slugifyCourseText(moduleTitle, 80) || "modil-01";
+    return {
+      moduleId,
+      moduleTitle,
+      title: draft.title.trim(),
+      order: idx + 1,
+      videoSource: draft.videoSource.trim(),
+      durationMinutes:
+        typeof draft.durationMinutes === "number" && Number.isFinite(draft.durationMinutes)
+          ? Math.max(0, Math.round(draft.durationMinutes))
+          : 0,
+      isFreePreview: Boolean(draft.isFreePreview),
+    };
+  });
+}
+
+
