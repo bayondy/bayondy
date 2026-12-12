@@ -7,6 +7,7 @@ import { localizePath } from "@/lib/i18n/routing";
 import { getPublishedCourses } from "@/lib/courses/queries";
 import { extractCourseExcerpt } from "@/lib/courses/description";
 import { formatDuration } from "@/lib/courses/format";
+import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
 import { PriceTag } from "@/components/course/PriceTag";
 import { CoverImage } from "@/components/ui/CoverImage";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,17 +25,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
       ? t(`catalogue.coursEnLangue.${course.language}`, lang)
       : "";
     const durationText = formatDuration(course.durationMinutes);
-    const lessonsLabel =
-      course.lessonsCount > 0
-        ? `${course.lessonsCount} ${
-            course.lessonsCount > 1
-              ? t("catalogue.lecons", lang)
-              : t("catalogue.leconSingulier", lang)
-          }`
-        : "";
-    const metaParts = [levelLabel, languageLabel, lessonsLabel, durationText].filter(
-      Boolean
-    );
+    const metaParts = [levelLabel, languageLabel].filter(Boolean);
 
     const excerpt = extractCourseExcerpt(
       course.shortDescription,
@@ -42,14 +33,38 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
       170
     );
 
-    const firstLessons = (Array.isArray(course.syllabus) ? course.syllabus : [])
-      .flatMap((mod) =>
-        (Array.isArray(mod.lessons) ? mod.lessons : []).map((lesson) => ({
-          title: lesson.title,
-          moduleTitle: mod.title,
-        }))
-      )
-      .slice(0, 3);
+    const syllabusModules = Array.isArray(course.syllabus) ? course.syllabus : [];
+    const modulesCount = syllabusModules.length;
+
+    const moduleLeadLessons = syllabusModules
+      .map((mod) => {
+        const firstLesson = Array.isArray(mod.lessons) ? mod.lessons[0] : null;
+        return firstLesson
+          ? { title: firstLesson.title, moduleTitle: mod.title }
+          : null;
+      })
+      .filter((item): item is { title: string; moduleTitle: string } => Boolean(item));
+
+    const firstLessons =
+      moduleLeadLessons.length >= 2
+        ? moduleLeadLessons.slice(0, 3)
+        : syllabusModules
+            .flatMap((mod) =>
+              (Array.isArray(mod.lessons) ? mod.lessons : []).map((lesson) => ({
+                title: lesson.title,
+                moduleTitle: mod.title,
+              }))
+            )
+            .slice(0, 3);
+
+    const uniquePreviewModules = Array.from(
+      new Set(firstLessons.map((item) => item.moduleTitle.trim()).filter(Boolean))
+    );
+    const hasDistinctModules = uniquePreviewModules.length > 1;
+    const singleModuleHeader =
+      !hasDistinctModules && uniquePreviewModules.length === 1
+        ? uniquePreviewModules[0]
+        : null;
 
     const courseHref = localizePath(`/formations/${course.slug}`, lang);
 
@@ -80,13 +95,13 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
           </Reveal>
 
           <Reveal delayMs={60}>
-            <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-              <div className="lg:col-span-6">
+            <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] dark:border-white/12 shadow-[var(--card-shadow)] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-stretch">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-4">
                 <Link
                   href={courseHref}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block rounded-xl overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--home-orange-vivid)]/50 transition-colors"
+                  className="block rounded-xl overflow-hidden border border-[var(--border-subtle)] dark:border-white/12 hover:border-[var(--home-orange-vivid)]/55 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.65)] transition-colors bg-[var(--surface-well)]"
                 >
                   <CoverImage
                     src={course.coverUrl}
@@ -101,6 +116,53 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                     symbolSize={48}
                   />
                 </Link>
+
+                <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/75">
+                  <div className="px-3 py-3 text-center">
+                    <p className="font-display font-bold text-base sm:text-lg text-ice-white tabular-nums leading-none">
+                      {modulesCount > 0 ? modulesCount : "—"}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate">
+                      {modulesCount === 1
+                        ? t("catalogue.moduleSingulier", lang)
+                        : t("catalogue.modules", lang)}
+                    </p>
+                  </div>
+
+                  <div className="px-3 py-3 text-center">
+                    <p className="font-display font-bold text-base sm:text-lg text-ice-white tabular-nums leading-none">
+                      {course.lessonsCount > 0 ? course.lessonsCount : "—"}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate">
+                      {course.lessonsCount === 1
+                        ? t("catalogue.leconSingulier", lang)
+                        : t("catalogue.lecons", lang)}
+                    </p>
+                  </div>
+
+                  <div className="px-3 py-3 text-center">
+                    {durationText ? (
+                      <>
+                        <p className="font-display font-bold text-base sm:text-lg text-ice-white tabular-nums leading-none">
+                          {durationText}
+                        </p>
+                        <p className="mt-1 font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate">
+                          {t("catalogue.dureeLabel", lang)}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="inline-flex items-center justify-center gap-1.5 font-display font-bold text-sm sm:text-base text-ice-white leading-none">
+                          <PaymentBrandLogo method="moncash" size="xs" />
+                          <span>{t("paiement.moncashTitre", lang)}</span>
+                        </p>
+                        <p className="mt-1 font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate">
+                          {t("paiement.accesTypeValeur", lang)}
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </div>
               </div>
 
               <div className="lg:col-span-6 flex flex-col justify-between gap-6">
@@ -111,7 +173,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                     </p>
                   )}
 
-                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-ice-white tracking-tight leading-[1.12] text-balance">
+                  <h3 className="font-display font-bold text-2xl sm:text-[1.9rem] text-ice-white tracking-tight leading-[1.12] text-balance">
                     <Link
                       href={courseHref}
                       className="hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
@@ -121,7 +183,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   </h3>
 
                   {excerpt && (
-                    <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
+                    <p className="text-sm sm:text-[15px] text-slate-700 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
                       {excerpt}
                     </p>
                   )}
@@ -129,9 +191,16 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
 
                 {firstLessons.length > 0 && (
                   <div className="space-y-2">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400">
-                      {t("catalogue.programme", lang)}
-                    </p>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400">
+                        {t("catalogue.programme", lang)}
+                      </p>
+                      {singleModuleHeader && (
+                        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 truncate max-w-[180px]">
+                          {singleModuleHeader}
+                        </span>
+                      )}
+                    </div>
                     <div className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
                       {firstLessons.map((lesson, idx) => (
                         <div
@@ -146,8 +215,8 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                               {lesson.title}
                             </p>
                           </div>
-                          {lesson.moduleTitle && (
-                            <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate shrink-0 max-w-[170px]">
+                          {hasDistinctModules && lesson.moduleTitle && (
+                            <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate shrink-0 max-w-[160px]">
                               {lesson.moduleTitle}
                             </span>
                           )}
@@ -157,22 +226,25 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <div className="space-y-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
+                  <div className="min-w-0 space-y-1.5">
                     <PriceTag
                       priceUSD={course.priceUSD}
                       priceHTG={course.priceHTG}
-                      size="sm"
+                      size="lg"
                       lang={lang}
                     />
-                    <p className="font-sans text-xs text-slate-600 dark:text-zinc-400">
-                      {t("paiement.uniquePaiement", lang)} · {t("paiement.moncashTitre", lang)}
+                    <p className="inline-flex items-center gap-1.5 font-sans text-xs text-slate-600 dark:text-zinc-400">
+                      <PaymentBrandLogo method="moncash" size="xs" />
+                      <span>
+                        {t("paiement.moncashTitre", lang)} · {t("paiement.accesTypeValeur", lang)}
+                      </span>
                     </p>
                   </div>
 
                   <Link
                     href={courseHref}
-                    className="group/btn inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[46px] px-5 sm:px-6 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
                   >
                     <span>{t("catalogue.gadeFormasyon", lang)}</span>
                     <ArrowRight

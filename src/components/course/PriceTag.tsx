@@ -37,12 +37,17 @@ export function PriceTag({
     );
   }
 
+  const roundedUSD =
+    typeof priceUSD === "number" && Number.isFinite(priceUSD) && priceUSD > 0
+      ? `$${Math.round(priceUSD)} USD`
+      : null;
+
   return (
     <div className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums ${className}`}>
       {formattedHTG && (
         <span
           className={`font-display font-bold tracking-tight text-ice-white leading-none ${
-            size === "lg" ? "text-3xl sm:text-[34px]" : "text-lg sm:text-xl"
+            size === "lg" ? "text-2xl sm:text-[30px]" : "text-lg sm:text-xl"
           }`}
         >
           {formattedHTG}
@@ -50,11 +55,11 @@ export function PriceTag({
       )}
       {formattedUSD && (
         <span
-          className={`font-mono text-slate-700 dark:text-zinc-300 ${
+          className={`font-mono text-slate-600 dark:text-zinc-300 ${
             size === "lg" ? "text-xs sm:text-sm" : "text-xs"
           }`}
         >
-          {formattedHTG ? `≈ ${formattedUSD}` : formattedUSD}
+          {formattedHTG ? `≈ ${roundedUSD ?? formattedUSD}` : formattedUSD}
         </span>
       )}
     </div>
