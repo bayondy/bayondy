@@ -1,14 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildModuleBatchPayloads,
+  buildNextModuleDefaultTitle,
   computeCourseReadiness,
   computeNextLessonOrder,
   computeOrderUpdatesForLessonInModule,
   computeOrderUpdatesForModuleMove,
   computeOrderUpdatesForMove,
   computeTotalLessonsDuration,
+  groupDraftLessonsByModule,
   groupLessonsByModule,
   normalizeDraftInitialLessons,
+  parseBulkModuleLines,
   slugifyCourseText,
 } from "./courseHelpers";
 
@@ -146,6 +150,43 @@ test("normalizeDraftInitialLessons derives moduleIds and sequential orders", () 
   assert.equal(normalized[1].order, 2);
   assert.equal(normalized[1].durationMinutes, 0);
   assert.equal(normalized[1].isFreePreview, false);
+});
+
+test("buildNextModuleDefaultTitle, parseBulkModuleLines, and buildModuleBatchPayloads work cleanly", () => {
+  assert.equal(buildNextModuleDefaultTitle(0), "Module 1");
+  assert.equal(buildNextModuleDefaultTitle(2, "Modil"), "Modil 3");
+
+  const parsed = parseBulkModuleLines(
+    "Introduction | https://youtu.be/dQw4w9WgXcQ | 12 min\nhttps://www.tiktok.com/@bayondy/video/1234567890123456789\nAtelier pratique ; https://youtu.be/abc123def45"
+  );
+  assert.equal(parsed.length, 3);
+  assert.equal(parsed[0].title, "Introduction");
+  assert.equal(parsed[0].durationMinutes, 12);
+  assert.equal(parsed[1].title, "Leçon 2");
+  assert.equal(parsed[1].videoSource, "https://www.tiktok.com/@bayondy/video/1234567890123456789");
+  assert.equal(parsed[2].title, "Atelier pratique");
+
+  const batch = buildModuleBatchPayloads({
+    moduleTitle: "  Module 2 : Pratique  ",
+    startOrder: 5,
+    lessons: parsed,
+  });
+  assert.equal(batch[0].moduleId, "module-2-pratique");
+  assert.equal(batch[0].order, 5);
+  assert.equal(batch[2].order, 7);
+});
+
+test("groupDraftLessonsByModule groups initial course drafts by module preserving order", () => {
+  const groups = groupDraftLessonsByModule([
+    { id: "1", moduleTitle: "Module 1 : Bases", title: "L1", videoSource: "", durationMinutes: 10 },
+    { id: "2", moduleTitle: "Module 2 : Projet", title: "L2", videoSource: "", durationMinutes: 15 },
+    { id: "3", moduleTitle: "Module 1 : Bases", title: "L3", videoSource: "", durationMinutes: 5 },
+  ]);
+  assert.equal(groups.length, 2);
+  assert.equal(groups[0].moduleTitle, "Module 1 : Bases");
+  assert.equal(groups[0].totalDurationMinutes, 15);
+  assert.deepEqual(groups[0].lessons.map((l) => l.id), ["1", "3"]);
+  assert.equal(groups[1].moduleTitle, "Module 2 : Projet");
 });
 
 

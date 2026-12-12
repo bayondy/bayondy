@@ -12,6 +12,7 @@ import {
   Circle,
   ExternalLink,
   FileText,
+  FolderPlus,
   Link2,
   PlayCircle,
   Plus,
@@ -21,8 +22,10 @@ import {
 } from "lucide-react";
 import { adminFetch } from "@/lib/admin/apiClient";
 import {
+  buildNextModuleDefaultTitle,
   computeCourseReadiness,
   computeTotalLessonsDuration,
+  groupDraftLessonsByModule,
   groupLessonsByModule,
   normalizeDraftInitialLessons,
   slugifyCourseText,
@@ -153,6 +156,10 @@ function AdminFormationDetailContent() {
   const [deleteCourseError, setDeleteCourseError] = useState<string | null>(null);
 
   const moduleGroups = useMemo(() => groupLessonsByModule(lessons), [lessons]);
+  const draftModuleGroups = useMemo(
+    () => groupDraftLessonsByModule(draftLessons),
+    [draftLessons]
+  );
   const totalLessonsDuration = useMemo(
     () =>
       isNew
@@ -296,21 +303,43 @@ function AdminFormationDetailContent() {
     }));
   };
 
-  const addDraftLessonRow = () => {
-    const lastModTitle =
-      draftLessons[draftLessons.length - 1]?.moduleTitle ||
-      t("admin.lecon.champModuleTitrePlaceholder");
+  const addDraftModule = () => {
+    const nextModuleTitle = buildNextModuleDefaultTitle(draftModuleGroups.length);
     setDraftLessons((prev) => [
       ...prev,
       {
         id: `draft-${Date.now()}-${prev.length}`,
-        moduleTitle: lastModTitle,
+        moduleTitle: nextModuleTitle,
         title: "",
         videoSource: "",
         durationMinutes: 0,
         isFreePreview: prev.length === 0,
       },
     ]);
+  };
+
+  const addLessonToDraftModule = (moduleTitle: string) => {
+    setDraftLessons((prev) => [
+      ...prev,
+      {
+        id: `draft-${Date.now()}-${prev.length}`,
+        moduleTitle,
+        title: "",
+        videoSource: "",
+        durationMinutes: 0,
+        isFreePreview: prev.length === 0,
+      },
+    ]);
+  };
+
+  const updateDraftModuleTitle = (moduleKey: string, nextTitle: string) => {
+    setDraftLessons((prev) =>
+      prev.map((row) => {
+        const raw = row.moduleTitle.trim() || "Module 1";
+        const rowKey = slugifyCourseText(raw, 80) || raw.toLowerCase();
+        return rowKey === moduleKey ? { ...row, moduleTitle: nextTitle } : row;
+      })
+    );
   };
 
   const updateDraftLesson = (
@@ -924,7 +953,7 @@ function AdminFormationDetailContent() {
               />
             </SectionPanel>
 
-            {/* Quick Initial Lessons section during creation */}
+            {/* Quick Initial Modules & Lessons section during creation */}
             {isNew && (
               <SectionPanel
                 step="05"
@@ -932,11 +961,11 @@ function AdminFormationDetailContent() {
                 action={
                   <button
                     type="button"
-                    onClick={addDraftLessonRow}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-sans text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
+                    onClick={addDraftModule}
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#0B0D12] text-white dark:bg-[#FF5B22] font-sans text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
                   >
-                    <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{t("admin.formations.ajouterLeconInitiale")}</span>
+                    <FolderPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{t("admin.formations.nouveauModuleDraft")}</span>
                   </button>
                 }
               >
@@ -944,137 +973,165 @@ function AdminFormationDetailContent() {
                   {t("admin.formations.premieresLeconsDesc")}
                 </p>
 
-                {draftLessons.length === 0 ? (
+                {draftModuleGroups.length === 0 ? (
                   <div className="p-5 rounded-xl bg-[var(--surface-well)] border border-dashed border-[var(--border-strong)] text-center space-y-3">
                     <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-ice-white/60">
                       {t("admin.formations.aucuneLeconInitiale")}
                     </p>
                     <button
                       type="button"
-                      onClick={addDraftLessonRow}
-                      className="min-h-[40px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-xs font-sans font-semibold text-ice-white hover:border-brand/50 hover:text-brand-light inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      onClick={addDraftModule}
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-xs font-sans font-semibold text-ice-white hover:border-[#FF5B22]/50 hover:text-[#FF5B22] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <Plus className="w-3.5 h-3.5 text-brand" aria-hidden="true" />
-                      <span>{t("admin.formations.ajouterLeconInitiale")}</span>
+                      <FolderPlus className="w-3.5 h-3.5 text-[#FF5B22]" aria-hidden="true" />
+                      <span>{t("admin.formations.nouveauModuleDraft")}</span>
                     </button>
                   </div>
                 ) : (
-                  <div className="space-y-3.5">
-                    {draftLessons.map((draft, dIdx) => {
-                      const parsed = draft.videoSource.trim()
-                        ? parseLessonVideoInput(draft.videoSource)
-                        : null;
-
-                      return (
-                        <div
-                          key={draft.id}
-                          className="p-4 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] space-y-3"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-brand-light tabular-nums">
-                              {String(dIdx + 1).padStart(2, "0")} ·{" "}
-                              {t("catalogue.leconSingulier")}
+                  <div className="space-y-4">
+                    {draftModuleGroups.map((group, modIdx) => (
+                      <div
+                        key={`${group.key}-${modIdx}`}
+                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 overflow-hidden"
+                      >
+                        <div className="p-3.5 sm:p-4 bg-[var(--surface-well)] border-b border-[var(--border-faint)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                            <span className="w-7 h-7 rounded-lg bg-[#0B0D12] text-white font-mono text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
+                              {String(modIdx + 1).padStart(2, "0")}
                             </span>
-                            <button
-                              type="button"
-                              onClick={() => removeDraftLesson(draft.id)}
-                              aria-label={t("admin.formations.supprimer")}
-                              className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-100 flex items-center justify-center cursor-pointer transition-colors"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                            </button>
-                          </div>
-
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <input
                               type="text"
-                              value={draft.moduleTitle}
+                              value={group.moduleTitle}
                               onChange={(e) =>
-                                updateDraftLesson(draft.id, {
-                                  moduleTitle: e.target.value,
-                                })
+                                updateDraftModuleTitle(group.key, e.target.value)
                               }
+                              aria-label={t("admin.lecon.champModuleTitre")}
                               placeholder={t("admin.lecon.champModuleTitrePlaceholder")}
-                              className={inputClass()}
-                            />
-                            <input
-                              type="text"
-                              value={draft.title}
-                              onChange={(e) =>
-                                updateDraftLesson(draft.id, { title: e.target.value })
-                              }
-                              placeholder={t("admin.lecon.champTitrePlaceholder")}
-                              className={inputClass()}
+                              className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-sm font-display font-bold text-ice-white focus:outline-none focus:ring-2 focus:ring-[#FF5B22]"
                             />
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-[1fr_130px] gap-3 items-start">
-                            <div className="space-y-1">
-                              <div className="relative">
-                                <Link2
-                                  className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                                  aria-hidden="true"
-                                />
-                                <input
-                                  type="text"
-                                  value={draft.videoSource}
-                                  onChange={(e) =>
-                                    updateDraftLesson(draft.id, {
-                                      videoSource: e.target.value,
-                                    })
-                                  }
-                                  placeholder={t("admin.lecon.champVideoSourcePlaceholder")}
-                                  className={`${inputClass()} pl-10`}
-                                />
-                              </div>
-                              {parsed && (
-                                <p
-                                  className={`text-xs font-mono ${
-                                    parsed.ok
-                                      ? "text-emerald-700 dark:text-emerald-300"
-                                      : "text-red-600 dark:text-red-400"
-                                  }`}
-                                >
-                                  {parsed.ok
-                                    ? parsed.provider === "tiktok"
-                                      ? t("admin.lecon.sourceDetecteeTikTok")
-                                      : t("admin.lecon.sourceDetecteeYoutube")
-                                    : parsed.error}
-                                </p>
-                              )}
-                            </div>
-
-                            <input
-                              type="number"
-                              min={0}
-                              value={draft.durationMinutes}
-                              onChange={(e) =>
-                                updateDraftLesson(draft.id, {
-                                  durationMinutes: parseInt(e.target.value, 10) || 0,
-                                })
-                              }
-                              placeholder={t("admin.lecon.champDuree")}
-                              aria-label={t("admin.lecon.champDuree")}
-                              className={inputClass()}
-                            />
-                          </div>
-
-                          <label className="inline-flex items-center gap-2 text-xs font-sans text-slate-700 dark:text-ice-white/80 cursor-pointer select-none">
-                            <input
-                              type="checkbox"
-                              checked={Boolean(draft.isFreePreview)}
-                              onChange={(e) =>
-                                updateDraftLesson(draft.id, {
-                                  isFreePreview: e.target.checked,
-                                })
-                              }
-                              className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer"
-                            />
-                            <span>{t("admin.lecon.champApercu")}</span>
-                          </label>
+                          <button
+                            type="button"
+                            onClick={() => addLessonToDraftModule(group.moduleTitle)}
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#FF5B22]/12 border border-[#FF5B22]/30 text-[#FF5B22] hover:bg-[#FF5B22]/20 font-sans font-semibold text-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                          >
+                            <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{t("admin.formations.ajouterLeconModuleDraft")}</span>
+                          </button>
                         </div>
-                      );
-                    })}
+
+                        <div className="p-3.5 space-y-3">
+                          {group.lessons.map((draft, dIdx) => {
+                            const parsed = draft.videoSource.trim()
+                              ? parseLessonVideoInput(draft.videoSource)
+                              : null;
+
+                            return (
+                              <div
+                                key={draft.id}
+                                className="p-3.5 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] space-y-3"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-xs font-semibold text-[#FF5B22] tabular-nums">
+                                    {String(dIdx + 1).padStart(2, "0")} ·{" "}
+                                    {t("catalogue.leconSingulier")}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => removeDraftLesson(draft.id)}
+                                    aria-label={t("admin.formations.supprimer")}
+                                    className="w-8 h-8 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-100 flex items-center justify-center cursor-pointer transition-colors"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </button>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-[1.1fr_1.4fr_105px] gap-3 items-start">
+                                  <input
+                                    type="text"
+                                    value={draft.title}
+                                    onChange={(e) =>
+                                      updateDraftLesson(draft.id, {
+                                        title: e.target.value,
+                                      })
+                                    }
+                                    placeholder={t("admin.lecon.champTitrePlaceholder")}
+                                    className={inputClass()}
+                                  />
+
+                                  <div className="space-y-1">
+                                    <div className="relative">
+                                      <Link2
+                                        className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                                        aria-hidden="true"
+                                      />
+                                      <input
+                                        type="text"
+                                        value={draft.videoSource}
+                                        onChange={(e) =>
+                                          updateDraftLesson(draft.id, {
+                                            videoSource: e.target.value,
+                                          })
+                                        }
+                                        placeholder={t(
+                                          "admin.lecon.champVideoSourcePlaceholder"
+                                        )}
+                                        className={`${inputClass()} pl-10`}
+                                      />
+                                    </div>
+                                    {parsed && (
+                                      <p
+                                        className={`text-xs font-mono ${
+                                          parsed.ok
+                                            ? "text-emerald-700 dark:text-emerald-300"
+                                            : "text-red-600 dark:text-red-400"
+                                        }`}
+                                      >
+                                        {parsed.ok
+                                          ? parsed.provider === "tiktok"
+                                            ? t("admin.lecon.sourceDetecteeTikTok")
+                                            : t("admin.lecon.sourceDetecteeYoutube")
+                                          : parsed.error}
+                                      </p>
+                                    )}
+                                  </div>
+
+                                  <input
+                                    type="number"
+                                    min={0}
+                                    value={draft.durationMinutes}
+                                    onChange={(e) =>
+                                      updateDraftLesson(draft.id, {
+                                        durationMinutes:
+                                          parseInt(e.target.value, 10) || 0,
+                                      })
+                                    }
+                                    placeholder={t("admin.lecon.champDuree")}
+                                    aria-label={t("admin.lecon.champDuree")}
+                                    className={inputClass()}
+                                  />
+                                </div>
+
+                                <label className="inline-flex items-center gap-2 text-xs font-sans text-slate-700 dark:text-ice-white/80 cursor-pointer select-none">
+                                  <input
+                                    type="checkbox"
+                                    checked={Boolean(draft.isFreePreview)}
+                                    onChange={(e) =>
+                                      updateDraftLesson(draft.id, {
+                                        isFreePreview: e.target.checked,
+                                      })
+                                    }
+                                    className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer"
+                                  />
+                                  <span>{t("admin.lecon.champApercu")}</span>
+                                </label>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
 
                     {readiness.readyToPublish && (
                       <label className="p-3.5 rounded-xl bg-[var(--surface-active)] dark:bg-brand/12 border border-[var(--home-orange-vivid)]/40 flex items-center gap-3 cursor-pointer select-none">

@@ -11,6 +11,7 @@ import {
   ExternalLink,
   Eye,
   FileText,
+  FolderInput,
   FolderPlus,
   Link2,
   Pencil,
@@ -21,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { adminFetch } from "@/lib/admin/apiClient";
+import { ModuleCreatorPanel } from "@/components/admin/ModuleCreatorPanel";
 import {
   computeNextLessonOrder,
   computeOrderUpdatesForLessonInModule,
@@ -654,6 +656,8 @@ export function CourseCurriculumBuilder({
   const [editingLessonId, setEditingLessonId] = useState<string | null>(null);
   const [renamingModuleKey, setRenamingModuleKey] = useState<string | null>(null);
   const [renameValue, setRenameValue] = useState("");
+  const [confirmArchiveModuleKey, setConfirmArchiveModuleKey] = useState<string | null>(null);
+  const [moduleBanner, setModuleBanner] = useState<string | null>(null);
   const [busyModuleKey, setBusyModuleKey] = useState<string | null>(null);
   const [movingLessonId, setMovingLessonId] = useState<string | null>(null);
   const [duplicatingLessonId, setDuplicatingLessonId] = useState<string | null>(null);
@@ -767,6 +771,46 @@ export function CourseCurriculumBuilder({
     }
   };
 
+  const moveLessonToModule = async (
+    lessonId: string,
+    targetMod: { moduleId: string; moduleTitle: string }
+  ) => {
+    setMovingLessonId(lessonId);
+    try {
+      const res = await adminFetch(`/api/admin/lessons/${lessonId}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          moduleId: targetMod.moduleId,
+          moduleTitle: targetMod.moduleTitle,
+        }),
+      });
+      if (res.ok) {
+        await onRefresh();
+      }
+    } finally {
+      setMovingLessonId(null);
+    }
+  };
+
+  const archiveModule = async (moduleKey: string) => {
+    const group = moduleGroups.find((g) => g.key === moduleKey);
+    if (!group || group.lessons.length === 0) return;
+    setBusyModuleKey(moduleKey);
+    try {
+      await Promise.all(
+        group.lessons.map((l) =>
+          adminFetch(`/api/admin/lessons/${l.id}`, {
+            method: "DELETE",
+          })
+        )
+      );
+      setConfirmArchiveModuleKey(null);
+      await onRefresh();
+    } finally {
+      setBusyModuleKey(null);
+    }
+  };
+
   const archiveLesson = async (lessonId: string) => {
     setArchivingLessonId(lessonId);
     try {
@@ -806,6 +850,26 @@ export function CourseCurriculumBuilder({
 
   return (
     <div className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
+      {moduleBanner && (
+        <div
+          role="status"
+          className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium flex items-center justify-between gap-2"
+        >
+          <span className="inline-flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{moduleBanner}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => setModuleBanner(null)}
+            aria-label={t("admin.annuler")}
+            className="text-emerald-700 dark:text-emerald-300 hover:opacity-75 cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -869,10 +933,22 @@ export function CourseCurriculumBuilder({
         </div>
       </div>
 
-      {globalFormMode && (
+      {globalFormMode === "new-module" && (
+        <ModuleCreatorPanel
+          courseId={courseId}
+          existingModulesCount={moduleGroups.length}
+          startOrder={nextLessonOrder}
+          onSaved={async (modKey) => {
+            setModuleBanner(t("admin.lecons.moduleCreeSucces"));
+            await handleSaved(modKey);
+          }}
+          onCancel={() => setGlobalFormMode(null)}
+        />
+      )}
+
+      {globalFormMode === "lesson" && (
         <LessonFormPanel
           courseId={courseId}
-          forceNewModule={globalFormMode === "new-module"}
           defaultOrder={nextLessonOrder}
           existingModules={existingModules}
           onSave={handleSaved}
@@ -1015,6 +1091,38 @@ export function CourseCurriculumBuilder({
                       <span>{t("admin.lecons.ajouterDansModule")}</span>
                     </button>
 
+                    {confirmArchiveModuleKey === group.key ? (
+                      <div className="inline-flex items-center gap-1">
+                        <button
+                          type="button"
+                          onClick={() => void archiveModule(group.key)}
+                          disabled={isModuleBusy}
+                          className="min-h-[36px] px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-sans font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+                        >
+                          {t("admin.lecons.confirmerArchiverModule")}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmArchiveModuleKey(null)}
+                          disabled={isModuleBusy}
+                          aria-label={t("admin.annuler")}
+                          className="w-9 h-9 rounded-lg bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-slate-600 dark:text-zinc-300 flex items-center justify-center cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmArchiveModuleKey(group.key)}
+                        title={t("admin.lecons.archiverModule")}
+                        aria-label={`${t("admin.lecons.archiverModule")} ${group.moduleTitle}`}
+                        className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-400 hover:bg-red-100 flex items-center justify-center transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
+
                     <button
                       type="button"
                       onClick={() => toggleModuleCollapse(group.key)}
@@ -1036,15 +1144,18 @@ export function CourseCurriculumBuilder({
                 {!isCollapsed && (
                   <div className="p-3 sm:p-4 space-y-2.5">
                     {addingInModuleKey === group.key && (
-                      <LessonFormPanel
+                      <ModuleCreatorPanel
                         courseId={courseId}
+                        existingModulesCount={moduleGroups.length}
                         presetModule={{
                           moduleId: group.moduleId,
                           moduleTitle: group.moduleTitle,
                         }}
-                        defaultOrder={computeInsertOrderAfterModule(group.key)}
-                        existingModules={existingModules}
-                        onSave={handleSaved}
+                        startOrder={computeInsertOrderAfterModule(group.key)}
+                        onSaved={async (modKey) => {
+                          setModuleBanner(t("admin.lecons.moduleCreeSucces"));
+                          await handleSaved(modKey);
+                        }}
                         onCancel={() => setAddingInModuleKey(null)}
                       />
                     )}
@@ -1138,7 +1249,43 @@ export function CourseCurriculumBuilder({
                                 </div>
                               </div>
 
-                              <div className="flex items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--border-faint)]">
+                              <div className="flex flex-wrap items-center justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-[var(--border-faint)]">
+                                {moduleGroups.length > 1 && (
+                                  <div className="inline-flex items-center gap-1 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] px-2 min-h-[40px]">
+                                    <FolderInput
+                                      className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <select
+                                      aria-label={`${t("admin.lecons.deplacerVersModule")} — ${lesson.title}`}
+                                      value={group.moduleId}
+                                      disabled={movingLessonId === lesson.id}
+                                      onChange={(e) => {
+                                        const chosen = moduleGroups.find(
+                                          (m) => m.moduleId === e.target.value
+                                        );
+                                        if (chosen && chosen.moduleId !== group.moduleId) {
+                                          void moveLessonToModule(lesson.id, {
+                                            moduleId: chosen.moduleId,
+                                            moduleTitle: chosen.moduleTitle,
+                                          });
+                                        }
+                                      }}
+                                      className="bg-transparent text-xs font-sans text-slate-700 dark:text-zinc-200 max-w-[130px] focus:outline-none cursor-pointer"
+                                    >
+                                      {moduleGroups.map((m) => (
+                                        <option
+                                          key={m.key}
+                                          value={m.moduleId}
+                                          className="bg-white dark:bg-[#141720] text-slate-900 dark:text-zinc-100"
+                                        >
+                                          {m.moduleTitle}
+                                        </option>
+                                      ))}
+                                    </select>
+                                  </div>
+                                )}
+
                                 <button
                                   type="button"
                                   onClick={() => duplicateLesson(lesson)}
