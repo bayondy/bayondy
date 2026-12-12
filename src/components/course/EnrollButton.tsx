@@ -161,7 +161,7 @@ export function EnrollButton({
           <div className="rounded-xl bg-[var(--surface-well)]/75 dark:bg-white/[0.03] border border-[var(--border-subtle)] divide-y divide-[var(--border-faint)] px-3.5 text-xs">
             <div className="py-2 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 text-ice-white font-medium">
-                <PaymentBrandLogo method="moncash" size="sm" className="w-6 h-6 rounded-md" />
+                <PaymentBrandLogo method="moncash" size="compact" />
                 <span>{t("paiement.moncashTitre")}</span>
               </span>
               <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
@@ -172,7 +172,7 @@ export function EnrollButton({
 
             <div className="py-2 flex items-center justify-between gap-2 opacity-85">
               <span className="inline-flex items-center gap-2 text-slate-700 dark:text-zinc-300 font-medium">
-                <PaymentBrandLogo method="natcash" size="sm" className="w-6 h-6 rounded-md" />
+                <PaymentBrandLogo method="natcash" size="compact" />
                 <span>{t("paiement.natcashTitre")}</span>
               </span>
               <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">

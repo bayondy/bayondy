@@ -98,10 +98,14 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
         <div className="min-w-0 flex-1 flex flex-col justify-between gap-3.5">
           <div className="space-y-2.5 min-w-0">
             {kickerParts.length > 0 && (
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+              <p className="font-sans text-xs font-medium text-slate-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1">
                 {kickerParts.map((part, idx) => (
                   <React.Fragment key={`${part}-${idx}`}>
-                    {idx > 0 && <span aria-hidden="true">·</span>}
+                    {idx > 0 && (
+                      <span className="text-slate-400 dark:text-zinc-600" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
                     <span
                       className={
                         idx === 0
@@ -148,11 +152,11 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
             )}
 
             {(modulesCount > 0 || hasLessonsCount || durationText) && (
-              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-sans text-xs font-medium text-slate-600 dark:text-zinc-400 tabular-nums">
                 {modulesCount > 0 && (
                   <span className="inline-flex items-center gap-1.5">
                     <BookOpen
-                      className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                      className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0"
                       aria-hidden="true"
                     />
                     <span>
@@ -166,7 +170,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
                 {hasLessonsCount && (
                   <span className="inline-flex items-center gap-1.5">
                     <PlayCircle
-                      className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                      className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0"
                       aria-hidden="true"
                     />
                     <span>
@@ -180,7 +184,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
                 {durationText && (
                   <span className="inline-flex items-center gap-1.5">
                     <Clock
-                      className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                      className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0"
                       aria-hidden="true"
                     />
                     <span>{durationText}</span>
@@ -196,40 +200,32 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
           className={`min-w-0 flex ${
             isList
               ? "flex-col justify-between gap-4 pt-4 border-t border-[var(--border-subtle)] lg:pt-0 lg:border-t-0 lg:border-l lg:pl-7 lg:w-64 shrink-0"
-              : "flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]"
+              : "flex-col gap-3.5 pt-4 border-t border-[var(--border-subtle)]"
           }`}
         >
-          <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+          <div className="min-w-0 flex items-baseline justify-between gap-2.5">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums min-w-0">
               <span className="font-display font-extrabold text-lg sm:text-xl text-ice-white tracking-tight whitespace-nowrap">
                 {displayPrice}
               </span>
               {hasUSD && formattedHTG && (
-                <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 whitespace-nowrap">
+                <span className="font-sans text-xs font-medium text-slate-500 dark:text-zinc-400 whitespace-nowrap">
                   ≈ ${Math.round(course.priceUSD!)} USD
                 </span>
               )}
             </div>
 
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-sans text-slate-600 dark:text-zinc-400">
-              <PaymentBrandLogo
-                method="moncash"
-                size="sm"
-                className="w-4 h-4 rounded-sm"
-              />
-              <span className="whitespace-nowrap">
-                {t("paiement.moncashTitre")}
+            {formattedHTG && (
+              <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-slate-600 dark:text-zinc-400 whitespace-nowrap shrink-0">
+                <PaymentBrandLogo method="moncash" size="xs" />
+                <span>{t("paiement.moncashTitre")}</span>
               </span>
-              <span aria-hidden="true">·</span>
-              <span className="truncate">{t("paiement.accesTypeValeur")}</span>
-            </div>
+            )}
           </div>
 
           <Link
             href={courseHref}
-            className={`group/cta inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-semibold text-xs sm:text-sm shadow-[0_8px_20px_-8px_rgba(255,91,34,0.6)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
-              isList ? "w-full justify-between pl-4 pr-3" : ""
-            }`}
+            className="group/cta w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-semibold text-sm shadow-[0_6px_18px_-6px_rgba(255,91,34,0.55)] transition-all duration-200 active:scale-[0.985] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
             aria-label={`${t("catalogue.gadeFormasyon")} — ${course.title}`}
           >
             <span>{t("catalogue.gadeFormasyon")}</span>

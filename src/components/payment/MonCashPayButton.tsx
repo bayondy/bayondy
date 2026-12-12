@@ -25,9 +25,18 @@ import {
 
 const WHATSAPP_HELP_URL = "https://wa.me/50938133150";
 
+type PaymentBrandLogoSize = "xs" | "compact" | "sm" | "md";
+
+const PAYMENT_BRAND_LOGO_SIZES: Record<PaymentBrandLogoSize, string> = {
+  xs: "w-4 h-4 rounded-[4px]",
+  compact: "w-6 h-6 rounded-md",
+  sm: "w-8 h-8 rounded-lg",
+  md: "w-10 h-10 rounded-xl",
+};
+
 interface PaymentBrandLogoProps {
   method: CheckoutMethod;
-  size?: "sm" | "md";
+  size?: PaymentBrandLogoSize;
   className?: string;
 }
 
@@ -39,7 +48,7 @@ export function PaymentBrandLogo({
   const isMonCash = method === "moncash";
   const src = isMonCash ? MONCASH_SQUARE_LOGO_SRC : NATCASH_SQUARE_LOGO_SRC;
   const alt = isMonCash ? "MonCash" : "NatCash";
-  const boxSize = size === "md" ? "w-10 h-10 rounded-xl" : "w-8 h-8 rounded-lg";
+  const boxSize = PAYMENT_BRAND_LOGO_SIZES[size];
 
   return (
     <span
@@ -273,8 +282,8 @@ export function MonCashPayButton({
               <span className="relative z-10 inline-flex items-center gap-2.5 min-w-0">
                 <PaymentBrandLogo
                   method="moncash"
-                  size="sm"
-                  className="w-7 h-7 rounded-lg ring-2 ring-white/45 shadow-sm"
+                  size="compact"
+                  className="ring-2 ring-white/45 shadow-sm"
                 />
                 <span className="font-display font-bold text-sm tracking-tight text-white whitespace-nowrap">
                   {t("paiement.payerMonCash")}
@@ -316,7 +325,7 @@ export function MonCashPayButton({
             aria-disabled="true"
             className="w-full min-h-[42px] px-4 py-2 rounded-full bg-slate-200 dark:bg-white/10 border border-[var(--border-subtle)] text-slate-500 dark:text-zinc-400 font-sans font-semibold text-xs flex items-center justify-center gap-2 cursor-not-allowed"
           >
-            <PaymentBrandLogo method="natcash" size="sm" className="w-6 h-6 opacity-70" />
+            <PaymentBrandLogo method="natcash" size="compact" className="opacity-70" />
             <span className="truncate">{t("paiement.natcashBoutonIndisponible")}</span>
           </button>
 
