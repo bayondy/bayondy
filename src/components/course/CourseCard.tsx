@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   Clock,
   PlayCircle,
 } from "lucide-react";
@@ -31,15 +30,21 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
     ? t(`catalogue.coursEnLangue.${course.language}`)
     : "";
 
-  const modulesCount = Array.isArray(course.syllabus) ? course.syllabus.length : 0;
+  const syllabusModules = Array.isArray(course.syllabus) ? course.syllabus : [];
+  const modulesCount = syllabusModules.length;
   const hasLessonsCount =
     typeof course.lessonsCount === "number" && course.lessonsCount > 0;
 
   const excerpt = extractCourseExcerpt(
     course.shortDescription,
     course.description,
-    layout === "list" ? 210 : 135
+    layout === "list" ? 200 : 120
   );
+
+  const previewModuleTitles = syllabusModules
+    .map((m) => (m.title || "").trim())
+    .filter(Boolean)
+    .slice(0, 2);
 
   const kickerParts = [levelLabel, courseLanguageLabel].filter(Boolean);
   const isList = layout === "list";
@@ -56,13 +61,14 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
     <article
       className={`group relative flex flex-col ${
         isList ? "md:flex-row md:items-stretch" : "h-full"
-      } rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/50 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
+      } rounded-2xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
     >
+      {/* Visuel de couverture dégagé */}
       <Link
         href={courseHref}
         tabIndex={-1}
         aria-hidden="true"
-        className={`relative block overflow-hidden shrink-0 ${
+        className={`relative block overflow-hidden shrink-0 bg-[var(--surface-well)] ${
           isList
             ? "md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
             : "border-b border-[var(--border-subtle)]"
@@ -77,158 +83,161 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
               : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           }
           imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-          className={isList ? "md:h-full" : ""}
+          className={isList ? "md:h-full md:aspect-auto md:min-h-[210px]" : ""}
           accent="ion"
-          symbolSize={56}
+          symbolSize={54}
         />
       </Link>
 
+      {/* Corps éditorial + pied tarification */}
       <div
-        className={`flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5 ${
-          isList ? "lg:flex-row lg:items-center lg:gap-8" : ""
+        className={`flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-5 ${
+          isList ? "lg:flex-row lg:items-stretch lg:gap-7" : ""
         }`}
       >
-        <div className="min-w-0 flex-1 space-y-2.5">
-          {kickerParts.length > 0 && (
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
-              {kickerParts.map((part, idx) => (
-                <React.Fragment key={`${part}-${idx}`}>
-                  {idx > 0 && <span aria-hidden="true">·</span>}
-                  <span
-                    className={
-                      idx === 0
-                        ? "text-[#FF5B22] font-semibold"
-                        : undefined
-                    }
-                  >
-                    {part}
+        <div className="min-w-0 flex-1 flex flex-col justify-between gap-3.5">
+          <div className="space-y-2.5 min-w-0">
+            {kickerParts.length > 0 && (
+              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-600 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
+                {kickerParts.map((part, idx) => (
+                  <React.Fragment key={`${part}-${idx}`}>
+                    {idx > 0 && <span aria-hidden="true">·</span>}
+                    <span
+                      className={
+                        idx === 0
+                          ? "text-[#FF5B22] font-semibold"
+                          : undefined
+                      }
+                    >
+                      {part}
+                    </span>
+                  </React.Fragment>
+                ))}
+              </p>
+            )}
+
+            <h3 className="font-display font-bold text-lg sm:text-[1.22rem] text-ice-white group-hover:text-[#FF5B22] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug">
+              <Link
+                href={courseHref}
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded-md"
+              >
+                {course.title}
+              </Link>
+            </h3>
+
+            {excerpt && (
+              <p
+                className={`text-sm text-slate-600 dark:text-zinc-300 font-sans leading-relaxed ${
+                  isList ? "line-clamp-3" : "line-clamp-2"
+                }`}
+              >
+                {excerpt}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-2.5">
+            {isList && previewModuleTitles.length > 0 && (
+              <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 truncate">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-500 mr-2">
+                  {t("catalogue.sectionProgrammeEyebrow")}
+                </span>
+                {previewModuleTitles.join(" · ")}
+                {modulesCount > 2 ? ` · +${modulesCount - 2}` : ""}
+              </p>
+            )}
+
+            {(modulesCount > 0 || hasLessonsCount || durationText) && (
+              <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+                {modulesCount > 0 && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <BookOpen
+                      className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {modulesCount}{" "}
+                      {modulesCount > 1
+                        ? t("catalogue.modules")
+                        : t("catalogue.moduleSingulier")}
+                    </span>
                   </span>
-                </React.Fragment>
-              ))}
-            </p>
-          )}
-
-          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[#FF5B22] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug">
-            <Link
-              href={courseHref}
-              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded-md"
-            >
-              {course.title}
-            </Link>
-          </h3>
-
-          {excerpt && (
-            <p
-              className={`text-sm text-slate-600 dark:text-zinc-300 font-sans leading-relaxed ${
-                isList ? "line-clamp-3" : "line-clamp-2"
-              }`}
-            >
-              {excerpt}
-            </p>
-          )}
-
-          {(modulesCount > 0 || hasLessonsCount || durationText) && (
-            <div className="pt-1 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
-              {modulesCount > 0 && (
-                <span className="inline-flex items-center gap-1.5">
-                  <BookOpen
-                    className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {modulesCount}{" "}
-                    {modulesCount > 1
-                      ? t("catalogue.modules")
-                      : t("catalogue.moduleSingulier")}
+                )}
+                {hasLessonsCount && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <PlayCircle
+                      className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      {course.lessonsCount}{" "}
+                      {course.lessonsCount > 1
+                        ? t("catalogue.lecons")
+                        : t("catalogue.leconSingulier")}
+                    </span>
                   </span>
-                </span>
-              )}
-              {hasLessonsCount && (
-                <span className="inline-flex items-center gap-1.5">
-                  <PlayCircle
-                    className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {course.lessonsCount}{" "}
-                    {course.lessonsCount > 1
-                      ? t("catalogue.lecons")
-                      : t("catalogue.leconSingulier")}
-                  </span>
-                </span>
-              )}
-              {durationText && (
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock
-                    className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{durationText}</span>
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div
-          className={`space-y-2.5 min-w-0 ${
-            isList ? "lg:min-w-[270px] shrink-0" : "pt-1"
-          }`}
-        >
-          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10">
-            <div className="bg-[#0B0D12] px-3.5 py-2.5 flex items-baseline justify-between gap-2">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                {t("catalogue.prixLabel")}
-              </span>
-              <div className="flex items-baseline gap-1.5 tabular-nums whitespace-nowrap">
-                <span className="font-display font-bold text-base sm:text-lg text-white">
-                  {displayPrice}
-                </span>
-                {hasUSD && formattedHTG && (
-                  <span className="font-mono text-[11px] text-zinc-400">
-                    · ${Math.round(course.priceUSD!)}
+                )}
+                {durationText && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock
+                      className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{durationText}</span>
                   </span>
                 )}
               </div>
+            )}
+          </div>
+        </div>
+
+        {/* Séparateur propre + Prix + Action */}
+        <div
+          className={`min-w-0 flex ${
+            isList
+              ? "flex-col justify-between gap-4 pt-4 border-t border-[var(--border-subtle)] lg:pt-0 lg:border-t-0 lg:border-l lg:pl-7 lg:w-64 shrink-0"
+              : "flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]"
+          }`}
+        >
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+              <span className="font-display font-extrabold text-lg sm:text-xl text-ice-white tracking-tight whitespace-nowrap">
+                {displayPrice}
+              </span>
+              {hasUSD && formattedHTG && (
+                <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 whitespace-nowrap">
+                  ≈ ${Math.round(course.priceUSD!)} USD
+                </span>
+              )}
             </div>
 
-            <div className="bg-slate-50/90 dark:bg-[#0F1219] divide-y divide-slate-200/80 dark:divide-white/10 px-3.5 text-xs">
-              <div className="py-1.5 flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
-                  <PaymentBrandLogo method="moncash" size="sm" className="w-6 h-6 rounded-md" />
-                  <span>{t("paiement.moncashTitre")}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t("paiement.statutDisponible")}</span>
-                </span>
-              </div>
-
-              <div className="py-1.5 flex items-center justify-between gap-2 opacity-80">
-                <span className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-zinc-300">
-                  <PaymentBrandLogo method="natcash" size="sm" className="w-6 h-6 rounded-md" />
-                  <span>{t("paiement.natcashTitre")}</span>
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
-                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t("paiement.statutAvenir")}</span>
-                </span>
-              </div>
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-sans text-slate-600 dark:text-zinc-400">
+              <PaymentBrandLogo
+                method="moncash"
+                size="sm"
+                className="w-4 h-4 rounded-sm"
+              />
+              <span className="whitespace-nowrap">
+                {t("paiement.moncashTitre")}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="truncate">{t("paiement.accesTypeValeur")}</span>
             </div>
           </div>
 
           <Link
             href={courseHref}
-            className="w-full min-h-[46px] pl-5 pr-2 py-1.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-bold text-sm flex items-center justify-between gap-3 shadow-[0_12px_24px_-10px_rgba(255,91,34,0.65)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+            className={`group/cta inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-semibold text-xs sm:text-sm shadow-[0_8px_20px_-8px_rgba(255,91,34,0.6)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+              isList ? "w-full justify-between pl-4 pr-3" : ""
+            }`}
             aria-label={`${t("catalogue.gadeFormasyon")} — ${course.title}`}
           >
             <span>{t("catalogue.gadeFormasyon")}</span>
-            <span
-              className="w-8 h-8 rounded-full bg-white text-[#FF5B22] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+            <ArrowRight
+              className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+              strokeWidth={2.2}
               aria-hidden="true"
-            >
-              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-            </span>
+            />
           </Link>
         </div>
       </div>

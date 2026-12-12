@@ -509,7 +509,7 @@ export function StudentCatalogueClient({
               className={
                 viewMode === "list"
                   ? "flex flex-col gap-5"
-                  : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+                  : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch"
               }
             >
               {filteredCourses.map((course) => {
@@ -551,8 +551,8 @@ export function StudentCatalogueClient({
                   <article
                     key={course.id}
                     className={`group min-w-0 flex flex-col ${
-                      isList ? "md:flex-row md:items-stretch" : ""
-                    } rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/50 shadow-[var(--card-shadow)] transition-all duration-200 overflow-hidden`}
+                      isList ? "md:flex-row md:items-stretch" : "h-full"
+                    } rounded-2xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
                   >
                     <Link
                       href={detailHref}
@@ -560,7 +560,7 @@ export function StudentCatalogueClient({
                       aria-hidden="true"
                       className={`relative aspect-video overflow-hidden bg-[var(--surface-well)] block shrink-0 ${
                         isList
-                          ? "w-full md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
+                          ? "w-full md:w-72 lg:w-80 md:aspect-auto md:min-h-[210px] border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
                           : "w-full border-b border-[var(--border-subtle)]"
                       }`}
                     >
@@ -575,7 +575,7 @@ export function StudentCatalogueClient({
                               : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                           }
                           referrerPolicy="no-referrer"
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
                         />
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center bg-[var(--surface-well)]">
@@ -593,73 +593,68 @@ export function StudentCatalogueClient({
                           />
                         </div>
                       )}
-
-                      {durationText && (
-                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0B0D12]/85 text-white font-mono text-[10px] font-semibold uppercase tracking-wider backdrop-blur-xs tabular-nums">
-                          <Clock className="w-3 h-3 text-[#FF5B22]" aria-hidden="true" />
-                          <span>{durationText}</span>
-                        </span>
-                      )}
                     </Link>
 
                     <div
-                      className={`flex-1 min-w-0 p-5 flex flex-col justify-between gap-4 ${
-                        isList ? "lg:flex-row lg:items-center lg:gap-7" : ""
+                      className={`flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-between gap-5 ${
+                        isList ? "lg:flex-row lg:items-stretch lg:gap-7" : ""
                       }`}
                     >
-                      <div className="space-y-2.5 min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-300 tabular-nums">
-                          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 uppercase tracking-wider">
-                            {levelLabel && (
-                              <span className="text-[#FF5B22] font-semibold">
-                                {levelLabel}
-                              </span>
-                            )}
-                            {levelLabel && courseLanguageLabel && (
-                              <span aria-hidden="true">·</span>
-                            )}
-                            {courseLanguageLabel && (
-                              <span className="normal-case tracking-normal">
-                                {courseLanguageLabel}
+                      <div className="min-w-0 flex-1 flex flex-col justify-between gap-3.5">
+                        <div className="space-y-2.5 min-w-0">
+                          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-300 tabular-nums">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 uppercase tracking-wider">
+                              {levelLabel && (
+                                <span className="text-[#FF5B22] font-semibold">
+                                  {levelLabel}
+                                </span>
+                              )}
+                              {levelLabel && courseLanguageLabel && (
+                                <span aria-hidden="true">·</span>
+                              )}
+                              {courseLanguageLabel && (
+                                <span className="normal-case tracking-normal">
+                                  {courseLanguageLabel}
+                                </span>
+                              )}
+                            </div>
+                            {owned && (
+                              <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold whitespace-nowrap shrink-0">
+                                <CheckCircle2
+                                  className="w-3.5 h-3.5 shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  {isAdmin && !enrolledSpecifically
+                                    ? t("catalogueClient.statutAccesAdmin")
+                                    : t("catalogueClient.statutAccesActif")}
+                                </span>
                               </span>
                             )}
                           </div>
-                          {owned && (
-                            <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold whitespace-nowrap shrink-0">
-                              <CheckCircle2
-                                className="w-3.5 h-3.5 shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>
-                                {isAdmin && !enrolledSpecifically
-                                  ? t("catalogueClient.statutAccesAdmin")
-                                  : t("catalogueClient.statutAccesActif")}
-                              </span>
-                            </span>
+
+                          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[#FF5B22] transition-colors line-clamp-2 leading-snug break-words">
+                            <Link
+                              href={detailHref}
+                              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded"
+                            >
+                              {course.title}
+                            </Link>
+                          </h3>
+
+                          {excerpt && (
+                            <p
+                              className={`font-sans text-sm text-slate-600 dark:text-zinc-300 leading-relaxed ${
+                                isList ? "line-clamp-3" : "line-clamp-2"
+                              }`}
+                            >
+                              {excerpt}
+                            </p>
                           )}
                         </div>
 
-                        <h3 className="font-display font-bold text-lg text-ice-white group-hover:text-[#FF5B22] transition-colors line-clamp-2 leading-snug break-words">
-                          <Link
-                            href={detailHref}
-                            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded"
-                          >
-                            {course.title}
-                          </Link>
-                        </h3>
-
-                        {excerpt && (
-                          <p
-                            className={`font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed ${
-                              isList ? "line-clamp-3" : "line-clamp-2"
-                            }`}
-                          >
-                            {excerpt}
-                          </p>
-                        )}
-
-                        {(modulesCount > 0 || course.lessonsCount > 0) && (
-                          <div className="pt-0.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+                        {(modulesCount > 0 || course.lessonsCount > 0 || durationText) && (
+                          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
                             {modulesCount > 0 && (
                               <span className="inline-flex items-center gap-1.5">
                                 <BookOpen
@@ -688,21 +683,32 @@ export function StudentCatalogueClient({
                                 </span>
                               </span>
                             )}
+                            {durationText && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <Clock
+                                  className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span>{durationText}</span>
+                              </span>
+                            )}
                           </div>
                         )}
                       </div>
 
-                      {/* Bloc tarification & paiement style MAE School */}
+                      {/* Pied tarification / accès propre */}
                       <div
-                        className={`space-y-3 min-w-0 ${
-                          isList ? "lg:min-w-[270px] shrink-0" : "pt-1"
+                        className={`min-w-0 flex ${
+                          isList
+                            ? "flex-col justify-between gap-4 pt-4 border-t border-[var(--border-subtle)] lg:pt-0 lg:border-t-0 lg:border-l lg:pl-7 lg:w-64 shrink-0"
+                            : "flex-col gap-3 pt-4 border-t border-[var(--border-subtle)]"
                         }`}
                       >
                         {owned ? (
-                          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 min-w-0 pt-3 border-t border-[var(--border-subtle)]">
+                          <div className="flex flex-wrap items-center gap-2 min-w-0">
                             <Link
                               href={playerHref}
-                              className="flex-1 min-w-0 min-h-[46px] px-4 py-2.5 rounded-full bg-[#0B0D12] hover:bg-[#1a1e29] dark:bg-[#FF5B22] dark:hover:bg-[#e64d17] text-white font-sans font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                              className="flex-1 min-w-0 min-h-[44px] px-4 py-2 rounded-full bg-[#0B0D12] hover:bg-[#1a1e29] dark:bg-[#FF5B22] dark:hover:bg-[#e64d17] text-white font-sans font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
                             >
                               <PlayCircle
                                 className="w-4 h-4 shrink-0"
@@ -714,89 +720,83 @@ export function StudentCatalogueClient({
                             </Link>
                             <Link
                               href={detailHref}
-                              className="min-h-[46px] px-4 py-2.5 rounded-full bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans font-medium text-xs sm:text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] shrink-0"
+                              className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans font-medium text-xs sm:text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] shrink-0"
                             >
                               {t("catalogueClient.boutonProgramme")}
                             </Link>
                           </div>
                         ) : (
                           <>
-                            <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10">
-                              <div className="bg-[#0B0D12] px-3.5 py-2.5 flex items-baseline justify-between gap-2">
-                                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                                  {t("catalogue.prixLabel")}
-                                </span>
-                                <div className="flex items-baseline gap-1.5 tabular-nums whitespace-nowrap">
-                                  <span className="font-display font-bold text-base sm:text-lg text-white">
+                            <div
+                              className={`flex ${
+                                isList
+                                  ? "flex-col gap-3"
+                                  : "flex-wrap items-center justify-between gap-3"
+                              }`}
+                            >
+                              <div className="min-w-0 space-y-1">
+                                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 tabular-nums">
+                                  <span className="font-display font-extrabold text-lg sm:text-xl text-ice-white tracking-tight whitespace-nowrap">
                                     {formattedHTG || t("catalogue.prixBientot")}
                                   </span>
-                                  {hasUSD && (
-                                    <span className="font-mono text-[11px] text-zinc-400">
-                                      · ${Math.round(course.priceUSD!)}
+                                  {hasUSD && formattedHTG && (
+                                    <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 whitespace-nowrap">
+                                      ≈ ${Math.round(course.priceUSD!)} USD
                                     </span>
                                   )}
                                 </div>
-                              </div>
 
-                              <div className="bg-slate-50/90 dark:bg-[#0F1219] divide-y divide-slate-200/80 dark:divide-white/10 px-3.5 text-xs">
-                                <div className="py-1.5 flex items-center justify-between gap-2">
-                                  <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
-                                    <PaymentBrandLogo method="moncash" size="sm" className="w-6 h-6 rounded-md" />
-                                    <span>{t("paiement.moncashTitre")}</span>
+                                <div className="inline-flex items-center gap-1.5 text-[11px] font-sans text-slate-600 dark:text-zinc-400">
+                                  <PaymentBrandLogo
+                                    method="moncash"
+                                    size="sm"
+                                    className="w-4 h-4 rounded-sm"
+                                  />
+                                  <span className="whitespace-nowrap">
+                                    {t("paiement.moncashTitre")}
                                   </span>
-                                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
-                                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                    <span>{t("paiement.statutDisponible")}</span>
-                                  </span>
-                                </div>
-
-                                <div className="py-1.5 flex items-center justify-between gap-2 opacity-80">
-                                  <span className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-zinc-300">
-                                    <PaymentBrandLogo method="natcash" size="sm" className="w-6 h-6 rounded-md" />
-                                    <span>{t("paiement.natcashTitre")}</span>
-                                  </span>
-                                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
-                                    <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                                    <span>{t("paiement.statutAvenir")}</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="truncate">
+                                    {t("paiement.accesTypeValeur")}
                                   </span>
                                 </div>
                               </div>
-                            </div>
 
-                            {hasPayablePrice ? (
-                              <div className="space-y-1">
+                              {hasPayablePrice ? (
                                 <button
                                   type="button"
                                   onClick={() => setPaymentModalCourse(course)}
-                                  className="w-full min-h-[46px] pl-5 pr-2 py-1.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-bold text-sm flex items-center justify-between gap-3 shadow-[0_12px_24px_-10px_rgba(255,91,34,0.65)] transition-all duration-200 active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] focus-visible:ring-offset-2"
+                                  className={`group/cta min-h-[44px] px-4 py-2 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-[0_8px_20px_-8px_rgba(255,91,34,0.6)] transition-all duration-200 active:scale-[0.985] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+                                    isList ? "w-full justify-between pl-4 pr-3" : ""
+                                  }`}
                                 >
-                                  <span className="truncate">
-                                    {t("paiement.choisirPaiement")}
-                                  </span>
-                                  <span
-                                    className="w-8 h-8 rounded-full bg-white text-[#FF5B22] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                                  <span>{t("paiement.choisirPaiement")}</span>
+                                  <ArrowRight
+                                    className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-0.5"
+                                    strokeWidth={2.2}
                                     aria-hidden="true"
-                                  >
-                                    <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
-                                  </span>
+                                  />
                                 </button>
-                                <div className="text-center">
-                                  <Link
-                                    href={detailHref}
-                                    className="inline-flex items-center gap-1 py-1 font-sans text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors"
-                                  >
-                                    <span>{t("catalogueClient.boutonProgramme")}</span>
-                                  </Link>
-                                </div>
+                              ) : (
+                                <Link
+                                  href={detailHref}
+                                  className="min-h-[44px] px-4 py-2 rounded-full bg-[#0B0D12] hover:bg-[#1a1e29] dark:bg-white/10 dark:hover:bg-white/15 text-white font-sans font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                                >
+                                  <span>{t("catalogueClient.boutonProgramme")}</span>
+                                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                </Link>
+                              )}
+                            </div>
+
+                            {hasPayablePrice && (
+                              <div className={isList ? "text-left" : "text-right"}>
+                                <Link
+                                  href={detailHref}
+                                  className="inline-flex items-center gap-1 font-sans text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors"
+                                >
+                                  <span>{t("catalogueClient.boutonProgramme")}</span>
+                                </Link>
                               </div>
-                            ) : (
-                              <Link
-                                href={detailHref}
-                                className="w-full min-h-[46px] px-4 py-2.5 rounded-full bg-[#0B0D12] hover:bg-[#1a1e29] dark:bg-white/10 dark:hover:bg-white/15 text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
-                              >
-                                <span>{t("catalogueClient.boutonProgramme")}</span>
-                                <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                              </Link>
                             )}
                           </>
                         )}
