@@ -1,14 +1,13 @@
 import {
-  Bricolage_Grotesque,
+  Outfit,
   Plus_Jakarta_Sans,
-  IBM_Plex_Mono,
-  Playfair_Display,
+  JetBrains_Mono,
 } from "next/font/google";
 
-export const bricolage = Bricolage_Grotesque({
+export const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -19,19 +18,11 @@ export const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-export const ibmPlexMono = IBM_Plex_Mono({
+export const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-export const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  style: ["italic"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-export const fontClassNames = `${bricolage.variable} ${jakarta.variable} ${ibmPlexMono.variable} ${playfair.variable}`;
+export const fontClassNames = `${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable}`;

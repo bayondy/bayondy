@@ -242,7 +242,7 @@ export function StudentCatalogueClient({
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-light">
                 {t("catalogue.badge")}
               </p>
-              <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ice-white text-balance">
+              <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2.15rem] tracking-[-0.03em] leading-[1.08] text-ice-white text-balance">
                 {t("catalogueClient.titre")}
               </h1>
               <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200 max-w-2xl leading-relaxed">

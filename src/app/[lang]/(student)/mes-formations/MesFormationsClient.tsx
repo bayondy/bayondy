@@ -321,7 +321,7 @@ export function MesFormationsClient() {
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-light">
                 {t("mesFormations.bonjour")}
               </p>
-              <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2rem] tracking-tight text-ice-white truncate">
+              <h1 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2.15rem] tracking-[-0.03em] leading-[1.08] text-ice-white truncate">
                 {displayName}
               </h1>
               <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-200 max-w-xl leading-relaxed">
@@ -751,7 +751,7 @@ export function MesFormationsClient() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--border-subtle)]">
+                <div className="pt-4 border-t border-[var(--border-subtle)] space-y-4">
                   {items.length === 0 ? (
                     <p className="font-sans text-sm text-slate-700 dark:text-zinc-200 leading-relaxed">
                       {t("mesFormations.aucunCoursProgression")}
@@ -793,6 +793,15 @@ export function MesFormationsClient() {
                       })}
                     </div>
                   )}
+
+                  <Link
+                    href={localize("/progression")}
+                    className="w-full min-h-[42px] px-4 py-2 rounded-xl bg-[var(--surface-well)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-brand/45 text-ice-white font-sans text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+                  >
+                    <TrendingUp className="w-4 h-4 text-brand shrink-0" aria-hidden="true" />
+                    <span>{t("mesFormations.voirProgressionDetaillee")}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
 

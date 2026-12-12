@@ -36,7 +36,7 @@ export function Navbar() {
         <Link
           href={localize("/")}
           aria-label={SITE_NAME}
-          className="inline-flex items-center gap-2 sm:gap-2.5 font-display font-bold text-base sm:text-xl tracking-tight text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-lg py-1 select-none whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-[-0.025em] text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-lg py-1 select-none whitespace-nowrap shrink-0"
         >
           <span
             className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-[var(--home-orange)] text-[var(--home-orange-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-3px_var(--home-orange-glow)] shrink-0"

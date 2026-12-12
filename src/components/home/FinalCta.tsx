@@ -22,15 +22,15 @@ export function FinalCta({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             />
 
             <div className="relative z-10 max-w-2xl space-y-5 text-left">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF8C61]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#FF8C61]">
                 {t("final.badge", lang)}
               </p>
 
-              <h2 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-[-0.03em] leading-[1.06] text-balance">
+              <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-[-0.035em] leading-[1.05] text-balance">
                 {t("final.titre", lang)}
               </h2>
 
-              <p className="text-sm sm:text-lg text-zinc-300 max-w-xl leading-relaxed font-sans text-balance">
+              <p className="text-sm sm:text-[17px] text-zinc-300 max-w-xl leading-relaxed font-sans text-balance">
                 {t("final.sousTitre", lang)}
               </p>
 

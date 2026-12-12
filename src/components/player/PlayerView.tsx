@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Check,
@@ -49,6 +50,8 @@ interface PlayerViewProps {
 
 export function PlayerView({ slug }: PlayerViewProps) {
   const { lang, t, localize } = useI18n();
+  const searchParams = useSearchParams();
+  const requestedLessonId = searchParams.get("lesson");
   const { user, loading: authLoading, isAdmin } = useRequireAuth();
 
   const [course, setCourse] = useState<CourseWithId | null>(null);
@@ -196,9 +199,18 @@ export function PlayerView({ slug }: PlayerViewProps) {
           setLessons(lessonList);
 
           if (lessonList.length > 0) {
+            const validRequested = requestedLessonId
+              ? lessonList.find((l) => l.id === requestedLessonId)
+              : undefined;
             const savedLastId = mergedProgress.lastLessonId;
             const validSavedLesson = lessonList.find((l) => l.id === savedLastId);
-            setCurrentLessonId(validSavedLesson ? validSavedLesson.id : lessonList[0].id);
+            setCurrentLessonId(
+              validRequested
+                ? validRequested.id
+                : validSavedLesson
+                ? validSavedLesson.id
+                : lessonList[0].id
+            );
           }
         } catch (lessonErr: unknown) {
           if (cancelled) return;

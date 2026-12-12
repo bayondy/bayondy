@@ -25,14 +25,14 @@ export function Faq({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 <span>{t("nav.faq", lang)}</span>
               </div>
 
-              <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-balance">
+              <h2 className="font-display font-bold text-[1.85rem] sm:text-4xl tracking-[-0.03em] leading-[1.06] text-balance">
                 <span className="text-ice-white">{t("faq.titrePrimary", lang)}</span>{" "}
-                <span className="text-slate-500 dark:text-zinc-400 font-semibold">
+                <span className="text-slate-400 dark:text-zinc-500 font-semibold">
                   {t("faq.titreMuted", lang)}
                 </span>
               </h2>
 
-              <p className="text-sm sm:text-base text-slate-700 dark:text-zinc-300 font-sans leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
                 {t("faq.sousTitreSection", lang)}
               </p>
 

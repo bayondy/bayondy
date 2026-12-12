@@ -93,7 +93,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
             </p>
           )}
 
-          <h3 className="font-display font-bold text-lg sm:text-xl text-ice-white group-hover:text-[var(--home-orange-light)] transition-colors tracking-tight line-clamp-2 leading-snug">
+          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[var(--home-orange-light)] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug">
             <Link
               href={courseHref}
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md"
@@ -104,7 +104,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
 
           {excerpt && (
             <p
-              className={`text-sm text-slate-700 dark:text-zinc-300 font-sans leading-relaxed ${
+              className={`text-sm text-slate-600 dark:text-zinc-300 font-sans leading-relaxed ${
                 isList ? "line-clamp-3" : "line-clamp-2"
               }`}
             >

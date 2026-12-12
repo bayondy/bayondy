@@ -20,11 +20,11 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Colonne éditoriale gauche */}
           <div className="lg:col-span-6 text-left">
-            <p className="animate-hero-1 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] mb-3.5 sm:mb-4">
+            <p className="animate-hero-1 font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-[var(--home-orange-light)] mb-3.5 sm:mb-4">
               {t("seo.nom", lang)} · {t("hero.badge", lang)}
             </p>
 
-            <h1 className="animate-hero-2 font-display font-extrabold text-[2.15rem] sm:text-5xl lg:text-[3.6rem] tracking-[-0.035em] text-ice-white leading-[1.05] text-balance">
+            <h1 className="animate-hero-2 font-display font-extrabold text-[2.25rem] sm:text-5xl lg:text-[3.65rem] tracking-[-0.035em] text-ice-white leading-[1.04] text-balance">
               <span className="block">{t("hero.titreLigne1", lang)}</span>
               <span className="block mt-1">
                 {t("hero.titreLigne2Prefix", lang)}
@@ -34,7 +34,7 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               </span>
             </h1>
 
-            <p className="animate-hero-2 mt-4 sm:mt-6 text-[15px] sm:text-[17px] text-slate-700 dark:text-zinc-300 max-w-lg leading-relaxed font-sans text-balance">
+            <p className="animate-hero-2 mt-4 sm:mt-6 text-[15.5px] sm:text-[17.5px] text-slate-600 dark:text-zinc-300 max-w-lg leading-[1.6] font-sans text-balance">
               {t("hero.sousTitre", lang)}
             </p>
 

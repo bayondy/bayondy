@@ -65,10 +65,10 @@ export function FeaturesBentoGrid() {
               </span>
             </div>
 
-            <h3 className="mt-5 font-display font-semibold text-lg text-ice-white tracking-tight group-hover:text-[var(--home-orange-light)] transition-colors">
+            <h3 className="mt-5 font-display font-semibold text-lg text-ice-white tracking-[-0.02em] group-hover:text-[var(--home-orange-light)] transition-colors">
               {title}
             </h3>
-            <p className="mt-2 text-sm text-slate-700 dark:text-zinc-300 font-sans leading-relaxed">
+            <p className="mt-2 text-sm text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
               {description}
             </p>
           </article>
