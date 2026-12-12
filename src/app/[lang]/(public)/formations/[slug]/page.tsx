@@ -6,6 +6,7 @@ import {
   ArrowDown,
   BookOpen,
   Check,
+  CheckCircle2,
   ChevronRight,
   Clock,
   Globe,
@@ -27,7 +28,10 @@ import { EnrollButton } from "@/components/course/EnrollButton";
 import { CourseCard } from "@/components/course/CourseCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { MonCashMark } from "@/components/payment/MonCashPayButton";
+import {
+  MonCashMark,
+  PaymentBrandLogo,
+} from "@/components/payment/MonCashPayButton";
 import { getPublishedCourseBySlug, getPublishedCourses } from "@/lib/courses/queries";
 import { getSimilarCourses } from "@/lib/courses/catalog";
 import { formatDuration } from "@/lib/courses/format";
@@ -580,7 +584,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* 04 · Paiement transparent MonCash */}
+            {/* 04 · Paiement transparent MonCash & NatCash à venir */}
             <section className="space-y-5 pt-2">
               <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400">
                 <span className="text-[var(--home-orange-light)] tabular-nums">
@@ -601,6 +605,44 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     </p>
                   </div>
                   <MonCashMark size="sm" className="shrink-0" />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-start gap-3">
+                    <PaymentBrandLogo method="moncash" size="md" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display font-bold text-sm text-ice-white">
+                          {t("paiement.moncashTitre", lang)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                          <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>{t("paiement.statutDisponible", lang)}</span>
+                        </span>
+                      </div>
+                      <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 mt-0.5 leading-snug">
+                        {t("paiement.moncashDesc", lang)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-[var(--surface-well)]/70 border border-[var(--border-subtle)] flex items-start gap-3 opacity-85">
+                    <PaymentBrandLogo method="natcash" size="md" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display font-bold text-sm text-ice-white">
+                          {t("paiement.natcashTitre", lang)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
+                          <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          <span>{t("paiement.statutAvenir", lang)}</span>
+                        </span>
+                      </div>
+                      <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 mt-0.5 leading-snug">
+                        {t("paiement.natcashDesc", lang)}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

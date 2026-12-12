@@ -4,6 +4,9 @@ import {
   MONCASH_BUTTON_IMAGE_SRC,
   MONCASH_MARK_SIZES,
   MONCASH_SEAMLESS_MASK_STYLE,
+  MONCASH_SQUARE_LOGO_SRC,
+  NATCASH_SQUARE_LOGO_SRC,
+  formatCheckoutMethodLabel,
   formatMonCashAmountHTG,
 } from "./buttonDisplay";
 import { formatPrice } from "../courses/format";
@@ -30,7 +33,7 @@ test("formatMonCashAmountHTG returns null for missing or non-positive amounts", 
   assert.equal(formatMonCashAmountHTG(Number.POSITIVE_INFINITY), null);
 });
 
-test("MONCASH_MARK_SIZES and seamless mask keep crisp aspect ratio", () => {
+test("MONCASH_MARK_SIZES, square logos, and seamless mask keep valid paths", () => {
   for (const key of ["sm", "md", "lg"] as const) {
     const { width, height } = MONCASH_MARK_SIZES[key];
     const ratio = width / height;
@@ -40,5 +43,22 @@ test("MONCASH_MARK_SIZES and seamless mask keep crisp aspect ratio", () => {
     MONCASH_BUTTON_IMAGE_SRC,
     "/assets/aistudio/rs_w_1280_e5a11620.webp"
   );
+  assert.equal(
+    MONCASH_SQUARE_LOGO_SRC,
+    "/assets/aistudio/moncash-logo-8gIfOHJR_ebbd379d.jpg"
+  );
+  assert.equal(
+    NATCASH_SQUARE_LOGO_SRC,
+    "/assets/aistudio/images_5fc35325.jpg"
+  );
   assert.ok(MONCASH_SEAMLESS_MASK_STYLE.maskImage.includes("linear-gradient"));
 });
+
+test("formatCheckoutMethodLabel normalizes payment method names cleanly", () => {
+  assert.equal(formatCheckoutMethodLabel("moncash"), "MonCash");
+  assert.equal(formatCheckoutMethodLabel("MonCash"), "MonCash");
+  assert.equal(formatCheckoutMethodLabel("natcash"), "NatCash");
+  assert.equal(formatCheckoutMethodLabel("NatCash"), "NatCash");
+  assert.equal(formatCheckoutMethodLabel(null), "MonCash");
+});
+

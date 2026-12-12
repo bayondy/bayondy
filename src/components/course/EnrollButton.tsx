@@ -2,7 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AlertCircle, Check, Clock, Lock, LogIn, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Clock,
+  Lock,
+  LogIn,
+  ShieldCheck,
+} from "lucide-react";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { hasCourseAccess } from "@/lib/learning/access";
 import { getEnrollmentForCourse } from "@/lib/learning/queries";
@@ -14,7 +22,10 @@ import {
   createMonCashOrderId,
   isSafePaymentRedirectUrl,
 } from "@/lib/moncash/validation";
-import { MonCashMark, MonCashPayButton } from "@/components/payment/MonCashPayButton";
+import {
+  MonCashPayButton,
+  PaymentBrandLogo,
+} from "@/components/payment/MonCashPayButton";
 
 interface EnrollButtonProps {
   courseId: string;
@@ -30,6 +41,7 @@ export function EnrollButton({
   courseId,
   courseSlug,
   courseTitle,
+  priceUSD,
   priceHTG,
   redirectBasePath = "/formations",
   className = "",
@@ -47,6 +59,8 @@ export function EnrollButton({
     typeof priceHTG === "number" && Number.isFinite(priceHTG)
       ? Math.round(priceHTG)
       : 0;
+  const hasUSD =
+    typeof priceUSD === "number" && Number.isFinite(priceUSD) && priceUSD > 0;
 
   const lookupKey =
     user?.uid && courseId && !isAdmin ? `${user.uid}:${courseId}` : null;
@@ -97,7 +111,7 @@ export function EnrollButton({
     );
   }
 
-  // 2. Visiteur non connecté : invitation structurée à se connecter (+ aperçu MonCash prêt)
+  // 2. Visiteur non connecté : invitation structurée à se connecter (+ aperçu MonCash & NatCash à venir)
   if (!user) {
     const formattedAmount = formatMonCashAmountHTG(amountHTG);
     return (
@@ -127,23 +141,46 @@ export function EnrollButton({
         </Link>
 
         {amountHTG > 0 && (
-          <div className="pt-3 border-t border-[var(--border-faint)] space-y-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <span className="block font-sans text-xs font-semibold text-ice-white truncate">
-                  {t("paiement.methodeLocaleBadge")}
+          <div className="rounded-2xl bg-[#0B0D12] border border-white/10 p-3.5 text-white space-y-2.5">
+            <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-white/10">
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+                {t("paiement.totalAPayer")}
+              </span>
+              {formattedAmount && (
+                <span className="font-display font-bold text-base text-white tabular-nums whitespace-nowrap">
+                  {formattedAmount}
+                  {hasUSD ? ` · $${Math.round(priceUSD!)}` : ""}
                 </span>
-                {formattedAmount && (
-                  <span className="block font-mono text-xs font-bold text-brand-light tabular-nums mt-0.5">
-                    {t("paiement.montantLabel")} : {formattedAmount}
-                  </span>
-                )}
-              </div>
-              <MonCashMark size="sm" />
+              )}
             </div>
-            <p className="inline-flex items-center gap-1.5 font-sans text-xs text-slate-700 dark:text-zinc-300">
+
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-zinc-200 font-medium">
+                  <PaymentBrandLogo method="moncash" size="sm" />
+                  <span>{t("paiement.moncashTitre")}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-400 whitespace-nowrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("paiement.statutDisponible")}</span>
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 opacity-80">
+                <span className="inline-flex items-center gap-2 text-zinc-300 font-medium">
+                  <PaymentBrandLogo method="natcash" size="sm" />
+                  <span>{t("paiement.natcashTitre")}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-400 whitespace-nowrap">
+                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("paiement.statutAvenir")}</span>
+                </span>
+              </div>
+            </div>
+
+            <p className="pt-2 border-t border-white/10 inline-flex items-center gap-1.5 font-sans text-[11px] text-zinc-300">
               <ShieldCheck
-                className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
+                className="w-3.5 h-3.5 text-emerald-400 shrink-0"
                 aria-hidden="true"
               />
               <span>{t("paiement.uniquePaiement")}</span>
@@ -268,6 +305,7 @@ export function EnrollButton({
         onClick={handlePayMonCash}
         loading={submitting}
         amountHTG={amountHTG}
+        priceUSD={priceUSD}
       />
 
       {errorMessage && (

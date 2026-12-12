@@ -22,6 +22,7 @@ import { useAuth } from "@/lib/auth/AuthProvider";
 import { formatLocaleDate, formatLocaleNumber } from "@/lib/courses/format";
 import { AppLang } from "@/lib/i18n/config";
 import { useI18n } from "@/lib/i18n/I18nProvider";
+import { formatCheckoutMethodLabel } from "@/lib/moncash/buttonDisplay";
 import { SITE_NAME } from "@/lib/site";
 
 type VerificationState = "verifying" | "paid" | "pending" | "failed";
@@ -217,9 +218,7 @@ export function MerciStatus() {
         if (typeof data?.amount === "number") setResolvedAmount(data.amount);
         if (data?.currency) setResolvedCurrency(data.currency);
         if (data?.method) {
-          setResolvedMethod(
-            data.method.toLowerCase() === "moncash" ? "MonCash" : data.method
-          );
+          setResolvedMethod(formatCheckoutMethodLabel(data.method));
         }
         if (data?.paidAt) setResolvedDateIso(data.paidAt);
 
@@ -311,9 +310,7 @@ export function MerciStatus() {
       if (typeof data?.amount === "number") setResolvedAmount(data.amount);
       if (data?.currency) setResolvedCurrency(data.currency);
       if (data?.method) {
-        setResolvedMethod(
-          data.method.toLowerCase() === "moncash" ? "MonCash" : data.method
-        );
+        setResolvedMethod(formatCheckoutMethodLabel(data.method));
       }
       if (data?.paidAt) setResolvedDateIso(data.paidAt);
 

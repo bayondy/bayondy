@@ -6,7 +6,7 @@ import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routing";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { MonCashMark } from "@/components/payment/MonCashPayButton";
+import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
 
 export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   const checkoutSteps = [
@@ -83,40 +83,39 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
               <div className="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-[var(--surface-well)]/35 transition-colors">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <MonCashMark size="sm" className="shrink-0" />
+                  <PaymentBrandLogo method="moncash" size="md" />
                   <div className="min-w-0">
                     <p className="font-display font-semibold text-base text-ice-white">
-                      MonCash
+                      {t("paiement.moncashTitre", lang)}
                     </p>
                     <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate mt-0.5">
-                      {t("fonctionnalites.acces.titre", lang)}
+                      {t("paiement.moncashDesc", lang)}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold shrink-0">
+                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold shrink-0 whitespace-nowrap">
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("tarifs.statutDisponible", lang)}</span>
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 opacity-85">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <span className="w-10 h-10 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-slate-600 dark:text-zinc-400 flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-                  </span>
+                  <PaymentBrandLogo method="natcash" size="md" />
                   <div className="min-w-0">
                     <p className="font-display font-semibold text-base text-ice-white">
-                      NatCash
+                      {t("paiement.natcashTitre", lang)}
                     </p>
                     <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate mt-0.5">
-                      {t("bento.badgePaiement", lang)}
+                      {t("paiement.natcashDesc", lang)}
                     </p>
                   </div>
                 </div>
 
-                <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-400 shrink-0">
-                  {t("tarifs.statutAvenir", lang)}
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 shrink-0 whitespace-nowrap">
+                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("tarifs.statutAvenir", lang)}</span>
                 </span>
               </div>
 

@@ -10,6 +10,7 @@ import {
 } from "@/lib/admin/paymentDeletion";
 import { DeletePaymentsDialog } from "@/components/admin/DeletePaymentsDialog";
 import { formatLocaleDate, formatLocaleNumber } from "@/lib/courses/format";
+import { formatCheckoutMethodLabel } from "@/lib/moncash/buttonDisplay";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 interface PaymentRow {
@@ -344,8 +345,8 @@ export default function AdminPaiementsPage() {
                         <td className="px-4 py-3.5 text-ice-white font-mono font-semibold tabular-nums whitespace-nowrap">
                           {formatLocaleNumber(p.amount, lang)} {p.currency}
                         </td>
-                        <td className="px-4 py-3.5 text-slate-700 dark:text-ice-white/75 font-mono text-xs uppercase">
-                          {p.method}
+                        <td className="px-4 py-3.5 text-slate-700 dark:text-ice-white/75 font-mono text-xs">
+                          {formatCheckoutMethodLabel(p.method)}
                         </td>
                         <td className="px-4 py-3.5 text-slate-700 dark:text-ice-white/75 font-mono text-xs truncate max-w-[140px]">
                           {p.courseId}

@@ -298,6 +298,27 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const course = await resolveCourseDetails(db, courseId);
+
+    if (method.toLowerCase() === "natcash") {
+      return NextResponse.json(
+        {
+          ok: true,
+          status: "pending",
+          orderId,
+          courseId,
+          courseSlug: course.slug,
+          courseTitle: course.title,
+          amount,
+          currency,
+          method: "natcash",
+          paidAt: createdAt,
+          source: "database",
+        },
+        { status: 200 }
+      );
+    }
+
     // 5. Interroger MonCashConnect /v1/pay-status côté serveur avec origines épinglées
     const rawMccSecret = resolveMonCashSecretKey(process.env);
     const keyCheck = validateMonCashSecretKeyForEnv(rawMccSecret, process.env);
@@ -308,8 +329,6 @@ export async function POST(req: NextRequest) {
       );
     }
     const mccSecretKey = keyCheck.key;
-
-    const course = await resolveCourseDetails(db, courseId);
 
     const pinnedOrigins = resolvePinnedSiteOrigins(process.env, req.nextUrl?.origin);
     const returnOrigin = extractSafeHttpOrigin(paymentData.returnUrl);

@@ -181,6 +181,7 @@ export interface PaymentDoc {
   method: PaymentMethod;
   orderId?: string;
   merchantReference: string;
+  senderPhone?: string | null;
   providerReference?: string;
   returnUrl?: string;
   status: PaymentStatus;
@@ -205,10 +206,13 @@ export type AdminLogAction =
   | "lesson.update"
   | "lesson.archive"
   | "access.grant"
-  | "access.revoke";
+  | "access.revoke"
+  | "payment.confirm"
+  | "payment.reject"
+  | "payments.clear";
 
 export interface AdminLogTarget {
-  type: "course" | "lesson" | "enrollment";
+  type: "course" | "lesson" | "enrollment" | "payment";
   id: string;
 }
 

@@ -1,7 +1,14 @@
 export const MONCASH_BUTTON_IMAGE_SRC = "/assets/aistudio/rs_w_1280_e5a11620.webp";
+export const MONCASH_SQUARE_LOGO_SRC = "/assets/aistudio/moncash-logo-8gIfOHJR_ebbd379d.jpg";
+export const NATCASH_SQUARE_LOGO_SRC = "/assets/aistudio/images_5fc35325.jpg";
 
 export const MONCASH_BUTTON_GRADIENT =
   "linear-gradient(180deg, #e6002c 0%, #e3002a 10%, #db0129 23%, #cd0224 40%, #c00520 50%, #a50516 66%, #85090e 82%, #690d05 94%, #5c0e02 100%)";
+
+export const NATCASH_BUTTON_GRADIENT =
+  "linear-gradient(180deg, #ff8a1f 0%, #f37021 48%, #d95300 100%)";
+
+export type CheckoutMethod = "moncash" | "natcash";
 
 /**
  * Recadrage exact de la pilule rouge MonCash (sans bordures blanches)
@@ -35,7 +42,7 @@ export const MONCASH_MARK_SIZES = {
 export type MonCashMarkSize = keyof typeof MONCASH_MARK_SIZES;
 
 /**
- * Formate un montant HTG positif pour l'affichage sur le bouton MonCash.
+ * Formate un montant HTG positif pour l'affichage sur les boutons de paiement.
  * Retourne null si le montant est invalide ou non positif.
  */
 export function formatMonCashAmountHTG(
@@ -48,9 +55,16 @@ export function formatMonCashAmountHTG(
   if (rounded <= 0) {
     return null;
   }
-  // Espace insecable/normal uniforme pour eviter les ecarts entre runtimes Intl
   const formattedDigits = rounded
     .toString()
     .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return `${formattedDigits} HTG`;
 }
+
+export function formatCheckoutMethodLabel(method: string | null | undefined): string {
+  const normalized = (method ?? "").trim().toLowerCase();
+  if (normalized === "natcash") return "NatCash";
+  if (normalized === "moncash" || !normalized) return "MonCash";
+  return method!.trim();
+}
+

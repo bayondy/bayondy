@@ -2,11 +2,18 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, PlayCircle } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  PlayCircle,
+} from "lucide-react";
 import type { PublicCourse } from "@/types/firestore";
 import { formatDuration } from "@/lib/courses/format";
 import { extractCourseExcerpt } from "@/lib/courses/description";
-import { PriceTag } from "./PriceTag";
+import { formatMonCashAmountHTG } from "@/lib/moncash/buttonDisplay";
+import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
 import { CoverImage } from "@/components/ui/CoverImage";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
@@ -16,7 +23,7 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
-  const { lang, t, localize } = useI18n();
+  const { t, localize } = useI18n();
   const courseHref = localize(`/formations/${course.slug}`);
   const durationText = formatDuration(course.durationMinutes);
   const levelLabel = course.level ? t(`catalogue.niveaux.${course.level}`) : "";
@@ -31,17 +38,25 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
   const excerpt = extractCourseExcerpt(
     course.shortDescription,
     course.description,
-    layout === "list" ? 210 : 145
+    layout === "list" ? 210 : 135
   );
 
   const kickerParts = [levelLabel, courseLanguageLabel].filter(Boolean);
   const isList = layout === "list";
+  const formattedHTG = formatMonCashAmountHTG(course.priceHTG);
+  const hasUSD =
+    typeof course.priceUSD === "number" &&
+    Number.isFinite(course.priceUSD) &&
+    course.priceUSD > 0;
+  const displayPrice =
+    formattedHTG ||
+    (hasUSD ? `$${Math.round(course.priceUSD!)} USD` : t("catalogue.prixBientot"));
 
   return (
     <article
       className={`group relative flex flex-col ${
         isList ? "md:flex-row md:items-stretch" : "h-full"
-      } rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/45 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
+      } rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/50 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
     >
       <Link
         href={courseHref}
@@ -82,7 +97,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
                   <span
                     className={
                       idx === 0
-                        ? "text-[var(--home-orange-light)] font-semibold"
+                        ? "text-[#FF5B22] font-semibold"
                         : undefined
                     }
                   >
@@ -93,10 +108,10 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
             </p>
           )}
 
-          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[var(--home-orange-light)] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug">
+          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[#FF5B22] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug">
             <Link
               href={courseHref}
-              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded-md"
             >
               {course.title}
             </Link>
@@ -117,7 +132,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
               {modulesCount > 0 && (
                 <span className="inline-flex items-center gap-1.5">
                   <BookOpen
-                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0"
+                    className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
                     aria-hidden="true"
                   />
                   <span>
@@ -131,7 +146,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
               {hasLessonsCount && (
                 <span className="inline-flex items-center gap-1.5">
                   <PlayCircle
-                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0"
+                    className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
                     aria-hidden="true"
                   />
                   <span>
@@ -145,7 +160,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
               {durationText && (
                 <span className="inline-flex items-center gap-1.5">
                   <Clock
-                    className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0"
+                    className="w-3.5 h-3.5 text-[#FF5B22] shrink-0"
                     aria-hidden="true"
                   />
                   <span>{durationText}</span>
@@ -156,30 +171,66 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
         </div>
 
         <div
-          className={`pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3 ${
-            isList
-              ? "lg:pt-0 lg:border-t-0 lg:border-l lg:pl-7 lg:flex-col lg:items-end lg:justify-center lg:min-w-[210px] shrink-0"
-              : ""
+          className={`space-y-3 min-w-0 ${
+            isList ? "lg:min-w-[270px] shrink-0" : "pt-1"
           }`}
         >
-          <PriceTag
-            priceUSD={course.priceUSD}
-            priceHTG={course.priceHTG}
-            size="sm"
-            lang={lang}
-          />
+          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+            <div className="bg-[#0B0D12] px-3.5 py-2.5 flex items-baseline justify-between gap-2">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+                {t("paiement.totalAPayer")}
+              </span>
+              <span className="font-display font-bold text-base sm:text-lg text-white tabular-nums whitespace-nowrap">
+                {displayPrice}
+              </span>
+            </div>
+
+            <div className="bg-slate-50/90 dark:bg-[#0F1219] divide-y divide-slate-200/80 dark:divide-white/10 px-3.5 text-xs">
+              <div className="py-2 flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
+                  <PaymentBrandLogo method="moncash" size="sm" />
+                  <span>{t("paiement.moncashTitre")}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("paiement.statutDisponible")}</span>
+                </span>
+              </div>
+
+              <div className="py-2 flex items-center justify-between gap-2 opacity-80">
+                <span className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-zinc-300">
+                  <PaymentBrandLogo method="natcash" size="sm" />
+                  <span>{t("paiement.natcashTitre")}</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
+                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t("paiement.statutAvenir")}</span>
+                </span>
+              </div>
+
+              {hasUSD && formattedHTG && (
+                <div className="py-2 flex items-center justify-between gap-2 text-slate-600 dark:text-zinc-400">
+                  <span>{t("paiement.equivalentUsd")}</span>
+                  <span className="font-mono font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
+                    ${Math.round(course.priceUSD!)} USD
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
 
           <Link
             href={courseHref}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_6px_18px_-6px_var(--home-orange-glow)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+            className="w-full min-h-[48px] pl-5 pr-2 py-1.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-bold text-sm flex items-center justify-between gap-3 shadow-[0_12px_24px_-10px_rgba(255,91,34,0.65)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
             aria-label={`${t("catalogue.gadeFormasyon")} — ${course.title}`}
           >
             <span>{t("catalogue.gadeFormasyon")}</span>
-            <ArrowRight
-              className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-              strokeWidth={2.2}
+            <span
+              className="w-8 h-8 rounded-full bg-white text-[#FF5B22] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"
-            />
+            >
+              <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+            </span>
           </Link>
         </div>
       </div>

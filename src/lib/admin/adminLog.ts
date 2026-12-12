@@ -15,6 +15,8 @@ export type AdminAction =
   | "lesson.archive"
   | "access.grant"
   | "access.revoke"
+  | "payment.confirm"
+  | "payment.reject"
   | "payments.clear";
 
 interface LogTarget {
