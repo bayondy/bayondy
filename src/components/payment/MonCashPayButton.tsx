@@ -162,8 +162,8 @@ export function MonCashPayButton({
             onClick={() => setSelectedMethod("moncash")}
             className={`group w-full min-h-[58px] flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
               selectedMethod === "moncash"
-                ? "bg-white dark:bg-[#171B26] border-[#e6002c] ring-1 ring-[#e6002c]/25 shadow-xs"
-                : "bg-[var(--surface-well)]/75 dark:bg-white/[0.03] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
+                ? "bg-white dark:bg-[#192132] border-[#e6002c] ring-1 ring-[#e6002c]/25 shadow-xs"
+                : "bg-[var(--surface-well)]/75 dark:bg-[var(--surface-well)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -207,7 +207,7 @@ export function MonCashPayButton({
             className={`group w-full min-h-[58px] flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left border transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
               selectedMethod === "natcash"
                 ? "bg-amber-50/75 dark:bg-amber-950/25 border-amber-500/80 ring-1 ring-amber-500/25"
-                : "bg-[var(--surface-well)]/55 dark:bg-white/[0.02] border-[var(--border-subtle)] opacity-85 hover:opacity-100 hover:border-[var(--border-strong)]"
+                : "bg-[var(--surface-well)]/55 dark:bg-[var(--surface-well)] border-[var(--border-subtle)] opacity-85 hover:opacity-100 hover:border-[var(--border-strong)]"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0 flex-1">

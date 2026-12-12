@@ -248,9 +248,9 @@ export function ModuleCreatorPanel({
   };
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-[#FF5B22]/45 bg-white dark:bg-[#141720] shadow-[0_18px_40px_-24px_rgba(11,13,18,0.45)]">
+    <div className="rounded-2xl overflow-hidden border border-[#FF5B22]/45 bg-[var(--deep-navy)] shadow-[0_18px_40px_-24px_rgba(11,13,18,0.45)]">
       {/* En-tête studio sombre */}
-      <div className="bg-[#0B0D12] text-white px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10">
+      <div className="bg-[#0B0D12] dark:bg-[#0D111A] text-white px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10">
         <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF5B22]">
             <FolderPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -310,7 +310,7 @@ export function ModuleCreatorPanel({
         </div>
       </div>
 
-      <div className="p-5 sm:p-6 space-y-5 bg-[var(--surface-well)]/65 dark:bg-[#11141D]">
+      <div className="p-5 sm:p-6 space-y-5 bg-[var(--surface-well)]/65 dark:bg-[var(--surface-well)]/80">
         {errors.length > 0 && (
           <div
             role="alert"
@@ -324,7 +324,7 @@ export function ModuleCreatorPanel({
 
         {/* Titre du module + modèles de structure rapide */}
         {!isPreset && (
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#161923] border border-[var(--border-subtle)] space-y-4">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-4 items-end">
               <div className="space-y-1.5">
                 <label className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
@@ -375,7 +375,7 @@ export function ModuleCreatorPanel({
 
         {/* Mode Import rapide par texte */}
         {mode === "bulk" ? (
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#161923] border border-[var(--border-subtle)] space-y-3">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-3">
             <label className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
               {t("admin.lecons.modeImportRapide")}
             </label>
@@ -421,7 +421,7 @@ export function ModuleCreatorPanel({
               return (
                 <div
                   key={row.id}
-                  className="p-4 rounded-2xl bg-white dark:bg-[#161923] border border-[var(--border-subtle)] space-y-3"
+                  className="p-4 rounded-2xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">

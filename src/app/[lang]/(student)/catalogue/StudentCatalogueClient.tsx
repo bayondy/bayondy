@@ -209,7 +209,7 @@ export function StudentCatalogueClient({
     >
       {authLoading || dataLoading ? (
         <div className="space-y-6 animate-pulse" aria-hidden="true">
-          <div className="h-52 rounded-3xl bg-[#0B0D12] border border-white/10" />
+          <div className="h-52 rounded-3xl surface-contrast border border-white/12" />
           <div className="h-16 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {[1, 2, 3].map((n) => (
@@ -240,7 +240,7 @@ export function StudentCatalogueClient({
       ) : (
         <div className="space-y-6 sm:space-y-8">
           {/* Bannière studio sombre inspirée MAE School */}
-          <section className="relative overflow-hidden rounded-3xl bg-[#0B0D12] border border-white/10 p-6 sm:p-8 lg:p-9 text-white shadow-[0_24px_60px_-28px_rgba(11,13,18,0.85)]">
+          <section className="relative overflow-hidden rounded-3xl surface-contrast border border-white/12 p-6 sm:p-8 lg:p-9 text-white">
             <div
               className="pointer-events-none absolute -top-28 -right-20 w-80 h-80 rounded-full opacity-45"
               style={{
@@ -552,7 +552,7 @@ export function StudentCatalogueClient({
                     key={course.id}
                     className={`group min-w-0 flex flex-col ${
                       isList ? "md:flex-row md:items-stretch" : "h-full"
-                    } rounded-2xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
+                    } rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
                   >
                     <Link
                       href={detailHref}
@@ -715,7 +715,7 @@ export function StudentCatalogueClient({
                             </Link>
                             <Link
                               href={detailHref}
-                              className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] shrink-0"
+                              className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] shrink-0"
                             >
                               {t("catalogueClient.boutonProgramme")}
                             </Link>
@@ -764,7 +764,7 @@ export function StudentCatalogueClient({
                                 </button>
                                 <Link
                                   href={detailHref}
-                                  className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                                  className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
                                 >
                                   {t("catalogueClient.boutonProgramme")}
                                 </Link>

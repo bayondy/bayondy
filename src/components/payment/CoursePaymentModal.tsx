@@ -67,11 +67,11 @@ export function CoursePaymentModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] shadow-2xl"
+        className="relative w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] dark:border-white/14 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête studio sombre intégrant le cours + le total */}
-        <div className="relative overflow-hidden bg-[#0B0D12] text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-white/10">
+        <div className="relative overflow-hidden bg-[#0B0D12] dark:bg-[#0D111A] text-white px-5 py-4 sm:px-6 sm:py-5 border-b border-white/10">
           <div
             className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-40"
             style={{

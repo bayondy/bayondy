@@ -16,7 +16,10 @@ import { getSiteUrl, SITE_NAME, SITE_TITLE_TEMPLATE } from "@/lib/site";
 const LANG_INIT_SCRIPT = `(function(){try{if(/(?:^|;\\s*)${LANG_COOKIE_NAME}=kr(?:;|$)/.test(document.cookie)){document.documentElement.lang='ht';}}catch(e){}})();`;
 
 export const viewport: Viewport = {
-  themeColor: "#080B14",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0D14" },
+  ],
 };
 
 export const metadata: Metadata = {

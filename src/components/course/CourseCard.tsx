@@ -61,7 +61,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
     <article
       className={`group relative flex flex-col ${
         isList ? "md:flex-row md:items-stretch" : "h-full"
-      } rounded-2xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
+      } rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
     >
       {/* Visuel de couverture dégagé */}
       <Link

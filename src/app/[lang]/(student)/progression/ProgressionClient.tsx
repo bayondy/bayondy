@@ -181,7 +181,7 @@ export function ProgressionClient() {
     >
       {authLoading || dataLoading ? (
         <div className="space-y-8 animate-pulse" aria-hidden="true">
-          <div className="h-60 rounded-3xl bg-[#0B0D12] border border-white/10" />
+          <div className="h-60 rounded-3xl surface-contrast border border-white/12" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((n) => (
               <div
@@ -219,7 +219,7 @@ export function ProgressionClient() {
       ) : (
         <div className="space-y-8 sm:space-y-10">
           {/* Dark Obsidian Hero Banner inspired by reference */}
-          <section className="relative overflow-hidden rounded-3xl bg-[#0B0D12] border border-white/10 text-white px-6 py-7 sm:px-9 sm:py-9 shadow-[0_24px_60px_-24px_rgba(7,8,10,0.45)]">
+          <section className="relative overflow-hidden rounded-3xl surface-contrast border border-white/12 text-white px-6 py-7 sm:px-9 sm:py-9">
             <div
               className="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full border border-white/[0.08]"
               aria-hidden="true"
@@ -734,7 +734,7 @@ export function ProgressionClient() {
 
                             {/* Dark contrast summary card embedded inside each card */}
                             <div className="space-y-3">
-                              <div className="rounded-2xl bg-[#0B0D12] border border-white/10 p-4 text-white space-y-3">
+                              <div className="rounded-2xl bg-[#0B0D12] dark:bg-[var(--surface-well)] border border-white/10 dark:border-[var(--border-subtle)] p-4 text-white space-y-3">
                                 <div className="flex items-baseline justify-between gap-2">
                                   <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-400">
                                     {t("progressionPage.avancementActuel")}

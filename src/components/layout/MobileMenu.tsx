@@ -93,7 +93,7 @@ export function MobileMenu() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[var(--border-subtle)] bg-white dark:bg-[#0D0F16] px-4 pb-6 pt-3 shadow-[var(--card-shadow-hover)]"
+              className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[var(--border-subtle)] bg-[var(--deep-navy)] px-4 pb-6 pt-3 shadow-[var(--card-shadow-hover)]"
             >
               <div className="divide-y divide-[var(--border-faint)]">
                 {links.map((item) => (

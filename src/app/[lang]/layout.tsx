@@ -28,7 +28,10 @@ import {
 } from "@/lib/site";
 
 export const viewport: Viewport = {
-  themeColor: "#080B14",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0D14" },
+  ],
 };
 
 export async function generateStaticParams() {
