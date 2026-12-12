@@ -61,11 +61,11 @@ export function CoursePaymentModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] shadow-2xl"
+        className="relative w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#141720] border border-[var(--border-subtle)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* En-tête studio sombre */}
-        <div className="relative overflow-hidden bg-[#0B0D12] text-white px-5 py-5 sm:px-6 sm:py-6 border-b border-white/10">
+        <div className="relative overflow-hidden bg-[#0B0D12] text-white px-4 py-4 sm:px-6 sm:py-5 border-b border-white/10">
           <div
             className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-40"
             style={{
@@ -75,20 +75,20 @@ export function CoursePaymentModal({
             aria-hidden="true"
           />
 
-          <div className="relative z-10 flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3.5 min-w-0">
-              <div className="relative w-16 h-11 rounded-xl overflow-hidden bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
+          <div className="relative z-10 flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3 min-w-0">
+              <div className="relative w-14 h-10 rounded-xl overflow-hidden bg-white/5 border border-white/10 shrink-0 flex items-center justify-center">
                 {course.coverUrl ? (
                   <Image
                     src={course.coverUrl}
                     alt={course.title}
                     fill
-                    sizes="64px"
+                    sizes="56px"
                     referrerPolicy="no-referrer"
                     className="object-cover"
                   />
                 ) : (
-                  <PortalSymbol size={24} />
+                  <PortalSymbol size={22} />
                 )}
               </div>
 
@@ -105,7 +105,7 @@ export function CoursePaymentModal({
                   {course.title}
                 </h2>
                 {(modulesCount > 0 || course.lessonsCount > 0 || durationText) && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-zinc-400 tabular-nums pt-0.5">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-zinc-400 tabular-nums pt-0.5">
                     {modulesCount > 0 && (
                       <span className="inline-flex items-center gap-1">
                         <BookOpen className="w-3 h-3 text-[#FF5B22]" aria-hidden="true" />
@@ -148,14 +148,10 @@ export function CoursePaymentModal({
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
-
-          <p className="relative z-10 mt-3 font-sans text-xs text-zinc-300 leading-relaxed">
-            {t("paiement.modalSousTitre")}
-          </p>
         </div>
 
         {/* Sélecteur MonCash / NatCash (à venir) */}
-        <div className="p-5 sm:p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-3.5">
           <EnrollButton
             courseId={course.id}
             courseSlug={course.slug}
@@ -163,13 +159,14 @@ export function CoursePaymentModal({
             priceUSD={course.priceUSD}
             priceHTG={course.priceHTG}
             redirectBasePath="/catalogue"
+            showPriceSummary
           />
 
           <div className="pt-2 flex items-center justify-center border-t border-[var(--border-faint)]">
             <Link
               href={localize(`/catalogue/${course.slug}`)}
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 py-2 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 py-1.5 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors whitespace-nowrap"
             >
               <span>{t("paiement.voirProgrammeComplet")}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

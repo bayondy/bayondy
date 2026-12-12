@@ -81,14 +81,14 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-[var(--surface-well)]/35 transition-colors">
-                <div className="flex items-center gap-3.5 min-w-0">
+              <div className="p-4 sm:p-6 flex items-center justify-between gap-3 hover:bg-[var(--surface-well)]/35 transition-colors">
+                <div className="flex items-center gap-3 min-w-0">
                   <PaymentBrandLogo method="moncash" size="md" />
                   <div className="min-w-0">
                     <p className="font-display font-semibold text-base text-ice-white">
                       {t("paiement.moncashTitre", lang)}
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate mt-0.5">
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-snug mt-0.5">
                       {t("paiement.moncashDesc", lang)}
                     </p>
                   </div>
@@ -100,14 +100,14 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 opacity-85">
-                <div className="flex items-center gap-3.5 min-w-0">
+              <div className="p-4 sm:p-6 flex items-center justify-between gap-3 opacity-85">
+                <div className="flex items-center gap-3 min-w-0">
                   <PaymentBrandLogo method="natcash" size="md" />
                   <div className="min-w-0">
                     <p className="font-display font-semibold text-base text-ice-white">
                       {t("paiement.natcashTitre", lang)}
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate mt-0.5">
+                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-snug mt-0.5">
                       {t("paiement.natcashDesc", lang)}
                     </p>
                   </div>

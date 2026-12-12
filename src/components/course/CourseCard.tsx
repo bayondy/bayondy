@@ -171,24 +171,31 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
         </div>
 
         <div
-          className={`space-y-3 min-w-0 ${
+          className={`space-y-2.5 min-w-0 ${
             isList ? "lg:min-w-[270px] shrink-0" : "pt-1"
           }`}
         >
-          <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+          <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-white/10">
             <div className="bg-[#0B0D12] px-3.5 py-2.5 flex items-baseline justify-between gap-2">
               <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
-                {t("paiement.totalAPayer")}
+                {t("catalogue.prixLabel")}
               </span>
-              <span className="font-display font-bold text-base sm:text-lg text-white tabular-nums whitespace-nowrap">
-                {displayPrice}
-              </span>
+              <div className="flex items-baseline gap-1.5 tabular-nums whitespace-nowrap">
+                <span className="font-display font-bold text-base sm:text-lg text-white">
+                  {displayPrice}
+                </span>
+                {hasUSD && formattedHTG && (
+                  <span className="font-mono text-[11px] text-zinc-400">
+                    · ${Math.round(course.priceUSD!)}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="bg-slate-50/90 dark:bg-[#0F1219] divide-y divide-slate-200/80 dark:divide-white/10 px-3.5 text-xs">
-              <div className="py-2 flex items-center justify-between gap-2">
+              <div className="py-1.5 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2 font-medium text-slate-800 dark:text-zinc-200">
-                  <PaymentBrandLogo method="moncash" size="sm" />
+                  <PaymentBrandLogo method="moncash" size="sm" className="w-6 h-6 rounded-md" />
                   <span>{t("paiement.moncashTitre")}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
@@ -197,9 +204,9 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
                 </span>
               </div>
 
-              <div className="py-2 flex items-center justify-between gap-2 opacity-80">
+              <div className="py-1.5 flex items-center justify-between gap-2 opacity-80">
                 <span className="inline-flex items-center gap-2 font-medium text-slate-700 dark:text-zinc-300">
-                  <PaymentBrandLogo method="natcash" size="sm" />
+                  <PaymentBrandLogo method="natcash" size="sm" className="w-6 h-6 rounded-md" />
                   <span>{t("paiement.natcashTitre")}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
@@ -207,21 +214,12 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
                   <span>{t("paiement.statutAvenir")}</span>
                 </span>
               </div>
-
-              {hasUSD && formattedHTG && (
-                <div className="py-2 flex items-center justify-between gap-2 text-slate-600 dark:text-zinc-400">
-                  <span>{t("paiement.equivalentUsd")}</span>
-                  <span className="font-mono font-bold text-slate-900 dark:text-zinc-100 tabular-nums">
-                    ${Math.round(course.priceUSD!)} USD
-                  </span>
-                </div>
-              )}
             </div>
           </div>
 
           <Link
             href={courseHref}
-            className="w-full min-h-[48px] pl-5 pr-2 py-1.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-bold text-sm flex items-center justify-between gap-3 shadow-[0_12px_24px_-10px_rgba(255,91,34,0.65)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+            className="w-full min-h-[46px] pl-5 pr-2 py-1.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-bold text-sm flex items-center justify-between gap-3 shadow-[0_12px_24px_-10px_rgba(255,91,34,0.65)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
             aria-label={`${t("catalogue.gadeFormasyon")} — ${course.title}`}
           >
             <span>{t("catalogue.gadeFormasyon")}</span>
