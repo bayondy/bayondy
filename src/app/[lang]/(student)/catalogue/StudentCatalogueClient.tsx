@@ -560,7 +560,7 @@ export function StudentCatalogueClient({
                       aria-hidden="true"
                       className={`relative block overflow-hidden bg-[var(--surface-well)] shrink-0 ${
                         isList
-                          ? "w-full md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
+                          ? "w-full md:w-72 lg:w-80 md:flex md:items-center border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
                           : "w-full border-b border-[var(--border-subtle)]"
                       }`}
                     >
@@ -576,8 +576,7 @@ export function StudentCatalogueClient({
                             ? "(max-width: 768px) 100vw, 320px"
                             : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                         }
-                        imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-                        className={isList ? "md:h-full md:aspect-auto md:min-h-[210px]" : ""}
+                        imageClassName="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                         accent="ion"
                         symbolSize={48}
                       />

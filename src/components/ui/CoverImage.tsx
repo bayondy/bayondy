@@ -23,7 +23,7 @@ export function CoverImage({
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
   priority = false,
   className = "",
-  imageClassName = "object-cover",
+  imageClassName = "object-contain",
   accent = "brand",
   symbolSize = 60,
   showBrandCaption = false,
@@ -37,17 +37,29 @@ export function CoverImage({
       className={`relative aspect-video w-full overflow-hidden bg-[var(--surface-well)] ${className}`}
     >
       {shouldRenderImage ? (
-        <Image
-          src={trimmedSrc}
-          alt={alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          loading={priority ? undefined : "lazy"}
-          referrerPolicy="no-referrer"
-          className={imageClassName}
-          onError={() => setFailed(true)}
-        />
+        <>
+          <Image
+            src={trimmedSrc}
+            alt=""
+            fill
+            sizes={sizes}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            aria-hidden="true"
+            className="object-cover scale-110 blur-xl opacity-30 dark:opacity-40 pointer-events-none select-none"
+          />
+          <Image
+            src={trimmedSrc}
+            alt={alt}
+            fill
+            sizes={sizes}
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            referrerPolicy="no-referrer"
+            className={`relative z-10 ${imageClassName}`}
+            onError={() => setFailed(true)}
+          />
+        </>
       ) : (
         <div
           className="absolute inset-0 flex flex-col items-center justify-center bg-[#080B14] p-6 text-center"

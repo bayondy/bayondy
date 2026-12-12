@@ -597,14 +597,25 @@ export function MesFormationsClient() {
                       >
                         <div className="relative aspect-video w-full overflow-hidden bg-[var(--surface-well)] border-b border-[var(--border-subtle)]">
                           {course.coverUrl ? (
-                            <Image
-                              src={course.coverUrl}
-                              alt={course.title}
-                              fill
-                              referrerPolicy="no-referrer"
-                              sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
+                            <>
+                              <Image
+                                src={course.coverUrl}
+                                alt=""
+                                fill
+                                referrerPolicy="no-referrer"
+                                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                                aria-hidden="true"
+                                className="object-cover scale-110 blur-xl opacity-30 dark:opacity-40 pointer-events-none select-none"
+                              />
+                              <Image
+                                src={course.coverUrl}
+                                alt={course.title}
+                                fill
+                                referrerPolicy="no-referrer"
+                                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                                className="relative z-10 object-contain transition-transform duration-500 group-hover:scale-[1.015]"
+                              />
+                            </>
                           ) : (
                             <div className="absolute inset-0 flex items-center justify-center bg-[var(--surface-well)]">
                               <div

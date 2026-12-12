@@ -91,7 +91,7 @@ export function CoursePaymentModal({
                     fill
                     sizes="72px"
                     referrerPolicy="no-referrer"
-                    className="object-cover"
+                    className="object-contain"
                   />
                 ) : (
                   <PortalSymbol size={22} />

@@ -70,7 +70,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
         aria-hidden="true"
         className={`relative block overflow-hidden shrink-0 bg-[var(--surface-well)] ${
           isList
-            ? "md:w-72 lg:w-80 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
+            ? "md:w-72 lg:w-80 md:flex md:items-center border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
             : "border-b border-[var(--border-subtle)]"
         }`}
       >
@@ -82,8 +82,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
               ? "(max-width: 768px) 100vw, 320px"
               : "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           }
-          imageClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-          className={isList ? "md:h-full md:aspect-auto md:min-h-[210px]" : ""}
+          imageClassName="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
           accent="ion"
           symbolSize={54}
         />

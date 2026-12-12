@@ -80,13 +80,13 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
           </Reveal>
 
           <Reveal delayMs={60}>
-            <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
-              <div className="lg:col-span-5 flex flex-col">
+            <div className="group rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              <div className="lg:col-span-6">
                 <Link
                   href={courseHref}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block flex-1 rounded-xl overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--home-orange-vivid)]/50 transition-colors"
+                  className="block rounded-xl overflow-hidden border border-[var(--border-subtle)] hover:border-[var(--home-orange-vivid)]/50 transition-colors"
                 >
                   <CoverImage
                     src={course.coverUrl}
@@ -95,16 +95,15 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                         ? `${t("catalogue.couvertureAlt", lang)} ${course.title}`
                         : ""
                     }
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    imageClassName="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    className="lg:h-full lg:aspect-auto lg:min-h-[280px]"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    imageClassName="object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                     accent="orange"
                     symbolSize={48}
                   />
                 </Link>
               </div>
 
-              <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
                   {metaParts.length > 0 && (
                     <p className="font-mono text-xs text-[var(--home-orange-light)] font-medium tabular-nums">
