@@ -134,7 +134,7 @@ export function LanguageSwitcher({
       <div
         role="group"
         aria-label={t("langue.label")}
-        className={`inline-grid grid-cols-2 items-center p-1 rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] ${className}`.trim()}
+        className={`inline-flex items-center gap-0.5 p-1 rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] ${className}`.trim()}
       >
         {LANGUAGE_OPTIONS.map((option) => {
           const isCurrent = lang === option.lang;
@@ -145,10 +145,10 @@ export function LanguageSwitcher({
               lang={option.htmlLang}
               onClick={() => handleSelectLanguage(option.lang)}
               aria-current={isCurrent ? "true" : undefined}
-              className={`min-h-[44px] px-3.5 py-2 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center justify-center transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[38px] px-4 py-1.5 rounded-full font-sans text-sm font-medium inline-flex items-center justify-center transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 isCurrent
-                  ? "bg-brand text-[var(--brand-fg)] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white"
+                  ? "bg-[#0B0D12] text-white dark:bg-white dark:text-[#0B0D12] shadow-xs font-semibold"
+                  : "text-slate-600 dark:text-zinc-300 hover:text-ice-white"
               }`}
             >
               {option.label}
