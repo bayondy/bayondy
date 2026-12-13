@@ -16,6 +16,12 @@
 
 </div>
 
+<div align="center">
+
+<a href="#-identité">Identité</a> · <a href="#-à-propos">À propos</a> · <a href="#-ce-que-je-fais">Ce que je fais</a> · <a href="#-compétences--technologies">Compétences</a> · <a href="#-projets-sélectionnés">Projets</a> · <a href="#-certifications">Certifications</a> · <a href="#-activité-github">Activité GitHub</a> · <a href="#-en-ce-moment">En ce moment</a> · <a href="#-freelance--collaboration">Freelance</a> · <a href="#-contact">Contact</a> · <a href="#-réseaux-sociaux-officiels">Réseaux sociaux</a>
+
+</div>
+
 ---
 
 ## 🪪 Identité
@@ -54,7 +60,7 @@ Ce qui me motive : des interfaces épurées, des produits rapides, et des soluti
 
 ---
 
-## 🛠️ Stack technique
+## 🧰 Compétences &amp; technologies
 
 **Frontend** — TypeScript · JavaScript · React · Next.js · Vite · Tailwind CSS · HTML · CSS
 
@@ -174,9 +180,27 @@ CRM de gestion de prospects avec générateur de messages de prospection assist�
 
 </div>
 
+<!-- 🐍 Snake des contributions — pour activer cette animation :
+     1. Ajoutez le fichier snake.yml fourni dans le dossier .github/workflows/ de ce dépôt
+     2. Onglet Actions → « Snake des contributions » → Run workflow
+     3. Décommentez ce bloc (supprimez les balises de commentaire), puis commit — le SVG est régénéré chaque nuit
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bongondydesign-dev/bongondydesign-dev/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bongondydesign-dev/bongondydesign-dev/output/github-contribution-grid-snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/bongondydesign-dev/bongondydesign-dev/output/github-contribution-grid-snake.svg" width="100%" alt="Animation du serpent qui parcourt la grille de contributions GitHub d'Edouard Bayondy" />
+</picture>
+-->
+
 ---
 
 ## 🎯 En ce moment
+
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=A78BFA&center=true&vCenter=true&width=640&height=70&lines=BAYONDY+AKADEMI+en+d%C3%A9veloppement+continu;BAYONDY+HUB+portail+de+l%27%C3%A9cosyst%C3%A8me;IA+appliqu%C3%A9e+aux+produits+num%C3%A9riques;Formations+vid%C3%A9o+en+cr%C3%A9ole+ha%C3%AFtien" alt="Texte animé — BAYONDY AKADEMI en développement continu, BAYONDY HUB portail de l'écosystème, intelligence artificielle appliquée aux produits numériques, formations vidéo en créole haïtien" />
+
+</div>
 
 - 🔨 Développement continu de **BAYONDY AKADEMI** : nouvelles fonctionnalités, paiements mobiles, interface mobile-first
 - 🧭 Construction de l'écosystème **BAYONDY** autour du portail **BAYONDY HUB**
