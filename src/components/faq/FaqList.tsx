@@ -37,7 +37,7 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer select-none font-display font-semibold text-base sm:text-lg text-ice-white min-h-[56px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] hover:text-[var(--home-orange-light)] transition-colors"
+              className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer select-none font-display font-semibold text-lg sm:text-xl text-ice-white min-h-[58px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] hover:text-[var(--home-orange-light)] transition-colors"
             >
               <span className="pr-4">{item.q}</span>
               <motion.span
@@ -66,7 +66,7 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-5 text-sm sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
+                  <div className="pb-6 text-base sm:text-[17px] text-slate-600 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
                     {item.a}
                   </div>
                 </motion.div>

@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -34,6 +35,8 @@ const PORTFOLIO_URL = "https://bayondy.web.app/";
 const LINKEDIN_URL =
   "https://www.linkedin.com/in/bayondy-edouard?originalSubdomain=ht";
 const WHATSAPP_URL = "https://wa.me/50938133150";
+const BAYONDY_PHOTO_PATH =
+  "/assets/aistudio/file_00000000c0a481f5a8dec994cf646b78__1__01b539e2.png";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -169,6 +172,7 @@ export default async function AProposPage({ params }: PageProps) {
       name: t("apropos.titreNom", lang),
       jobTitle: t("apropos.carteRoleValeur", lang),
       description: t("apropos.metaDescription", lang),
+      image: `${siteUrl}${BAYONDY_PHOTO_PATH}`,
       url: aboutUrl,
       sameAs: [PORTFOLIO_URL, LINKEDIN_URL],
       worksFor: {
@@ -320,23 +324,30 @@ export default async function AProposPage({ params }: PageProps) {
                   />
 
                   <div className="relative z-10">
-                    <div className="flex items-center justify-between gap-3 pb-5 border-b border-white/10">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span
-                          className="w-11 h-11 rounded-xl bg-gradient-to-b from-[#FF652E] to-[#FF5B22] text-[#07080A] font-display font-bold text-base inline-flex items-center justify-center shadow-[0_8px_20px_-6px_rgba(255,91,34,0.45)] shrink-0"
-                          aria-hidden="true"
-                        >
-                          BE
-                        </span>
-                        <div className="min-w-0">
-                          <p className="font-display font-bold text-base sm:text-lg text-white truncate leading-tight">
-                            {t("apropos.titreNom", lang)}
-                          </p>
-                          <p className="font-sans text-xs text-zinc-300 truncate mt-0.5">
-                            {t("apropos.carteLabel", lang)} ·{" "}
-                            {t("apropos.carteBaseValeur", lang)}
-                          </p>
-                        </div>
+                    <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden border border-white/10 bg-[#040A17] mb-5">
+                      <Image
+                        src={BAYONDY_PHOTO_PATH}
+                        alt={t("apropos.titreNom", lang)}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        className="object-cover object-[50%_14%]"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B0D12]/80 to-transparent"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
+                      <div className="min-w-0">
+                        <p className="font-display font-bold text-base sm:text-lg text-white truncate leading-tight">
+                          {t("apropos.titreNom", lang)}
+                        </p>
+                        <p className="font-sans text-xs text-zinc-300 truncate mt-0.5">
+                          {t("apropos.carteLabel", lang)} ·{" "}
+                          {t("apropos.carteBaseValeur", lang)}
+                        </p>
                       </div>
 
                       <a
@@ -729,12 +740,15 @@ export default async function AProposPage({ params }: PageProps) {
                 </blockquote>
                 <figcaption className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <span
-                      className="w-10 h-10 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-[var(--home-orange)] text-[var(--home-orange-fg)] font-display font-bold text-sm inline-flex items-center justify-center shrink-0"
-                      aria-hidden="true"
-                    >
-                      BE
-                    </span>
+                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[#040A17] shrink-0">
+                      <Image
+                        src={BAYONDY_PHOTO_PATH}
+                        alt={t("apropos.titreNom", lang)}
+                        width={48}
+                        height={48}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
                     <div>
                       <p className="font-display font-bold text-sm sm:text-base text-ice-white">
                         {t("apropos.titreNom", lang)}

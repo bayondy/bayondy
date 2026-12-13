@@ -31,7 +31,7 @@ export function Footer() {
               <span>{t("accueil.titre")}</span>
             </Link>
 
-            <p className="text-sm text-slate-600 dark:text-zinc-400 max-w-xs font-sans leading-relaxed">
+            <p className="text-base text-slate-600 dark:text-zinc-300 max-w-sm font-sans leading-relaxed">
               {t("footer.description")}
             </p>
 
@@ -42,10 +42,10 @@ export function Footer() {
 
           {/* Colonne 2 : Navigation */}
           <div className="md:col-span-2">
-            <p className="text-xs font-semibold text-ice-white mb-4">
+            <p className="text-sm font-semibold text-ice-white mb-4">
               {t("footer.navigationTitre")}
             </p>
-            <ul className="space-y-1 text-sm text-slate-600 dark:text-zinc-400">
+            <ul className="space-y-1 text-[15px] text-slate-600 dark:text-zinc-300">
               <li>
                 <Link
                   href={localize("/formations")}
@@ -91,10 +91,10 @@ export function Footer() {
 
           {/* Colonne 3 : Réseaux sociaux sans capsules */}
           <div className="md:col-span-3">
-            <p className="text-xs font-semibold text-ice-white mb-4">
+            <p className="text-sm font-semibold text-ice-white mb-4">
               {t("footer.reseauxTitre")}
             </p>
-            <ul className="space-y-1 text-sm text-slate-600 dark:text-zinc-400">
+            <ul className="space-y-1 text-[15px] text-slate-600 dark:text-zinc-300">
               {SITE_SOCIAL_LINKS.map((item) => (
                 <li key={item.id}>
                   <a
@@ -117,10 +117,10 @@ export function Footer() {
 
           {/* Colonne 4 : Légal */}
           <div className="md:col-span-2">
-            <p className="text-xs font-semibold text-ice-white mb-4">
+            <p className="text-sm font-semibold text-ice-white mb-4">
               {t("footer.legalTitre")}
             </p>
-            <ul className="space-y-1 text-sm text-slate-600 dark:text-zinc-400">
+            <ul className="space-y-1 text-[15px] text-slate-600 dark:text-zinc-300">
               <li>
                 <Link
                   href={localize("/conditions")}
@@ -142,11 +142,11 @@ export function Footer() {
         </div>
 
         {/* Bas de page discret */}
-        <div className="pt-6 pb-10 sm:pb-0 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-zinc-400">
+        <div className="pt-6 pb-10 sm:pb-0 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600 dark:text-zinc-300">
           <span>
             © {currentYear} {t("seo.nom")}. {t("footer.droits")}
           </span>
-          <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-500">
+          <span className="font-mono text-sm text-slate-500 dark:text-zinc-400">
             {t("accueil.slogan")}
           </span>
         </div>

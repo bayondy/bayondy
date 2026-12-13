@@ -25,11 +25,11 @@ export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             action={
               <Link
                 href={localizePath("/formations", lang)}
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
+                className="group inline-flex items-center gap-2 text-base font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
               >
                 <span>{t("hero.cta", lang)}</span>
                 <ArrowRight
-                  className="w-3.5 h-3.5 text-[var(--home-orange-light)] transition-transform duration-200 group-hover:translate-x-0.5"
+                  className="w-4 h-4 text-[var(--home-orange-light)] transition-transform duration-200 group-hover:translate-x-0.5"
                   strokeWidth={2.2}
                   aria-hidden="true"
                 />

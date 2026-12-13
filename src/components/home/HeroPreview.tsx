@@ -51,9 +51,9 @@ export function HeroPreview() {
   return (
     <div
       data-testid="hero-studio-showcase"
-      className="group animate-hero-4 rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--deep-navy)] shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] transition-shadow duration-300"
+      className="group animate-hero-4 rounded-2xl bg-white/[0.05] border border-white/12 p-3.5 sm:p-4 backdrop-blur-xs space-y-3.5"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#12151C]">
+      <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#0F1219] border border-white/10">
         <Image
           src={heroStudioImage}
           alt={t("seo.ogAlt")}
@@ -64,11 +64,11 @@ export function HeroPreview() {
         />
 
         <div
-          className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#090A0E]/92 via-[#090A0E]/48 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#090A0E]/95 via-[#090A0E]/58 to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
-        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-left">
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-left">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeStage.id}
@@ -76,9 +76,10 @@ export function HeroPreview() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-1.5"
             >
-              <div className="flex items-center justify-between gap-3 font-mono text-[11px] font-semibold">
-                <span className="text-[#FF8C61] tabular-nums">
+              <div className="flex items-center justify-between gap-3 font-mono text-xs sm:text-sm font-semibold">
+                <span className="text-[#FF7A47] tabular-nums">
                   {activeStage.num} · {activeStage.pillarTitle}
                 </span>
                 <span className="text-zinc-200 tabular-nums">
@@ -86,11 +87,11 @@ export function HeroPreview() {
                 </span>
               </div>
 
-              <p className="mt-1 font-display font-semibold text-base sm:text-lg text-white leading-snug">
+              <p className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
                 {activeStage.lessonTitle}
               </p>
 
-              <p className="mt-1 text-xs sm:text-[13px] text-zinc-200/90 font-sans line-clamp-1">
+              <p className="text-sm sm:text-[15px] text-zinc-200 font-sans leading-relaxed line-clamp-2">
                 {activeStage.pillarDesc}
               </p>
             </motion.div>
@@ -101,7 +102,7 @@ export function HeroPreview() {
       <div
         role="group"
         aria-label={t("hero.studio.etiquette")}
-        className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] border-t border-[var(--border-subtle)] bg-[var(--deep-navy)]"
+        className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-white/[0.06] border border-white/10"
       >
         {stages.map((stage, idx) => {
           const isActive = idx === activeIdx;
@@ -111,32 +112,20 @@ export function HeroPreview() {
               type="button"
               onClick={() => setActiveIdx(idx)}
               aria-pressed={isActive}
-              className={`relative min-h-[54px] px-3 py-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
+              className={`min-h-[44px] px-3 py-2 rounded-xl font-sans text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
                 isActive
-                  ? "bg-[var(--surface-well)] text-ice-white"
-                  : "text-slate-600 dark:text-zinc-400 hover:bg-[var(--surface-well)]/50 hover:text-ice-white"
+                  ? "bg-white text-[#0B0D12] font-semibold shadow-xs"
+                  : "text-zinc-300 hover:text-white hover:bg-white/[0.06]"
               }`}
             >
-              {isActive && (
-                <motion.span
-                  layoutId="hero-stage-top-bar"
-                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                  className="absolute inset-x-0 top-0 h-[2px] bg-[var(--home-orange)]"
-                  aria-hidden="true"
-                />
-              )}
               <span
-                className={`block font-mono text-[10px] font-semibold tabular-nums ${
-                  isActive
-                    ? "text-[var(--home-orange-light)]"
-                    : "text-slate-500 dark:text-zinc-500"
+                className={`font-mono text-xs tabular-nums shrink-0 ${
+                  isActive ? "text-[#FF5B22] font-bold" : "text-zinc-400"
                 }`}
               >
                 {stage.num}
               </span>
-              <span className="block font-display font-semibold text-xs sm:text-sm truncate mt-0.5">
-                {stage.pillarTitle}
-              </span>
+              <span className="truncate">{stage.pillarTitle}</span>
             </button>
           );
         })}

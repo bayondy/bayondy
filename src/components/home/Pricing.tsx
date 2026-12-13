@@ -30,18 +30,18 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
         <Reveal delayMs={60}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-7">
               <div className="border-y border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
                 {checkoutSteps.map((step) => (
                   <div
                     key={step.num}
-                    className="py-4 flex items-center justify-between gap-4"
+                    className="py-4.5 flex items-center justify-between gap-4"
                   >
-                    <div className="flex items-center gap-3.5">
-                      <span className="font-mono text-xs font-semibold text-[var(--home-orange-light)] tabular-nums">
+                    <div className="flex items-center gap-4">
+                      <span className="font-mono text-sm font-semibold text-[var(--home-orange-light)] tabular-nums">
                         {step.num}
                       </span>
-                      <span className="font-sans text-sm sm:text-base font-medium text-ice-white">
+                      <span className="font-sans text-base sm:text-lg font-medium text-ice-white">
                         {step.label}
                       </span>
                     </div>
@@ -52,7 +52,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <Link
                   href={localizePath("/inscription", lang)}
-                  className="group inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[0_8px_22px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[0_10px_24px_-8px_rgba(255,91,34,0.45)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
                 >
                   <span>{t("final.cta", lang)}</span>
                   <ArrowRight
@@ -64,7 +64,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
                 <Link
                   href={localizePath("/formations", lang)}
-                  className="inline-flex items-center gap-1.5 min-h-[44px] py-2 font-sans text-sm font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] py-2 font-sans text-base font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
                 >
                   <span>{t("hero.cta", lang)}</span>
                 </Link>
@@ -72,55 +72,55 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             </div>
 
             <div className="lg:col-span-6 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
-              <div className="px-5 sm:px-6 py-3.5 bg-[var(--surface-well)]/60 flex items-center justify-between gap-3">
-                <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-400">
+              <div className="px-5 sm:px-6 py-4 bg-[var(--surface-well)]/60 flex items-center justify-between gap-3">
+                <span className="font-mono text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
                   {t("tarifs.moyensTitre", lang)}
                 </span>
-                <span className="font-mono text-[11px] font-semibold text-[var(--home-orange-light)]">
+                <span className="font-mono text-xs sm:text-sm font-semibold text-[var(--home-orange-light)]">
                   HTG · USD
                 </span>
               </div>
 
-              <div className="p-4 sm:p-6 flex items-center justify-between gap-3 hover:bg-[var(--surface-well)]/35 transition-colors">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-[var(--surface-well)]/35 transition-colors">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <PaymentBrandLogo method="moncash" size="md" />
                   <div className="min-w-0">
-                    <p className="font-display font-semibold text-base text-ice-white">
+                    <p className="font-display font-bold text-lg text-ice-white">
                       {t("paiement.moncashTitre", lang)}
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-snug mt-0.5">
+                    <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-snug mt-0.5">
                       {t("paiement.moncashDesc", lang)}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold shrink-0 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap">
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("tarifs.statutDisponible", lang)}</span>
                 </span>
               </div>
 
-              <div className="p-4 sm:p-6 flex items-center justify-between gap-3 opacity-85">
-                <div className="flex items-center gap-3 min-w-0">
+              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 opacity-90">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <PaymentBrandLogo method="natcash" size="md" />
                   <div className="min-w-0">
-                    <p className="font-display font-semibold text-base text-ice-white">
+                    <p className="font-display font-bold text-lg text-ice-white">
                       {t("paiement.natcashTitre", lang)}
                     </p>
-                    <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-snug mt-0.5">
+                    <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-snug mt-0.5">
                       {t("paiement.natcashDesc", lang)}
                     </p>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-amber-700 dark:text-amber-400 shrink-0 whitespace-nowrap">
-                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 shrink-0 whitespace-nowrap">
+                  <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("tarifs.statutAvenir", lang)}</span>
                 </span>
               </div>
 
               <div className="px-5 sm:px-6 py-4 bg-[var(--surface-well)]/40">
-                <p className="font-sans text-xs text-slate-700 dark:text-zinc-300">
+                <p className="font-sans text-sm text-slate-700 dark:text-zinc-300">
                   {t("paiement.uniquePaiement", lang)} ·{" "}
                   {t("paiement.garantieSecurite", lang)}
                 </p>

@@ -56,7 +56,7 @@ export function PriceTag({
       {formattedUSD && (
         <span
           className={`font-mono text-slate-600 dark:text-zinc-300 ${
-            size === "lg" ? "text-xs sm:text-sm" : "text-xs"
+            size === "lg" ? "text-sm sm:text-base" : "text-sm"
           }`}
         >
           {formattedHTG ? `≈ ${roundedUSD ?? formattedUSD}` : formattedUSD}

@@ -36,41 +36,30 @@ export function FeaturesBentoGrid() {
   ];
 
   return (
-    <RevealStagger className="border-y border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
-      {pillars.map(({ num, title, description, Icon }, idx) => (
-        <RevealItem
-          key={num}
-          className={
-            idx >= 2
-              ? "sm:border-t lg:border-t-0 border-[var(--border-subtle)]"
-              : ""
-          }
-        >
-          <article
-            className={`group h-full py-6 sm:py-8 sm:px-6 transition-colors duration-200 hover:bg-[var(--surface-glass)]/55 ${
-              idx === 0 ? "sm:pl-0" : ""
-            } ${idx === 2 ? "sm:pl-0 lg:pl-6" : ""} ${
-              idx === 3 ? "lg:pr-0" : ""
-            }`}
-          >
+    <RevealStagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {pillars.map(({ num, title, description, Icon }) => (
+        <RevealItem key={num}>
+          <article className="group h-full rounded-2xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/45 shadow-[var(--card-shadow)] p-6 flex flex-col justify-between gap-5 transition-all duration-200">
             <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-xs font-semibold tabular-nums text-[var(--home-orange-light)]">
+              <span className="font-mono text-sm font-semibold tabular-nums text-[var(--home-orange-light)]">
                 {num}
               </span>
               <span
-                className="w-8 h-8 rounded-lg bg-[var(--deep-navy)] border border-[var(--border-subtle)] text-slate-600 dark:text-zinc-300 group-hover:text-[var(--home-orange-light)] group-hover:border-[var(--home-orange)]/40 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5"
+                className="w-10 h-10 rounded-xl bg-[var(--surface-well)] border border-[var(--border-faint)] text-slate-600 dark:text-zinc-200 group-hover:text-[var(--home-orange-light)] group-hover:border-[var(--home-orange)]/40 flex items-center justify-center transition-all duration-200 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               >
-                <Icon className="w-4 h-4" strokeWidth={1.9} />
+                <Icon className="w-5 h-5" strokeWidth={1.9} />
               </span>
             </div>
 
-            <h3 className="mt-5 font-display font-semibold text-lg text-ice-white tracking-[-0.02em] group-hover:text-[var(--home-orange-light)] transition-colors">
-              {title}
-            </h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
-              {description}
-            </p>
+            <div className="space-y-2.5">
+              <h3 className="font-display font-bold text-xl text-ice-white tracking-[-0.02em] leading-snug group-hover:text-[var(--home-orange-light)] transition-colors">
+                {title}
+              </h3>
+              <p className="text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
+                {description}
+              </p>
+            </div>
           </article>
         </RevealItem>
       ))}
