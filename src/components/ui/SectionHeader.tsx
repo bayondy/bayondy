@@ -23,9 +23,9 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <div className={`space-y-4 ${className}`}>
-      <div className="flex items-center gap-3 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-[var(--home-orange-light)]">
+      <div className="flex items-center gap-3 font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.12em] text-[var(--home-orange-light)]">
         {index && (
-          <span className="font-semibold tabular-nums shrink-0">
+          <span className="font-display font-bold tabular-nums shrink-0">
             {index}
           </span>
         )}
@@ -53,7 +53,7 @@ export function SectionHeader({
           </div>
 
           {(description || action) && (
-            <div className="lg:col-span-5 space-y-3">
+            <div className="lg:col-span-5 space-y-4">
               {description && (
                 <p className="text-base sm:text-lg text-slate-600 dark:text-zinc-300 font-sans leading-relaxed text-pretty">
                   {description}
