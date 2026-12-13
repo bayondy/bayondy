@@ -148,9 +148,9 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-            <div className="lg:col-span-7 space-y-4 sm:space-y-5">
-              <p className="animate-hero-1 font-mono text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[var(--home-orange-light)] font-semibold">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5">
+              <p className="animate-hero-1 font-sans text-xs uppercase tracking-[0.16em] text-[var(--home-orange-light)] font-semibold">
                 {SITE_NAME} · {t("catalogue.badge", lang)}
               </p>
 
@@ -172,7 +172,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
                 {totalCourses > 0 ? (
                   <a
                     href="#disponibles"
-                    className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                    className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap shrink-0"
                   >
                     <span>{t("catalogue.boutonExplorer", lang)}</span>
                     <ArrowDown className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
@@ -180,7 +180,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
                 ) : (
                   <Link
                     href={contactHref}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all duration-200 whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all duration-200 whitespace-nowrap shrink-0"
                   >
                     <span>{t("catalogue.aideContactBouton", lang)}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
@@ -188,7 +188,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
                 )}
 
                 {(totalCourses > 0 || totalModules > 0 || totalLessons > 0) && (
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 font-sans font-medium tabular-nums">
+                  <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 font-sans font-medium tabular-nums">
                     {totalCourses > 0 && (
                       <div className="inline-flex items-baseline gap-1.5">
                         <span className="font-mono font-bold text-[var(--home-orange-light)]">
@@ -245,45 +245,45 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
             </div>
 
             {/* Colonne droite : Fiche studio structurée (ce que comprend chaque formation) */}
-            <div className="lg:col-span-5 animate-hero-4">
-              <div className="rounded-2xl surface-contrast border border-white/10 p-5 sm:p-6 space-y-4 relative overflow-hidden">
+            <div className="lg:col-span-5 animate-hero-4 flex">
+              <div className="w-full rounded-2xl surface-contrast border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden">
                 <div
-                  className="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full opacity-55"
+                  className="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full opacity-50"
                   style={{
                     background:
-                      "radial-gradient(circle, rgba(255, 91, 34, 0.24) 0%, transparent 70%)",
+                      "radial-gradient(circle, rgba(255, 91, 34, 0.22) 0%, transparent 70%)",
                   }}
                   aria-hidden="true"
                 />
 
-                <div className="relative z-10 flex items-center justify-between gap-3 pb-3 border-b border-white/10">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#FF885C]">
+                <div className="relative z-10 flex items-center justify-between gap-3 pb-3.5 border-b border-white/10">
+                  <p className="font-display text-sm font-semibold text-white tracking-tight">
                     {t("catalogue.apercuTitre", lang)}
                   </p>
                   <MonCashMark size="sm" className="shrink-0" />
                 </div>
 
-                <ul className="relative z-10 divide-y divide-white/10 text-sm text-zinc-200">
-                  <li className="py-2.5 first:pt-0 flex items-start gap-3">
+                <ul className="relative z-10 divide-y divide-white/10 text-[14.5px] font-sans text-zinc-200 flex-1 flex flex-col justify-center">
+                  <li className="py-3 first:pt-0 flex items-start gap-3">
                     <PlayCircle
                       className="w-4 h-4 text-[#FF885C] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <span>{t("catalogue.apercuPoint1", lang)}</span>
+                    <span className="leading-snug">{t("catalogue.apercuPoint1", lang)}</span>
                   </li>
-                  <li className="py-2.5 flex items-start gap-3">
+                  <li className="py-3 flex items-start gap-3">
                     <BarChart3
                       className="w-4 h-4 text-[#FF885C] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <span>{t("catalogue.apercuPoint2", lang)}</span>
+                    <span className="leading-snug">{t("catalogue.apercuPoint2", lang)}</span>
                   </li>
-                  <li className="py-2.5 last:pb-0 flex items-start gap-3">
+                  <li className="py-3 last:pb-0 flex items-start gap-3">
                     <CheckCircle2
                       className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
-                    <span>{t("catalogue.apercuPoint3", lang)}</span>
+                    <span className="leading-snug">{t("catalogue.apercuPoint3", lang)}</span>
                   </li>
                 </ul>
               </div>

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { LayoutGrid, List, RotateCcw, Search } from "lucide-react";
+import { ChevronDown, LayoutGrid, List, RotateCcw, Search } from "lucide-react";
 import type { CourseLanguage, CourseLevel, PublicCourse } from "@/types/firestore";
 import {
   computeCatalogFilterCounts,
@@ -59,6 +59,15 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
     setSortOption("default");
   };
 
+  const gridClasses =
+    viewMode === "list"
+      ? "flex flex-col gap-5"
+      : filteredCourses.length === 1
+        ? "grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 items-stretch"
+        : filteredCourses.length === 2
+          ? "grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 items-stretch"
+          : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch";
+
   return (
     <div className="space-y-8">
       {/* Barre de recherche, tri, vue et filtres */}
@@ -69,7 +78,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="relative flex-1 min-w-0">
             <Search
-              className="w-4 h-4 text-slate-600 dark:text-zinc-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-600 dark:text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -78,25 +87,31 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("catalogue.rechercher")}
               aria-label={t("catalogue.rechercher")}
-              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--home-orange-light)] transition-shadow"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--home-orange-light)] transition-shadow"
             />
           </div>
 
           <div className="flex items-center justify-between gap-2.5 shrink-0">
-            <select
-              value={sortOption}
-              onChange={(e) => setSortOption(e.target.value as CatalogSortOption)}
-              aria-label={t("catalogue.triLabel")}
-              className="flex-1 sm:flex-none min-w-0 min-h-[44px] px-3.5 py-2 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans text-sm focus:outline-none focus:ring-2 focus:ring-[var(--home-orange-light)] cursor-pointer"
-            >
-              <option value="default">{t("catalogue.triDefaut")}</option>
-              <option value="price-asc">{t("catalogue.triPrixCroissant")}</option>
-              <option value="duration-desc">{t("catalogue.triDureeDesc")}</option>
-              <option value="lessons-desc">{t("catalogue.triLeconsDesc")}</option>
-            </select>
+            <div className="relative flex-1 sm:flex-none min-w-0">
+              <select
+                value={sortOption}
+                onChange={(e) => setSortOption(e.target.value as CatalogSortOption)}
+                aria-label={t("catalogue.triLabel")}
+                className="w-full appearance-none min-h-[44px] pl-3.5 pr-9 py-2 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-ice-white font-sans text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[var(--home-orange-light)] cursor-pointer"
+              >
+                <option value="default">{t("catalogue.triDefaut")}</option>
+                <option value="price-asc">{t("catalogue.triPrixCroissant")}</option>
+                <option value="duration-desc">{t("catalogue.triDureeDesc")}</option>
+                <option value="lessons-desc">{t("catalogue.triLeconsDesc")}</option>
+              </select>
+              <ChevronDown
+                className="w-4 h-4 text-slate-500 dark:text-zinc-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
+            </div>
 
             <div
-              className="inline-flex items-center p-1 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] shrink-0"
+              className="inline-flex items-center gap-0.5 p-1 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] shrink-0"
               role="group"
               aria-label={`${t("catalogue.vueGrille")} / ${t("catalogue.vueListe")}`}
             >
@@ -106,10 +121,10 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                 aria-pressed={viewMode === "grid"}
                 aria-label={t("catalogue.vueGrille")}
                 title={t("catalogue.vueGrille")}
-                className={`min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                className={`min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-sans font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                   viewMode === "grid"
                     ? "bg-[#0F1219] text-white dark:bg-[var(--home-orange)] dark:text-[var(--home-orange-fg)]"
-                    : "text-slate-700 dark:text-ice-white/70 hover:text-ice-white"
+                    : "text-slate-600 dark:text-zinc-300 hover:text-ice-white"
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -121,10 +136,10 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                 aria-pressed={viewMode === "list"}
                 aria-label={t("catalogue.vueListe")}
                 title={t("catalogue.vueListe")}
-                className={`min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                className={`min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center justify-center gap-1.5 text-xs font-sans font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                   viewMode === "list"
                     ? "bg-[#0F1219] text-white dark:bg-[var(--home-orange)] dark:text-[var(--home-orange-fg)]"
-                    : "text-slate-700 dark:text-ice-white/70 hover:text-ice-white"
+                    : "text-slate-600 dark:text-zinc-300 hover:text-ice-white"
                 }`}
               >
                 <List className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -139,10 +154,10 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
             {/* Filtre par niveau */}
             {levels.length > 0 && (
               <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400 shrink-0">
+                <span className="font-sans text-xs font-semibold text-slate-600 dark:text-zinc-400 shrink-0">
                   {t("catalogue.filtreNiveau")}
                 </span>
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] overflow-x-auto max-w-full">
                   {(["all", ...levels] as Array<CourseLevel | "all">).map((level) => {
                     const isActive = selectedLevel === level;
                     const label =
@@ -158,24 +173,24 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                         type="button"
                         onClick={() => setSelectedLevel(level)}
                         aria-pressed={isActive}
-                        className={`relative min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                        className={`relative min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-sans transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                           isActive
-                            ? "border-transparent text-white dark:text-[var(--home-orange-fg)] font-semibold"
-                            : "bg-[var(--surface-well)] border-[var(--border-subtle)] text-slate-800 dark:text-zinc-200 hover:border-[var(--home-orange)]/45 hover:text-ice-white"
+                            ? "text-white dark:text-[var(--home-orange-fg)] font-semibold"
+                            : "text-slate-700 dark:text-zinc-300 hover:text-ice-white font-medium"
                         }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="catalog-level-tab"
                             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-xl bg-[#0F1219] dark:bg-[var(--home-orange)] shadow-sm"
+                            className="absolute inset-0 rounded-lg bg-[#0F1219] dark:bg-[var(--home-orange)] shadow-xs"
                             aria-hidden="true"
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center gap-1.5">
                           <span>{label}</span>
                           <span
-                            className={`font-mono text-[11px] tabular-nums ${
+                            className={`text-[11px] tabular-nums ${
                               isActive
                                 ? "opacity-80"
                                 : "text-slate-500 dark:text-zinc-400"
@@ -194,10 +209,10 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
             {/* Filtre par langue */}
             {languages.length > 0 && (
               <div className="min-w-0 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400 shrink-0">
+                <span className="font-sans text-xs font-semibold text-slate-600 dark:text-zinc-400 shrink-0">
                   {t("catalogue.filtreLangue")}
                 </span>
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] overflow-x-auto max-w-full">
                   {(["all", ...languages] as Array<CourseLanguage | "all">).map((language) => {
                     const isActive = selectedLanguage === language;
                     const label =
@@ -215,24 +230,24 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
                         type="button"
                         onClick={() => setSelectedLanguage(language)}
                         aria-pressed={isActive}
-                        className={`relative min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
+                        className={`relative min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-sans transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] ${
                           isActive
-                            ? "border-transparent text-white dark:text-[var(--home-orange-fg)] font-semibold"
-                            : "bg-[var(--surface-well)] border-[var(--border-subtle)] text-slate-800 dark:text-zinc-200 hover:border-[var(--home-orange)]/45 hover:text-ice-white"
+                            ? "text-white dark:text-[var(--home-orange-fg)] font-semibold"
+                            : "text-slate-700 dark:text-zinc-300 hover:text-ice-white font-medium"
                         }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="catalog-language-tab"
                             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-xl bg-[#0F1219] dark:bg-[var(--home-orange)] shadow-sm"
+                            className="absolute inset-0 rounded-lg bg-[#0F1219] dark:bg-[var(--home-orange)] shadow-xs"
                             aria-hidden="true"
                           />
                         )}
                         <span className="relative z-10 inline-flex items-center gap-1.5">
                           <span>{label}</span>
                           <span
-                            className={`font-mono text-[11px] tabular-nums ${
+                            className={`text-[11px] tabular-nums ${
                               isActive
                                 ? "opacity-80"
                                 : "text-slate-500 dark:text-zinc-400"
@@ -255,7 +270,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
       <section id="disponibles" className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <div className="flex items-baseline gap-3">
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-tight">
+            <h2 className="font-display font-bold text-2xl sm:text-[1.75rem] text-ice-white tracking-[-0.02em]">
               {t("catalogue.disponiblesMaintenant")}
             </h2>
             <span
@@ -270,7 +285,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-sans font-semibold text-slate-700 dark:text-ice-white/80 hover:text-[var(--home-orange-light)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+              className="inline-flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg text-xs font-sans font-semibold text-slate-700 dark:text-ice-white/80 hover:text-[var(--home-orange-light)] transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t("catalogue.reinitialiserFiltres")}</span>
@@ -280,14 +295,7 @@ export function CourseFilters({ courses }: CourseFiltersProps) {
 
         {/* Grille ou Liste des formations filtrées */}
         {filteredCourses.length > 0 ? (
-          <motion.div
-            layout
-            className={
-              viewMode === "list"
-                ? "flex flex-col gap-5"
-                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch"
-            }
-          >
+          <motion.div layout className={gridClasses}>
             <AnimatePresence mode="popLayout">
               {filteredCourses.map((course) => (
                 <motion.div

@@ -13,10 +13,10 @@ export function Footer() {
 
   return (
     <footer className="w-full bg-deep-navy border-t border-[var(--border-subtle)] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 sm:pt-16 sm:pb-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-16 sm:pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-[var(--border-subtle)]">
           {/* Colonne 1 : Marque, mission, sélecteur de langue */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-5">
             <Link
               href={localize("/")}
               aria-label={SITE_NAME}
@@ -31,7 +31,7 @@ export function Footer() {
               <span>{t("accueil.titre")}</span>
             </Link>
 
-            <p className="text-[15px] text-slate-600 dark:text-zinc-300 max-w-xs font-sans leading-relaxed">
+            <p className="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 max-w-sm font-sans leading-relaxed">
               {t("footer.description")}
             </p>
 
@@ -42,10 +42,10 @@ export function Footer() {
 
           {/* Colonne 2 : Navigation */}
           <div className="lg:col-span-2">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-zinc-400 mb-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400 mb-4">
               {t("footer.navigationTitre")}
             </p>
-            <ul className="space-y-1.5 text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+            <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
               <li>
                 <Link
                   href={localize("/formations")}
@@ -91,10 +91,10 @@ export function Footer() {
 
           {/* Colonne 3 : Réseaux sociaux */}
           <div className="lg:col-span-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-zinc-400 mb-4">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400 mb-4">
               {t("footer.reseauxTitre")}
             </p>
-            <ul className="space-y-1.5 text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+            <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
               {SITE_SOCIAL_LINKS.map((item) => (
                 <li key={item.id}>
                   <a
@@ -116,11 +116,11 @@ export function Footer() {
           </div>
 
           {/* Colonne 4 : Légal */}
-          <div className="lg:col-span-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-zinc-400 mb-4">
+          <div className="lg:col-span-2">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400 mb-4">
               {t("footer.legalTitre")}
             </p>
-            <ul className="space-y-1.5 text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+            <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
               <li>
                 <Link
                   href={localize("/conditions")}
@@ -141,12 +141,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bas de page avec marge inférieure suffisante pour le bouton WhatsApp flottant */}
+        {/* Bas de page */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600 dark:text-zinc-400">
-          <span>
+          <span className="font-sans">
             © {currentYear} {t("seo.nom")}. {t("footer.droits")}
           </span>
-          <span className="font-mono text-xs sm:text-sm text-slate-500 dark:text-zinc-400">
+          <span className="font-serif italic text-sm text-[var(--home-orange-light)] sm:pr-28">
             {t("accueil.slogan")}
           </span>
         </div>

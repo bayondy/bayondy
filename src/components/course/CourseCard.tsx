@@ -119,10 +119,10 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
               </p>
             )}
 
-            <h3 className="font-display font-bold text-lg sm:text-[1.22rem] text-ice-white group-hover:text-[#FF5B22] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug">
+            <h3 className="font-display font-bold text-lg sm:text-[1.25rem] text-ice-white group-hover:text-[var(--home-orange-light)] transition-colors tracking-[-0.02em] line-clamp-2 leading-snug text-balance">
               <Link
                 href={courseHref}
-                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded-md"
+                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md"
               >
                 {course.title}
               </Link>
@@ -142,8 +142,8 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
           <div className="space-y-2.5">
             {isList && previewModuleTitles.length > 0 && (
               <p className="font-sans text-xs text-slate-600 dark:text-zinc-400 truncate">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-500 mr-2">
-                  {t("catalogue.sectionProgrammeEyebrow")}
+                <span className="font-semibold text-slate-500 dark:text-zinc-400 mr-2">
+                  {t("catalogue.sectionProgrammeEyebrow")} :
                 </span>
                 {previewModuleTitles.join(" · ")}
                 {modulesCount > 2 ? ` · +${modulesCount - 2}` : ""}
@@ -224,7 +224,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
 
           <Link
             href={courseHref}
-            className="group/cta w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-semibold text-sm shadow-[0_6px_18px_-6px_rgba(255,91,34,0.55)] transition-all duration-200 active:scale-[0.985] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+            className="group/cta w-full inline-flex items-center justify-between gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all duration-200 active:scale-[0.985] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
             aria-label={`${t("catalogue.gadeFormasyon")} — ${course.title}`}
           >
             <span>{t("catalogue.gadeFormasyon")}</span>
