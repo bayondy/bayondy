@@ -52,11 +52,11 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
               <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                 <Link
                   href={localizePath("/inscription", lang)}
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[0_10px_24px_-8px_rgba(255,91,34,0.45)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap shrink-0"
                 >
                   <span>{t("final.cta", lang)}</span>
                   <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
                     strokeWidth={2.2}
                     aria-hidden="true"
                   />
@@ -81,7 +81,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-[var(--surface-well)]/35 transition-colors">
+              <div className="p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4 hover:bg-[var(--surface-well)]/35 transition-colors">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <PaymentBrandLogo method="moncash" size="md" />
                   <div className="min-w-0">
@@ -94,13 +94,13 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-mono text-xs sm:text-sm font-semibold shrink-0 whitespace-nowrap pt-0.5 sm:pt-0">
                   <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("tarifs.statutDisponible", lang)}</span>
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 flex items-center justify-between gap-4 opacity-90">
+              <div className="p-5 sm:p-6 flex items-start sm:items-center justify-between gap-4 opacity-90">
                 <div className="flex items-center gap-3.5 min-w-0">
                   <PaymentBrandLogo method="natcash" size="md" />
                   <div className="min-w-0">
@@ -113,7 +113,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 shrink-0 whitespace-nowrap">
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 shrink-0 whitespace-nowrap pt-0.5 sm:pt-0">
                   <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("tarifs.statutAvenir", lang)}</span>
                 </span>

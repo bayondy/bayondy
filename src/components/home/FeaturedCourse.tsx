@@ -244,7 +244,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
 
                   <Link
                     href={courseHref}
-                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[0_10px_24px_-8px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
+                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
                   >
                     <span>{t("catalogue.gadeFormasyon", lang)}</span>
                     <ArrowRight
@@ -293,16 +293,12 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
         </Reveal>
 
         <Reveal delayMs={60}>
-          <div className="relative overflow-hidden rounded-3xl surface-contrast border border-white/12 text-white p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="relative overflow-hidden rounded-[28px] surface-contrast border border-black/10 dark:border-white/12 text-white p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div
-              className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full border border-white/[0.07]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 opacity-85"
+              className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(circle at 88% 18%, rgba(255,91,34,0.20) 0%, rgba(255,91,34,0.05) 36%, transparent 65%)",
+                  "radial-gradient(ellipse 55% 60% at 88% 18%, rgba(255,91,34,0.16) 0%, rgba(255,91,34,0.04) 44%, transparent 72%)",
               }}
               aria-hidden="true"
             />
@@ -312,18 +308,18 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                 {t("une.titre", lang)}
               </h3>
 
-              <p className="text-base sm:text-lg text-zinc-200 leading-relaxed font-sans max-w-xl">
+              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans max-w-xl">
                 {t("une.description", lang)}
               </p>
 
               <div className="pt-2">
                 <Link
                   href={localizePath("/formations", lang)}
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[0_10px_24px_-8px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
                 >
                   <span>{t("une.cta", lang)}</span>
                   <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
                     strokeWidth={2.2}
                     aria-hidden="true"
                   />
@@ -331,10 +327,10 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               </div>
             </div>
 
-            <div className="relative z-10 lg:col-span-6 rounded-2xl bg-white/[0.05] border border-white/10 p-5 sm:p-6 backdrop-blur-xs">
+            <div className="relative z-10 lg:col-span-6 rounded-2xl bg-white/[0.04] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-5 sm:p-6">
               <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/10 font-mono text-xs sm:text-sm text-zinc-300">
                 <span>{t("hero.apercu.listeTitre", lang)}</span>
-                <span className="text-[#FF7A47] font-semibold">1080p HD</span>
+                <span className="text-[#FF8457] font-semibold">1080p HD</span>
               </div>
 
               <div className="divide-y divide-white/10">
@@ -344,7 +340,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                     className="py-4 last:pb-1 flex items-baseline justify-between gap-4 transition-transform duration-150 hover:translate-x-1"
                   >
                     <div className="flex items-baseline gap-3.5 min-w-0">
-                      <span className="font-mono text-sm font-semibold tabular-nums text-[#FF7A47] shrink-0">
+                      <span className="font-mono text-sm font-semibold tabular-nums text-[#FF8457] shrink-0">
                         {lesson.num}
                       </span>
                       <p className="font-sans text-base sm:text-[17px] font-medium text-white truncate">

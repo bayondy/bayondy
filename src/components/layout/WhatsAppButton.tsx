@@ -25,10 +25,10 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={t("aide.whatsappAria")}
       title="WhatsApp · +509 3813 3150"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center gap-2 w-11 h-11 min-w-[44px] min-h-[44px] sm:w-auto sm:h-10 sm:px-3.5 rounded-xl bg-[#15803D] hover:bg-[#166534] text-white border border-emerald-500/30 shadow-[0_8px_20px_-8px_rgba(22,163,74,0.45)] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center gap-2 w-11 h-11 min-w-[44px] min-h-[44px] sm:w-auto sm:h-11 sm:px-4 rounded-full bg-[#15803D] hover:bg-[#166534] text-white border border-white/15 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.45)] transition-all duration-200 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
     >
       <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-      <span className="hidden sm:inline font-sans text-xs font-semibold">
+      <span className="hidden sm:inline font-sans text-sm font-semibold">
         WhatsApp
       </span>
     </a>

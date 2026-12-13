@@ -31,7 +31,7 @@ export function Navbar() {
           : "bg-[var(--surface-nav)]/80 border-b border-[var(--border-faint)]"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
         {/* Zone 1 : Marque */}
         <Link
           href={localize("/")}
