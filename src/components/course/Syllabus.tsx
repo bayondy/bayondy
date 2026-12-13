@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { PlayCircle, Plus } from "lucide-react";
+import { ChevronDown, PlayCircle } from "lucide-react";
 import type { SyllabusModule } from "@/types/firestore";
 import { t } from "@/lib/i18n";
 import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
@@ -48,13 +48,13 @@ export function Syllabus({
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
-        <div className="space-y-0.5">
-          <h2 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-tight">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-1">
+          <h2 className="font-display font-bold text-2xl sm:text-[1.75rem] text-ice-white tracking-[-0.02em] leading-tight">
             {t("catalogue.programme", lang)}
           </h2>
-          <p className="font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+          <p className="font-sans text-sm text-slate-600 dark:text-zinc-400 tabular-nums">
             {syllabus.length}{" "}
             {syllabus.length > 1
               ? t("catalogue.modules", lang)
@@ -71,7 +71,7 @@ export function Syllabus({
           <button
             type="button"
             onClick={toggleAll}
-            className="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-xs font-sans font-semibold text-slate-800 dark:text-zinc-200 hover:text-[var(--home-orange-light)] hover:border-[var(--home-orange)]/45 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+            className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-xs font-sans font-semibold text-slate-800 dark:text-zinc-200 hover:text-[var(--home-orange-light)] hover:border-[var(--home-orange)]/45 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
           >
             {allOpen
               ? t("catalogue.toutReplier", lang)
@@ -80,64 +80,60 @@ export function Syllabus({
         )}
       </div>
 
-      <div className="space-y-3">
+      <div className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
         {syllabus.map((mod, modIdx) => {
           const lessonCount = mod.lessons?.length || 0;
           const isOpen = openIndices.has(modIdx);
+          const lessonsLabel =
+            lessonCount > 1
+              ? t("catalogue.lecons", lang)
+              : t("catalogue.leconSingulier", lang);
+
           return (
-            <div
-              key={`mod-${modIdx}`}
-              className={`rounded-2xl bg-[var(--deep-navy)] border overflow-hidden transition-colors duration-200 shadow-[var(--card-shadow)] ${
-                isOpen
-                  ? "border-[var(--home-orange)]/45"
-                  : "border-[var(--border-subtle)]"
-              }`}
-            >
+            <div key={`mod-${modIdx}`}>
               <button
                 type="button"
                 onClick={() => toggleModule(modIdx)}
                 aria-expanded={isOpen}
-                className="w-full flex items-center justify-between p-4 sm:p-5 text-left cursor-pointer min-h-[52px] hover:bg-[var(--surface-well)]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] transition-colors"
+                className={`w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-[18px] text-left cursor-pointer min-h-[56px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
+                  isOpen
+                    ? "bg-[var(--surface-well)]/65"
+                    : "hover:bg-[var(--surface-well)]/45"
+                }`}
               >
-                <div className="flex items-center gap-3 pr-2 min-w-0">
-                  <span className="flex-shrink-0 w-8 h-8 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center font-mono text-xs font-semibold text-[var(--home-orange-light)] tabular-nums">
+                <div className="flex items-baseline gap-3.5 sm:gap-4 min-w-0">
+                  <span
+                    className={`w-6 shrink-0 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                      isOpen
+                        ? "text-[var(--home-orange-light)]"
+                        : "text-slate-500 dark:text-zinc-500"
+                    }`}
+                  >
                     {String(modIdx + 1).padStart(2, "0")}
                   </span>
-                  <div className="min-w-0">
-                    <span className="font-display font-semibold text-sm sm:text-base text-ice-white block leading-snug break-words">
+                  <div className="min-w-0 space-y-0.5">
+                    <span className="font-display font-semibold text-[15.5px] sm:text-[17px] tracking-[-0.01em] text-ice-white block leading-snug break-words">
                       {mod.title}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 sm:hidden tabular-nums">
-                      {lessonCount}{" "}
-                      {lessonCount > 1
-                        ? t("catalogue.lecons", lang)
-                        : t("catalogue.leconSingulier", lang)}
+                    <span className="font-sans text-xs text-slate-600 dark:text-zinc-400 sm:hidden tabular-nums block">
+                      {lessonCount} {lessonsLabel}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 hidden sm:inline tabular-nums">
-                    {lessonCount}{" "}
-                    {lessonCount > 1
-                      ? t("catalogue.lecons", lang)
-                      : t("catalogue.leconSingulier", lang)}
+                <div className="flex items-center gap-3.5 shrink-0">
+                  <span className="font-sans text-[13px] font-medium text-slate-600 dark:text-zinc-400 hidden sm:inline tabular-nums whitespace-nowrap">
+                    {lessonCount} {lessonsLabel}
                   </span>
-                  <span
-                    className={`w-7 h-7 rounded-lg border border-[var(--border-subtle)] flex items-center justify-center transition-colors duration-200 ${
+                  <ChevronDown
+                    className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
                       isOpen
-                        ? "bg-[var(--home-orange)]/15 border-[var(--home-orange)]/35 text-[var(--home-orange-light)]"
-                        : "bg-[var(--surface-well)] text-slate-600 dark:text-zinc-300"
+                        ? "rotate-180 text-[var(--home-orange-light)]"
+                        : "text-slate-500 dark:text-zinc-400"
                     }`}
+                    strokeWidth={2}
                     aria-hidden="true"
-                  >
-                    <Plus
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isOpen ? "rotate-45" : ""
-                      }`}
-                      strokeWidth={2}
-                    />
-                  </span>
+                  />
                 </div>
               </button>
 
@@ -147,11 +143,11 @@ export function Syllabus({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 pt-1 border-t border-[var(--border-faint)] bg-[var(--surface-well)]/55">
-                      <ul className="divide-y divide-[var(--border-faint)]">
+                    <div className="px-5 sm:px-6 py-1.5 border-t border-[var(--border-faint)] bg-[var(--surface-well)]/35">
+                      <ul className="pl-9 sm:pl-10 divide-y divide-[var(--border-faint)]">
                         {mod.lessons?.map((lesson, lessonIdx) => {
                           const normalizedTitle = (lesson.title || "").trim().toLowerCase();
                           const isPreview =
@@ -162,18 +158,23 @@ export function Syllabus({
                           return (
                             <li
                               key={`mod-${modIdx}-l-${lessonIdx}`}
-                              className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 text-sm text-slate-800 dark:text-zinc-200"
+                              className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4"
                             >
-                              <div className="flex items-center gap-3 min-w-0 flex-1">
-                                <span className="flex-shrink-0 w-6 h-6 rounded-md bg-[var(--deep-navy)] border border-[var(--border-subtle)] flex items-center justify-center text-slate-600 dark:text-zinc-300 font-mono text-[11px] font-medium tabular-nums">
+                              <div className="flex items-baseline gap-3 min-w-0 flex-1">
+                                <span className="w-5 shrink-0 font-mono text-[11px] font-medium text-slate-500 dark:text-zinc-500 tabular-nums">
                                   {String(lessonIdx + 1).padStart(2, "0")}
                                 </span>
-                                <span className="font-sans leading-snug break-words">
+                                <PlayCircle
+                                  className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0 self-center"
+                                  strokeWidth={1.8}
+                                  aria-hidden="true"
+                                />
+                                <span className="font-sans text-[14.5px] sm:text-[15px] font-medium text-slate-800 dark:text-zinc-200 leading-relaxed break-words">
                                   {lesson.title}
                                 </span>
                               </div>
                               {isPreview && (
-                                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[var(--home-orange-light)] shrink-0 whitespace-nowrap pl-9 sm:pl-0">
+                                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[var(--home-orange-light)] shrink-0 whitespace-nowrap pl-8 sm:pl-0">
                                   <PlayCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   <span>{t("lecteur.apercuGratuitBadge", lang)}</span>
                                 </span>
