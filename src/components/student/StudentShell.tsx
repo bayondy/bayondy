@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeft,
   BookOpen,
-  Camera,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -89,11 +88,11 @@ function StudentSidebarLinks({
 
   return (
     <nav
-      className="flex-1 overflow-y-auto px-3.5 py-5 space-y-6"
+      className="flex-1 overflow-y-auto px-3.5 py-5 space-y-5"
       aria-label={t("nav.menu")}
     >
-      <div className="space-y-1.5">
-        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
+      <div className="space-y-2">
+        <p className="px-3 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
           {t("mesFormations.navApprendre")}
         </p>
         <div className="space-y-1">
@@ -103,16 +102,19 @@ function StudentSidebarLinks({
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-[15px] font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
-                  ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  ? "bg-[#0B0D12] text-white dark:bg-white dark:text-[#0B0D12] shadow-xs font-semibold"
+                  : "text-slate-700 dark:text-zinc-300 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <Icon
-                className={`w-4 h-4 shrink-0 ${
-                  active ? "text-[#FF5B22] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
+                className={`w-[18px] h-[18px] shrink-0 ${
+                  active
+                    ? "text-[#FF5B22] dark:text-[#C93004]"
+                    : "text-slate-500 dark:text-zinc-400"
                 }`}
+                strokeWidth={active ? 2.2 : 1.9}
                 aria-hidden="true"
               />
               <span className="truncate">{label}</span>
@@ -121,8 +123,10 @@ function StudentSidebarLinks({
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <p className="px-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
+      <div className="h-px bg-[var(--border-subtle)] mx-2" aria-hidden="true" />
+
+      <div className="space-y-2">
+        <p className="px-3 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-zinc-400">
           {t("mesFormations.navCompte")}
         </p>
         <div className="space-y-1">
@@ -132,16 +136,19 @@ function StudentSidebarLinks({
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-[15px] font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 active
-                  ? "bg-[#0F1219] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs"
-                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  ? "bg-[#0B0D12] text-white dark:bg-white dark:text-[#0B0D12] shadow-xs font-semibold"
+                  : "text-slate-700 dark:text-zinc-300 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
               }`}
             >
               <Icon
-                className={`w-4 h-4 shrink-0 ${
-                  active ? "text-[#FF6A36] dark:text-[#07080A]" : "text-slate-600 dark:text-zinc-300"
+                className={`w-[18px] h-[18px] shrink-0 ${
+                  active
+                    ? "text-[#FF5B22] dark:text-[#C93004]"
+                    : "text-slate-500 dark:text-zinc-400"
                 }`}
+                strokeWidth={active ? 2.2 : 1.9}
                 aria-hidden="true"
               />
               <span className="truncate">{label}</span>
@@ -182,14 +189,14 @@ export function StudentShell({
 
   const sidebarContent = (onNavigate?: () => void) => (
     <div className="flex flex-col h-full">
-      <div className="px-5 h-16 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
+      <div className="px-4 h-16 flex items-center justify-between border-b border-[var(--border-subtle)] shrink-0">
         <Link
           href={localize("/")}
           onClick={onNavigate}
           className="inline-flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-tight text-ice-white hover:text-brand-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-lg py-1 min-w-0"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
+            className="w-7 h-7 rounded-lg bg-[#FF5B22] text-white inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] shrink-0"
             aria-hidden="true"
           >
             B
@@ -210,38 +217,30 @@ export function StudentShell({
         />
       </div>
 
-      <div className="p-3 border-t border-[var(--border-subtle)] shrink-0">
+      <div className="p-2.5 border-t border-[var(--border-subtle)] shrink-0">
         {user ? (
-          <div className="p-2 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] shadow-2xs flex items-center gap-2 transition-colors hover:border-[var(--border-strong)]">
+          <div className="p-2 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center gap-2 transition-colors hover:border-[var(--border-strong)]">
             <Link
               href={localize("/profil")}
               onClick={onNavigate}
               title={t("profil.modifierProfilTooltip")}
-              className="group/profile flex-1 min-w-0 flex items-center gap-2.5 p-1 rounded-xl hover:bg-white/80 dark:hover:bg-white/[0.04] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group/profile flex-1 min-w-0 flex items-center gap-2.5 p-1 rounded-xl hover:bg-white/80 dark:hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
             >
-              <div className="relative shrink-0">
-                <UserAvatar
-                  src={profilePhotoUrl ?? user.photoURL}
-                  name={user.displayName}
-                  email={user.email}
-                  size="md"
-                  shape="circle"
-                  highlight={isAdmin}
-                  className="transition-transform duration-200 group-hover/profile:scale-[1.03]"
-                />
-                <span
-                  className="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] text-slate-600 dark:text-zinc-200 group-hover/profile:text-brand-light group-hover/profile:border-brand/50 flex items-center justify-center shadow-2xs transition-colors"
-                  aria-hidden="true"
-                >
-                  <Camera className="w-2.5 h-2.5" />
-                </span>
-              </div>
+              <UserAvatar
+                src={profilePhotoUrl ?? user.photoURL}
+                name={user.displayName}
+                email={user.email}
+                size="sm"
+                shape="circle"
+                highlight={isAdmin}
+                className="shrink-0 transition-transform duration-200 group-hover/profile:scale-[1.03]"
+              />
               <div className="flex-1 min-w-0">
-                <p className="font-sans font-semibold text-[13px] text-ice-white truncate leading-tight">
+                <p className="font-sans font-semibold text-sm text-ice-white truncate leading-tight">
                   {displayName}
                 </p>
                 {user.email && (
-                  <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-300 truncate mt-0.5">
+                  <p className="font-sans text-xs text-slate-500 dark:text-zinc-400 truncate mt-0.5">
                     {user.email}
                   </p>
                 )}
@@ -253,7 +252,7 @@ export function StudentShell({
               disabled={signingOut}
               aria-label={t("profil.boutonDeconnexion")}
               title={t("profil.boutonDeconnexion")}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] dark:border-[var(--border-subtle)] bg-white dark:bg-deep-navy shadow-2xs dark:shadow-none hover:border-red-400/60 hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-600 dark:text-zinc-200 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
+              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-xl border border-[var(--border-subtle)] bg-white dark:bg-deep-navy hover:border-red-400/60 hover:bg-red-50 dark:hover:bg-red-500/10 text-slate-600 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400 flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
             >
               <LogOut className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -270,7 +269,7 @@ export function StudentShell({
 
   return (
     <div className="min-h-screen flex bg-transparent text-ice-white overflow-x-clip">
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[var(--surface-sidebar)] backdrop-blur-xl border-r border-[var(--border-subtle)] sticky top-0 h-dvh">
+      <aside className="hidden lg:flex w-[272px] shrink-0 flex-col bg-[var(--surface-sidebar)] backdrop-blur-xl border-r border-[var(--border-subtle)] sticky top-0 h-dvh">
         {sidebarContent()}
       </aside>
 
