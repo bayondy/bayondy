@@ -87,6 +87,12 @@ export function buildLocalizedMetadata(options: {
       : title ?? t("seo.titreAccueil", lang),
     description: normalizedDescription,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
+    publisher: SITE_NAME,
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
     alternates: {
       canonical: canonicalPath,
       languages: buildLanguageAlternates(path),

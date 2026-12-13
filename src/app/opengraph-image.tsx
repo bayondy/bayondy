@@ -5,10 +5,10 @@ import {
   renderDefaultOgImage,
 } from "@/lib/og/renderOgImage";
 
-export const alt = t("seo.ogAlt", "kr");
+export const alt = t("seo.ogAlt", "fr");
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function OpenGraphImage() {
-  return renderDefaultOgImage("kr");
+  return renderDefaultOgImage("fr");
 }

@@ -11,7 +11,8 @@ function buildBilingualEntries(
   priority: number,
   options?: {
     lastModified?: Date;
-    images?: string[];
+    frImages?: string[];
+    htImages?: string[];
   }
 ): MetadataRoute.Sitemap {
   const frUrl = `${siteUrl}${basePath === "/" ? "/" : basePath}`;
@@ -22,8 +23,14 @@ function buildBilingualEntries(
     "x-default": frUrl,
   };
   const lastModified = options?.lastModified ?? new Date();
-  const images =
-    options?.images && options.images.length > 0 ? options.images : undefined;
+  const frImages =
+    options?.frImages && options.frImages.length > 0
+      ? options.frImages
+      : undefined;
+  const htImages =
+    options?.htImages && options.htImages.length > 0
+      ? options.htImages
+      : undefined;
 
   return [
     {
@@ -32,7 +39,7 @@ function buildBilingualEntries(
       changeFrequency,
       priority,
       alternates: { languages },
-      ...(images ? { images } : {}),
+      ...(frImages ? { images: frImages } : {}),
     },
     {
       url: htUrl,
@@ -40,7 +47,7 @@ function buildBilingualEntries(
       changeFrequency,
       priority,
       alternates: { languages },
-      ...(images ? { images } : {}),
+      ...(htImages ? { images: htImages } : {}),
     },
   ];
 }
@@ -48,13 +55,27 @@ function buildBilingualEntries(
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   const now = new Date();
+  const courses = await getPublishedCourses();
+
+  const latestCourseDate = courses.reduce<Date | null>((latest, course) => {
+    if (!course.updatedAt) return latest;
+    const parsed = new Date(course.updatedAt);
+    if (Number.isNaN(parsed.getTime())) return latest;
+    return !latest || parsed > latest ? parsed : latest;
+  }, null);
+
+  const catalogLastModified = latestCourseDate ?? now;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     ...buildBilingualEntries(siteUrl, "/", "weekly", 1.0, {
-      lastModified: now,
+      lastModified: catalogLastModified,
+      frImages: [`${siteUrl}/opengraph-image`],
+      htImages: [`${siteUrl}/ht/opengraph-image`],
     }),
     ...buildBilingualEntries(siteUrl, "/formations", "weekly", 0.9, {
-      lastModified: now,
+      lastModified: catalogLastModified,
+      frImages: [`${siteUrl}/fr/opengraph-image`],
+      htImages: [`${siteUrl}/ht/opengraph-image`],
     }),
     ...buildBilingualEntries(siteUrl, "/faq", "monthly", 0.7, {
       lastModified: now,
@@ -77,24 +98,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ]),
   ];
 
-  const courses = await getPublishedCourses();
   const courseRoutes: MetadataRoute.Sitemap = courses
     .filter((course) => Boolean(course.slug))
     .flatMap((course) => {
       const parsedDate = course.updatedAt ? new Date(course.updatedAt) : null;
       const lastModified =
         parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : now;
-      const images =
+      const coverImages =
         isValidCoverUrl(course.coverUrl) && course.coverUrl?.startsWith("https://")
           ? [course.coverUrl]
-          : undefined;
+          : [];
 
       return buildBilingualEntries(
         siteUrl,
         `/formations/${course.slug}`,
         "weekly",
-        0.8,
-        { lastModified, images }
+        0.85,
+        {
+          lastModified,
+          frImages: [
+            ...coverImages,
+            `${siteUrl}/fr/formations/${course.slug}/opengraph-image`,
+          ],
+          htImages: [
+            ...coverImages,
+            `${siteUrl}/ht/formations/${course.slug}/opengraph-image`,
+          ],
+        }
       );
     });
 

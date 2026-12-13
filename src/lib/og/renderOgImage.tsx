@@ -125,27 +125,27 @@ function PortalMarkSvg({
       <defs>
         <linearGradient
           id={gradId}
-          x1="28"
+          x1="30"
           y1="20"
-          x2="92"
+          x2="90"
           y2="100"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#6BF4EE" />
-          <stop offset="34%" stopColor="#37D6D0" />
-          <stop offset="70%" stopColor="#2864FF" />
-          <stop offset="100%" stopColor="#1947C6" />
+          <stop offset="0%" stopColor="#FF9F7A" />
+          <stop offset="35%" stopColor="#FF5B22" />
+          <stop offset="76%" stopColor="#E04814" />
+          <stop offset="100%" stopColor="#B82C02" />
         </linearGradient>
         <linearGradient
           id={sheenId}
           x1="30"
           y1="22"
-          x2="72"
+          x2="74"
           y2="66"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.30" />
-          <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.05" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
+          <stop offset="52%" stopColor="#FFFFFF" stopOpacity="0.06" />
           <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -191,27 +191,18 @@ function ArchitecturalBackdrop({ idSuffix }: { idSuffix: string }) {
           <path
             d="M 48 0 L 0 0 0 48"
             fill="none"
-            stroke="#E8EDF5"
+            stroke="#F4F6FA"
             strokeOpacity="0.045"
             strokeWidth="1"
           />
-          <circle cx="0" cy="0" r="1.2" fill="#37D6D0" fillOpacity="0.16" />
+          <circle cx="0" cy="0" r="1.2" fill="#FF5B22" fillOpacity="0.22" />
         </pattern>
-        <radialGradient
-          id={`mask-fade-${idSuffix}`}
-          cx="0.65"
-          cy="0.45"
-          r="0.65"
-        >
-          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.15" />
-        </radialGradient>
       </defs>
       <rect
         width="1200"
         height="630"
         fill={`url(#grid-${idSuffix})`}
-        opacity="0.85"
+        opacity="0.9"
       />
     </svg>
   );
@@ -230,14 +221,14 @@ function BrandTile({
         width: `${size}px`,
         height: `${size}px`,
         borderRadius: `${Math.round(size * 0.25)}px`,
-        backgroundColor: "#0B1222",
+        backgroundColor: "#111520",
         backgroundImage:
-          "radial-gradient(circle at 32% 24%, rgba(55, 214, 208, 0.22) 0%, rgba(40, 100, 255, 0.14) 48%, rgba(8, 11, 20, 1) 86%)",
-        border: "1px solid rgba(232, 237, 245, 0.18)",
+          "radial-gradient(circle at 78% 22%, rgba(255, 91, 34, 0.26) 0%, rgba(201, 48, 4, 0.12) 48%, rgba(10, 13, 20, 1) 86%)",
+        border: "1px solid rgba(255, 138, 96, 0.28)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        boxShadow: "0 10px 26px rgba(0, 0, 0, 0.45)",
+        boxShadow: "0 12px 28px rgba(0, 0, 0, 0.50)",
       }}
     >
       <PortalMarkSvg size={Math.round(size * 0.72)} idSuffix={idSuffix} />
@@ -245,7 +236,7 @@ function BrandTile({
   );
 }
 
-export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
+export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
   const slogan = t("accueil.slogan", lang);
   const { lead, accent } = splitSloganAccent(slogan);
   const badge = t("hero.badge", lang);
@@ -254,6 +245,9 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
   const mobileBadge = t("bento.badgeMobile", lang);
   const paymentBadge = t("bento.badgePaiement", lang);
   const playerLabel = t("hero.apercu.badge", lang);
+  const lessonSample = t("hero.apercu.lecon1", lang).replace(/^\d+\.\s*/, "");
+  const lessonDuration = t("hero.apercu.lecon1Duree", lang);
+  const accessBadge = t("hero.studio.accesDebloque", lang);
 
   return new ImageResponse(
     (
@@ -265,29 +259,29 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
           flexDirection: "row",
           alignItems: "stretch",
           justifyContent: "space-between",
-          padding: "60px",
-          backgroundColor: "#080B14",
+          padding: "58px 60px",
+          backgroundColor: "#0A0D14",
           backgroundImage:
-            "radial-gradient(circle at 80% 34%, rgba(55, 214, 208, 0.24) 0%, rgba(40, 100, 255, 0.20) 32%, transparent 64%), radial-gradient(circle at 12% 92%, rgba(40, 100, 255, 0.16) 0%, rgba(20, 36, 59, 0.45) 42%, transparent 70%)",
+            "radial-gradient(circle at 84% 26%, rgba(255, 91, 34, 0.22) 0%, rgba(201, 48, 4, 0.10) 34%, transparent 64%), radial-gradient(circle at 12% 94%, rgba(255, 91, 34, 0.10) 0%, rgba(18, 23, 34, 0.60) 44%, transparent 72%)",
           fontFamily: "BAYONDY Sans",
-          color: "#E8EDF5",
+          color: "#F4F6FA",
           position: "relative",
         }}
       >
         <ArchitecturalBackdrop idSuffix={`default-${lang}`} />
 
-        {/* Left Editorial Column */}
+        {/* Colonne éditoriale gauche */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            width: "670px",
+            width: "655px",
             height: "100%",
             position: "relative",
           }}
         >
-          {/* Top Brand Lockup */}
+          {/* En-tête de marque */}
           <div
             style={{
               display: "flex",
@@ -299,10 +293,10 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
             <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
               <span
                 style={{
-                  fontSize: "20px",
+                  fontSize: "21px",
                   fontWeight: 700,
-                  letterSpacing: "0.06em",
-                  color: "#E8EDF5",
+                  letterSpacing: "0.02em",
+                  color: "#F4F6FA",
                 }}
               >
                 {SITE_NAME}
@@ -311,17 +305,17 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                 style={{
                   width: "1px",
                   height: "18px",
-                  backgroundColor: "rgba(232, 237, 245, 0.22)",
+                  backgroundColor: "rgba(244, 246, 250, 0.22)",
                 }}
               />
               <span
                 style={{
                   fontFamily: "BAYONDY Mono",
-                  fontSize: "14px",
+                  fontSize: "13px",
                   fontWeight: 500,
-                  letterSpacing: "0.10em",
+                  letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "#37D6D0",
+                  color: "#FF8A60",
                 }}
               >
                 {badge}
@@ -329,23 +323,23 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
             </div>
           </div>
 
-          {/* Main Slogan & Subhead */}
+          {/* Slogan & proposition de valeur */}
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "22px",
+              gap: "20px",
             }}
           >
             <div
               style={{
                 display: "flex",
                 flexDirection: "column",
-                fontSize: "66px",
+                fontSize: "64px",
                 fontWeight: 700,
                 lineHeight: 1.06,
                 letterSpacing: "-0.03em",
-                color: "#E8EDF5",
+                color: "#F4F6FA",
               }}
             >
               {lead ? <span>{lead}</span> : null}
@@ -354,7 +348,7 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                   fontFamily: "BAYONDY Serif",
                   fontStyle: "italic",
                   fontWeight: 400,
-                  color: "#5CF0EA",
+                  color: "#FF8A60",
                   fontSize: "72px",
                   lineHeight: 1.06,
                 }}
@@ -365,10 +359,10 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
 
             <div
               style={{
-                fontSize: "23px",
+                fontSize: "22px",
                 fontWeight: 400,
-                lineHeight: 1.42,
-                color: "rgba(232, 237, 245, 0.78)",
+                lineHeight: 1.44,
+                color: "rgba(244, 246, 250, 0.78)",
                 maxWidth: "590px",
               }}
             >
@@ -376,23 +370,23 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
             </div>
           </div>
 
-          {/* Bottom Capability Strip */}
+          {/* Barre de repères */}
           <div
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "20px",
-              paddingTop: "22px",
-              borderTop: "1px solid rgba(232, 237, 245, 0.14)",
+              gap: "18px",
+              paddingTop: "20px",
+              borderTop: "1px solid rgba(244, 246, 250, 0.14)",
             }}
           >
             <div
               style={{
-                width: "64px",
+                width: "56px",
                 height: "4px",
                 borderRadius: "999px",
                 backgroundImage:
-                  "linear-gradient(90deg, #2864FF 0%, #37D6D0 100%)",
+                  "linear-gradient(90deg, #FF5B22 0%, #FF9F7A 100%)",
               }}
             />
             <div
@@ -403,39 +397,39 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                 fontFamily: "BAYONDY Mono",
                 fontSize: "14px",
                 fontWeight: 500,
-                color: "rgba(232, 237, 245, 0.78)",
+                color: "rgba(244, 246, 250, 0.84)",
               }}
             >
               <span>{creoleBadge}</span>
-              <span style={{ color: "rgba(55, 214, 208, 0.65)" }}>•</span>
+              <span style={{ color: "#FF8A60" }}>·</span>
               <span>{mobileBadge}</span>
-              <span style={{ color: "rgba(55, 214, 208, 0.65)" }}>•</span>
+              <span style={{ color: "#FF8A60" }}>·</span>
               <span>{paymentBadge}</span>
             </div>
           </div>
         </div>
 
-        {/* Right Sculptural Glass Portal Showcase */}
+        {/* Carte studio droite (Lecteur & Portail) */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-end",
-            width: "370px",
+            width: "395px",
             height: "100%",
             position: "relative",
           }}
         >
           <div
             style={{
-              width: "350px",
-              height: "470px",
+              width: "380px",
+              height: "488px",
               borderRadius: "28px",
-              backgroundColor: "#0D1526",
+              backgroundColor: "#121722",
               backgroundImage:
-                "linear-gradient(155deg, rgba(20, 36, 59, 0.88) 0%, rgba(8, 11, 20, 0.96) 100%)",
-              border: "1px solid rgba(55, 214, 208, 0.30)",
-              boxShadow: "0 30px 70px rgba(0, 0, 0, 0.60)",
+                "linear-gradient(160deg, rgba(26, 33, 48, 0.96) 0%, rgba(10, 13, 20, 0.98) 100%)",
+              border: "1px solid rgba(255, 255, 255, 0.14)",
+              boxShadow: "0 32px 72px rgba(0, 0, 0, 0.65)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -443,88 +437,71 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
               position: "relative",
             }}
           >
-            {/* Card top chrome */}
+            {/* En-tête studio épuré */}
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                paddingBottom: "14px",
+                borderBottom: "1px solid rgba(255, 255, 255, 0.10)",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-                <div
-                  style={{
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "999px",
-                    backgroundColor: "rgba(232, 237, 245, 0.28)",
-                  }}
-                />
-                <div
-                  style={{
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "999px",
-                    backgroundColor: "rgba(232, 237, 245, 0.28)",
-                  }}
-                />
-                <div
-                  style={{
-                    width: "8px",
-                    height: "8px",
-                    borderRadius: "999px",
-                    backgroundColor: "rgba(232, 237, 245, 0.28)",
-                  }}
-                />
-              </div>
               <span
                 style={{
                   fontFamily: "BAYONDY Mono",
                   fontSize: "12px",
                   fontWeight: 500,
-                  letterSpacing: "0.08em",
+                  letterSpacing: "0.10em",
                   textTransform: "uppercase",
-                  color: "#37D6D0",
+                  color: "#FF8A60",
                 }}
               >
                 {playerLabel}
               </span>
+              <span
+                style={{
+                  fontFamily: "BAYONDY Mono",
+                  fontSize: "12px",
+                  fontWeight: 500,
+                  color: "rgba(244, 246, 250, 0.72)",
+                }}
+              >
+                1080p HD
+              </span>
             </div>
 
-            {/* Orbital rings + Hero B-Portail */}
+            {/* Emblème B central dans cadre d'aperçu */}
             <div
               style={{
                 display: "flex",
+                flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "center",
-                position: "relative",
-                height: "250px",
+                gap: "18px",
+                height: "235px",
+                borderRadius: "20px",
+                backgroundColor: "rgba(10, 13, 20, 0.65)",
+                backgroundImage:
+                  "radial-gradient(circle at 50% 45%, rgba(255, 91, 34, 0.18) 0%, rgba(255, 91, 34, 0.04) 48%, transparent 74%)",
+                border: "1px solid rgba(255, 255, 255, 0.08)",
               }}
             >
-              <div
+              <PortalMarkSvg size={114} idSuffix={`hero-${lang}`} />
+              <span
                 style={{
-                  position: "absolute",
-                  width: "224px",
-                  height: "224px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(40, 100, 255, 0.26)",
-                  backgroundImage:
-                    "radial-gradient(circle, rgba(55, 214, 208, 0.16) 0%, rgba(40, 100, 255, 0.06) 55%, transparent 74%)",
+                  fontFamily: "BAYONDY Mono",
+                  fontSize: "12px",
+                  letterSpacing: "0.10em",
+                  textTransform: "uppercase",
+                  color: "rgba(244, 246, 250, 0.76)",
                 }}
-              />
-              <div
-                style={{
-                  position: "absolute",
-                  width: "168px",
-                  height: "168px",
-                  borderRadius: "999px",
-                  border: "1px solid rgba(55, 214, 208, 0.24)",
-                }}
-              />
-              <PortalMarkSvg size={126} idSuffix={`hero-${lang}`} />
+              >
+                {t("catalogue.langues.ht", lang)} · MonCash
+              </span>
             </div>
 
-            {/* Minimalist video player bar */}
+            {/* Barre de leçon en cours */}
             <div
               style={{
                 display: "flex",
@@ -532,8 +509,8 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                 gap: "12px",
                 padding: "16px",
                 borderRadius: "16px",
-                backgroundColor: "rgba(8, 11, 20, 0.72)",
-                border: "1px solid rgba(232, 237, 245, 0.10)",
+                backgroundColor: "rgba(10, 13, 20, 0.80)",
+                border: "1px solid rgba(255, 255, 255, 0.10)",
               }}
             >
               <div
@@ -541,6 +518,7 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
+                  gap: "10px",
                 }}
               >
                 <div
@@ -548,6 +526,8 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                     display: "flex",
                     alignItems: "center",
                     gap: "10px",
+                    maxWidth: "240px",
+                    overflow: "hidden",
                   }}
                 >
                   <div
@@ -555,43 +535,36 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                       width: "26px",
                       height: "26px",
                       borderRadius: "999px",
-                      backgroundImage:
-                        "linear-gradient(135deg, #37D6D0 0%, #2864FF 100%)",
+                      backgroundColor: "#FF5B22",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
                   >
-                    <svg
-                      width="10"
-                      height="12"
-                      viewBox="0 0 10 12"
-                      fill="none"
-                    >
-                      <path d="M1.5 1L9 6L1.5 11V1Z" fill="#080B14" />
+                    <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
+                      <path d="M1.5 1L9 6L1.5 11V1Z" fill="#FFFFFF" />
                     </svg>
                   </div>
                   <span
                     style={{
-                      fontFamily: "BAYONDY Mono",
-                      fontSize: "13px",
-                      fontWeight: 500,
-                      color: "#E8EDF5",
+                      fontSize: "14px",
+                      fontWeight: 700,
+                      color: "#F4F6FA",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
                     }}
                   >
-                    {SITE_NAME}
+                    {lessonSample}
                   </span>
                 </div>
                 <span
                   style={{
                     fontFamily: "BAYONDY Mono",
                     fontSize: "12px",
-                    color: "#37D6D0",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
+                    color: "#FF8A60",
                   }}
                 >
-                  {t("catalogue.langues.ht", lang)}
+                  {lessonDuration}
                 </span>
               </div>
 
@@ -600,7 +573,7 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                   width: "100%",
                   height: "6px",
                   borderRadius: "999px",
-                  backgroundColor: "rgba(232, 237, 245, 0.12)",
+                  backgroundColor: "rgba(244, 246, 250, 0.12)",
                   display: "flex",
                   overflow: "hidden",
                 }}
@@ -611,10 +584,20 @@ export function renderDefaultOgImage(lang: AppLang = "kr"): ImageResponse {
                     height: "100%",
                     borderRadius: "999px",
                     backgroundImage:
-                      "linear-gradient(90deg, #2864FF 0%, #37D6D0 100%)",
+                      "linear-gradient(90deg, #FF5B22 0%, #FF9F7A 100%)",
                   }}
                 />
               </div>
+
+              <span
+                style={{
+                  fontFamily: "BAYONDY Mono",
+                  fontSize: "11px",
+                  color: "rgba(244, 246, 250, 0.65)",
+                }}
+              >
+                {accessBadge}
+              </span>
             </div>
           </div>
         </div>
@@ -631,13 +614,23 @@ export async function renderCourseOgImage(options: {
   title: string;
   lang?: AppLang;
   coverUrl?: string | null;
+  levelLabel?: string | null;
+  durationText?: string | null;
+  lessonsLabel?: string | null;
+  priceLabel?: string | null;
 }): Promise<ImageResponse> {
-  const lang = options.lang ?? "kr";
-  const displayTitle = truncateOgTitle(options.title, 70);
+  const lang = options.lang ?? "fr";
+  const displayTitle = truncateOgTitle(options.title, 66);
   const badge = t("seo.ogFormationBadge", lang);
   const slogan = t("accueil.slogan", lang);
   const { lead, accent } = splitSloganAccent(slogan);
   const safeCoverUri = await tryLoadSafeCoverDataUri(options.coverUrl);
+
+  const specParts = [
+    options.levelLabel?.trim(),
+    options.durationText?.trim(),
+    options.lessonsLabel?.trim(),
+  ].filter((part): part is string => Boolean(part));
 
   return new ImageResponse(
     (
@@ -648,49 +641,18 @@ export async function renderCourseOgImage(options: {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "60px",
-          backgroundColor: "#080B14",
+          padding: "56px 60px",
+          backgroundColor: "#0A0D14",
           backgroundImage:
-            "radial-gradient(circle at 86% 24%, rgba(55, 214, 208, 0.24) 0%, rgba(40, 100, 255, 0.20) 36%, transparent 66%), radial-gradient(circle at 12% 88%, rgba(20, 36, 59, 0.85) 0%, transparent 62%)",
+            "radial-gradient(circle at 86% 22%, rgba(255, 91, 34, 0.22) 0%, rgba(201, 48, 4, 0.08) 38%, transparent 66%), radial-gradient(circle at 12% 92%, rgba(18, 23, 34, 0.85) 0%, transparent 64%)",
           fontFamily: "BAYONDY Sans",
-          color: "#E8EDF5",
+          color: "#F4F6FA",
           position: "relative",
         }}
       >
         <ArchitecturalBackdrop idSuffix={`course-${lang}`} />
 
-        {safeCoverUri ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={safeCoverUri}
-            alt=""
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "1200px",
-              height: "630px",
-              objectFit: "cover",
-              opacity: 0.34,
-            }}
-          />
-        ) : null}
-
-        {safeCoverUri ? (
-          <div
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              backgroundImage:
-                "linear-gradient(95deg, rgba(8, 11, 20, 0.96) 0%, rgba(8, 11, 20, 0.90) 56%, rgba(8, 11, 20, 0.62) 100%)",
-            }}
-          />
-        ) : null}
-
-        {/* Top header */}
+        {/* En-tête de marque */}
         <div
           style={{
             display: "flex",
@@ -701,75 +663,156 @@ export async function renderCourseOgImage(options: {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <BrandTile size={54} idSuffix={`course-tile-${lang}`} />
-            <span
+            <BrandTile size={52} idSuffix={`course-tile-${lang}`} />
+            <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+              <span
+                style={{
+                  fontSize: "21px",
+                  fontWeight: 700,
+                  letterSpacing: "0.02em",
+                  color: "#F4F6FA",
+                }}
+              >
+                {SITE_NAME}
+              </span>
+              <div
+                style={{
+                  width: "1px",
+                  height: "18px",
+                  backgroundColor: "rgba(244, 246, 250, 0.22)",
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: "BAYONDY Mono",
+                  fontSize: "13px",
+                  fontWeight: 500,
+                  letterSpacing: "0.10em",
+                  textTransform: "uppercase",
+                  color: "#FF8A60",
+                }}
+              >
+                {badge}
+              </span>
+            </div>
+          </div>
+
+          {options.priceLabel ? (
+            <div
               style={{
-                fontSize: "22px",
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                color: "#E8EDF5",
+                display: "flex",
+                alignItems: "center",
+                padding: "10px 20px",
+                borderRadius: "12px",
+                backgroundColor: "rgba(255, 91, 34, 0.14)",
+                border: "1px solid rgba(255, 138, 96, 0.36)",
+                color: "#FF9F7A",
+                fontFamily: "BAYONDY Mono",
+                fontSize: "16px",
+                fontWeight: 500,
               }}
             >
-              {SITE_NAME}
-            </span>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "10px 22px",
-              borderRadius: "999px",
-              backgroundColor: "rgba(13, 21, 38, 0.88)",
-              border: "1px solid rgba(55, 214, 208, 0.36)",
-              color: "#37D6D0",
-              fontFamily: "BAYONDY Mono",
-              fontSize: "15px",
-              fontWeight: 500,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-            }}
-          >
-            {badge}
-          </div>
+              {options.priceLabel}
+            </div>
+          ) : null}
         </div>
 
-        {/* Course title (max 2 lines) */}
+        {/* Corps central : Titre formation + vignette de couverture cadrée */}
         <div
           style={{
             display: "flex",
-            flexDirection: "column",
-            gap: "24px",
-            maxWidth: "980px",
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "44px",
+            width: "100%",
             position: "relative",
           }}
         >
           <div
             style={{
-              fontSize: "60px",
-              fontWeight: 700,
-              lineHeight: 1.14,
-              letterSpacing: "-0.025em",
-              maxHeight: "142px",
-              overflow: "hidden",
-              color: "#E8EDF5",
+              display: "flex",
+              flexDirection: "column",
+              gap: "20px",
+              width: safeCoverUri ? "640px" : "980px",
             }}
           >
-            {displayTitle}
+            <div
+              style={{
+                fontSize: safeCoverUri ? "54px" : "62px",
+                fontWeight: 700,
+                lineHeight: 1.12,
+                letterSpacing: "-0.028em",
+                maxHeight: "196px",
+                overflow: "hidden",
+                color: "#F4F6FA",
+              }}
+            >
+              {displayTitle}
+            </div>
+
+            {specParts.length > 0 ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  fontFamily: "BAYONDY Mono",
+                  fontSize: "16px",
+                  fontWeight: 500,
+                  color: "rgba(244, 246, 250, 0.80)",
+                }}
+              >
+                {specParts.map((part, idx) => (
+                  <React.Fragment key={part}>
+                    {idx > 0 ? (
+                      <span style={{ color: "#FF8A60" }}>·</span>
+                    ) : null}
+                    <span>{part}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+            ) : null}
+
+            <div
+              style={{
+                width: "88px",
+                height: "4px",
+                borderRadius: "999px",
+                backgroundImage:
+                  "linear-gradient(90deg, #FF5B22 0%, #FF9F7A 100%)",
+              }}
+            />
           </div>
 
-          <div
-            style={{
-              width: "110px",
-              height: "5px",
-              borderRadius: "999px",
-              backgroundImage:
-                "linear-gradient(90deg, #2864FF 0%, #37D6D0 100%)",
-            }}
-          />
+          {safeCoverUri ? (
+            <div
+              style={{
+                width: "390px",
+                height: "244px",
+                borderRadius: "20px",
+                overflow: "hidden",
+                backgroundColor: "#121722",
+                border: "1px solid rgba(255, 255, 255, 0.16)",
+                boxShadow: "0 24px 54px rgba(0, 0, 0, 0.65)",
+                display: "flex",
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={safeCoverUri}
+                alt=""
+                style={{
+                  width: "390px",
+                  height: "244px",
+                  objectFit: "cover",
+                }}
+              />
+            </div>
+          ) : null}
         </div>
 
-        {/* Footer */}
+        {/* Pied de bannière */}
         <div
           style={{
             display: "flex",
@@ -777,7 +820,7 @@ export async function renderCourseOgImage(options: {
             justifyContent: "space-between",
             width: "100%",
             paddingTop: "20px",
-            borderTop: "1px solid rgba(232, 237, 245, 0.16)",
+            borderTop: "1px solid rgba(244, 246, 250, 0.14)",
             position: "relative",
           }}
         >
@@ -786,9 +829,9 @@ export async function renderCourseOgImage(options: {
               display: "flex",
               alignItems: "baseline",
               gap: "8px",
-              fontSize: "24px",
+              fontSize: "23px",
               fontWeight: 700,
-              color: "rgba(232, 237, 245, 0.88)",
+              color: "rgba(244, 246, 250, 0.90)",
             }}
           >
             {lead ? <span>{lead}</span> : null}
@@ -797,8 +840,8 @@ export async function renderCourseOgImage(options: {
                 fontFamily: "BAYONDY Serif",
                 fontStyle: "italic",
                 fontWeight: 400,
-                color: "#5CF0EA",
-                fontSize: "27px",
+                color: "#FF8A60",
+                fontSize: "26px",
               }}
             >
               {accent}
@@ -806,16 +849,16 @@ export async function renderCourseOgImage(options: {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <PortalMarkSvg size={32} idSuffix={`course-foot-${lang}`} />
+            <PortalMarkSvg size={30} idSuffix={`course-foot-${lang}`} />
             <span
               style={{
                 fontFamily: "BAYONDY Mono",
                 fontSize: "14px",
-                color: "rgba(232, 237, 245, 0.65)",
-                letterSpacing: "0.10em",
+                color: "rgba(244, 246, 250, 0.72)",
+                letterSpacing: "0.08em",
               }}
             >
-              {SITE_NAME}
+              MonCash · {t("catalogue.langues.ht", lang)}
             </span>
           </div>
         </div>

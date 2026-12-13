@@ -12,9 +12,9 @@ export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   return (
     <section
       id="kijan"
-      className="w-full py-16 sm:py-24 bg-[var(--surface-band)] relative scroll-mt-20 transition-colors duration-200"
+      className="w-full py-16 sm:py-24 bg-[var(--surface-band)] border-t border-[var(--border-subtle)] relative scroll-mt-20 transition-colors duration-200"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
         <Reveal>
           <SectionHeader
             index="01"
@@ -25,7 +25,7 @@ export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             action={
               <Link
                 href={localizePath("/formations", lang)}
-                className="group inline-flex items-center gap-2 text-base font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
+                className="group inline-flex items-center gap-2 text-[15px] sm:text-base font-semibold text-ice-white hover:text-[var(--home-orange-light)] border-b border-[var(--border-strong)] hover:border-[var(--home-orange)] py-1.5 min-h-[40px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-sm whitespace-nowrap"
               >
                 <span>{t("hero.cta", lang)}</span>
                 <ArrowRight

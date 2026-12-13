@@ -88,6 +88,12 @@ export async function generateMetadata({
     creator: "Bayondy Edouard",
     publisher: SITE_NAME,
     category: "education",
+    manifest: "/manifest.webmanifest",
+    formatDetection: {
+      email: false,
+      address: false,
+      telephone: false,
+    },
     robots: {
       index: true,
       follow: true,
@@ -155,14 +161,27 @@ export default async function RootLangLayout({
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
+    "@id": `${siteUrl}/#organization`,
     name: SITE_NAME,
     ...(SITE_ALTERNATE_NAMES.length > 0
       ? { alternateName: SITE_ALTERNATE_NAMES }
       : {}),
     url: siteUrl,
-    logo: `${siteUrl}${SITE_ICON_PATH}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${SITE_ICON_PATH}`,
+      width: 192,
+      height: 192,
+    },
     description: t("seo.description", appLang),
     inLanguage: ["fr", "ht"],
+    areaServed: "HT",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      telephone: "+50938133150",
+      availableLanguage: ["French", "Haitian Creole"],
+    },
     founder: {
       "@type": "Person",
       name: "Bayondy Edouard",
