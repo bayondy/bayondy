@@ -178,12 +178,12 @@ export function LanguageSwitcher({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={t("langue.choisir")}
-        className="min-h-[44px] px-3 py-2 rounded-full border border-[var(--border-strong)] bg-white dark:bg-[var(--surface-glass)] dark:backdrop-blur-md hover:border-brand/55 text-ice-white font-mono text-xs font-semibold inline-flex items-center gap-1.5 shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12)] dark:shadow-none transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+        className="h-9 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 dark:bg-white/[0.04] hover:border-[var(--border-strong)] text-ice-white font-sans text-xs font-semibold inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
       >
-        <Globe className="w-3.5 h-3.5 text-brand-light shrink-0" strokeWidth={2} aria-hidden="true" />
+        <Globe className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" strokeWidth={2} aria-hidden="true" />
         <span>{activeCode}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-700 dark:text-zinc-300 transition-transform duration-150 ${
+          className={`w-3.5 h-3.5 text-slate-600 dark:text-zinc-400 transition-transform duration-150 ${
             open ? "rotate-180" : ""
           }`}
           aria-hidden="true"

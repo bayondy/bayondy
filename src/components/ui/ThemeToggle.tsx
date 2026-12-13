@@ -81,7 +81,7 @@ export function ThemeToggle({ className = "", variant = "bordered" }: ThemeToggl
 
   const variantClasses =
     variant === "ghost"
-      ? "w-11 h-11 md:w-9 md:h-9 min-w-[44px] min-h-[44px] md:min-w-[36px] md:min-h-[36px] rounded-xl border border-[var(--border-strong)] dark:border-transparent bg-white dark:bg-transparent shadow-2xs dark:shadow-none hover:border-brand/55 hover:bg-slate-50 dark:hover:bg-[var(--surface-glass)] text-slate-800 dark:text-zinc-200 hover:text-slate-950 dark:hover:text-ice-white"
+      ? "w-10 h-10 md:w-9 md:h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 dark:bg-white/[0.04] hover:border-[var(--border-strong)] text-slate-700 dark:text-zinc-200 hover:text-ice-white"
       : "w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-strong)] bg-white dark:bg-[var(--surface-glass)] dark:backdrop-blur-md hover:border-[var(--home-orange-vivid)]/70 hover:bg-slate-50 dark:hover:bg-white/10 text-ice-white hover:text-[var(--home-orange-light)] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12)] dark:shadow-none";
 
   return (

@@ -36,7 +36,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
   }
 
   const primaryBtnClasses =
-    "group inline-flex items-center justify-center gap-2 h-10 px-4.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-semibold text-sm shadow-[0_6px_18px_-6px_var(--home-orange-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap shrink-0";
+    "group inline-flex items-center justify-center gap-2 h-9 sm:h-10 px-4 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap shrink-0";
 
   if (user) {
     if (mobile) {
@@ -46,7 +46,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
             <Link
               href="/admin"
               onClick={onNavigate}
-              className="min-h-[44px] flex items-center justify-between px-3 rounded-xl text-[var(--home-orange-light)] hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.04] transition-colors font-mono text-xs uppercase tracking-wider font-semibold"
+              className="min-h-[44px] flex items-center justify-between px-3 rounded-xl text-[var(--home-orange-light)] hover:bg-slate-900/[0.04] dark:hover:bg-white/[0.04] transition-colors font-sans text-sm font-semibold"
             >
               <span>Admin</span>
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
@@ -63,7 +63,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
           <Link
             href={localize("/mes-formations")}
             onClick={onNavigate}
-            className="min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--home-orange)] text-[var(--home-orange-fg)] transition-colors font-semibold text-sm shadow-[0_6px_18px_-6px_var(--home-orange-glow)]"
+            className="min-h-[44px] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white transition-colors font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
           >
             <span>{t("mesFormations.navTableau")}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
@@ -73,23 +73,18 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
     }
 
     return (
-      <div className="hidden lg:flex items-center gap-4 shrink-0">
+      <div className="hidden lg:flex items-center gap-3.5 shrink-0">
         {isAdmin && (
-          <>
-            <Link
-              href="/admin"
-              className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--home-orange-light)] hover:underline whitespace-nowrap shrink-0"
-            >
-              Admin
-            </Link>
-            <span className="text-[var(--border-strong)]" aria-hidden="true">
-              ·
-            </span>
-          </>
+          <Link
+            href="/admin"
+            className="text-sm font-semibold text-[var(--home-orange-light)] hover:text-[var(--home-orange)] py-1.5 px-1 transition-colors whitespace-nowrap shrink-0"
+          >
+            Admin
+          </Link>
         )}
         <Link
           href={localize("/profil")}
-          className="text-sm font-medium text-slate-700 dark:text-zinc-200 hover:text-ice-white py-2 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap shrink-0"
+          className="text-sm font-medium text-slate-700 dark:text-zinc-300 hover:text-ice-white py-1.5 px-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap shrink-0"
         >
           {t("nav.profil")}
         </Link>
@@ -118,7 +113,7 @@ export function AuthNav({ mobile = false, onNavigate }: AuthNavProps) {
         <Link
           href={localize("/inscription")}
           onClick={onNavigate}
-          className="group min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--home-orange)] text-[var(--home-orange-fg)] font-semibold text-sm shadow-[0_6px_18px_-6px_var(--home-orange-glow)] transition-all duration-200"
+          className="group min-h-[44px] flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200"
         >
           <span>{t("nav.inscription")}</span>
           <ArrowRight

@@ -31,7 +31,7 @@ export function Navbar() {
           : "bg-[var(--surface-nav)]/80 border-b border-[var(--border-faint)]"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1 : Marque */}
         <Link
           href={localize("/")}
@@ -39,7 +39,7 @@ export function Navbar() {
           className="inline-flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-[-0.025em] text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-lg py-1 select-none whitespace-nowrap shrink-0"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-[var(--home-orange)] text-[var(--home-orange-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-3px_var(--home-orange-glow)] shrink-0"
+            className="w-7 h-7 rounded-lg bg-[#FF5B22] text-white inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] shrink-0"
             aria-hidden="true"
           >
             B
@@ -51,11 +51,11 @@ export function Navbar() {
         <NavLinks />
 
         {/* Zone 3 : Thème + Langue + Séparateur fin + Action / Menu mobile */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <ThemeToggle variant="ghost" />
           <LanguageSwitcher variant="dropdown" className="hidden lg:block" />
           <span
-            className="hidden lg:block w-px h-5 bg-[var(--border-subtle)]"
+            className="hidden lg:block w-px h-4 bg-[var(--border-subtle)] mx-0.5"
             aria-hidden="true"
           />
           <AuthNav />

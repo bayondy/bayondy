@@ -41,7 +41,7 @@ export function NavLinks() {
 
   return (
     <nav
-      className="hidden lg:flex items-center gap-7"
+      className="hidden lg:flex items-center gap-5 xl:gap-6"
       aria-label={t("nav.menu")}
     >
       {items.map((item) => (
@@ -49,7 +49,7 @@ export function NavLinks() {
           key={item.href}
           href={item.href}
           aria-current={item.isActive ? "page" : undefined}
-          className={`relative py-2 text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-sm ${
+          className={`relative py-2 text-sm xl:text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-sm ${
             item.isActive
               ? "text-ice-white font-semibold"
               : "text-slate-600 dark:text-zinc-300 hover:text-ice-white"
