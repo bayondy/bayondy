@@ -34,8 +34,20 @@ export default async function StudentPlayerPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-transparent text-ice-white">
-          <div className="w-10 h-10 border-2 border-brand border-t-transparent rounded-full animate-spin" />
+        <div className="min-h-screen flex flex-col bg-transparent text-ice-white">
+          <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-6">
+            <div className="h-5 w-44 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] studio-shimmer" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div className="lg:col-span-8 space-y-5">
+                <div className="aspect-video w-full rounded-2xl bg-[#0B0E17] border border-[var(--border-subtle)] studio-shimmer" />
+                <div className="h-36 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+              </div>
+              <div className="lg:col-span-4 space-y-5">
+                <div className="h-24 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+                <div className="h-80 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+              </div>
+            </div>
+          </div>
         </div>
       }
     >

@@ -74,15 +74,15 @@ export function StudentCourseDetailClient({
       pageSubtitle={t("catalogue.badge")}
     >
       {isLoading ? (
-        <div className="space-y-6 animate-pulse" aria-hidden="true">
-          <div className="h-5 w-44 rounded bg-[var(--surface-subtle)]" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 space-y-5">
-              <div className="h-10 w-3/4 rounded-xl bg-[var(--surface-subtle)]" />
-              <div className="aspect-video w-full rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
-              <div className="h-52 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+        <div className="space-y-6" aria-hidden="true">
+          <div className="h-5 w-44 rounded studio-shimmer" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="lg:col-span-8 space-y-4">
+              <div className="h-9 w-3/4 rounded-xl studio-shimmer" />
+              <div className="aspect-video w-full rounded-2xl bg-deep-navy border border-[var(--border-subtle)] studio-shimmer" />
+              <div className="h-44 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] studio-shimmer" />
             </div>
-            <div className="lg:col-span-4 h-80 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+            <div className="lg:col-span-4 h-72 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] studio-shimmer" />
           </div>
         </div>
       ) : !course ? (
@@ -223,18 +223,18 @@ export function StudentCourseDetailClient({
                   redirectBasePath="/catalogue"
                 />
 
-                <ul className="pt-3.5 border-t border-[var(--border-subtle)] space-y-2">
-                  <li className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-zinc-200">
+                <ul className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-1 gap-2">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-zinc-200 min-w-0">
                     <Check
                       className="w-3.5 h-3.5 text-brand-light shrink-0"
                       strokeWidth={2.5}
                       aria-hidden="true"
                     />
-                    <span>
+                    <span className="truncate sm:whitespace-normal">
                       {t("catalogue.langueDuCours")} : {t(languageKey)}
                     </span>
                   </li>
-                  <li className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-zinc-200">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-zinc-200 min-w-0">
                     <Check
                       className="w-3.5 h-3.5 text-brand-light shrink-0"
                       strokeWidth={2.5}
@@ -242,7 +242,7 @@ export function StudentCourseDetailClient({
                     />
                     <span>{t("catalogue.atoutMobile")}</span>
                   </li>
-                  <li className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-zinc-200">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-zinc-200 min-w-0 min-[420px]:col-span-2 lg:col-span-1">
                     <Check
                       className="w-3.5 h-3.5 text-brand-light shrink-0"
                       strokeWidth={2.5}
@@ -340,33 +340,92 @@ export function StudentCourseDetailClient({
 
               <section
                 aria-label={t("catalogue.ceQueVousObtenez")}
-                className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-4 sm:p-6 space-y-4"
+                className="grid grid-cols-1 sm:grid-cols-12 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-                  <h2 className="font-display font-semibold text-base sm:text-lg text-ice-white">
-                    {t("catalogue.ceQueVousObtenez")}
-                  </h2>
-                  <span className="font-mono text-[11px] text-brand-light font-semibold">
-                    {t("catalogue.parcoursFormat")}
-                  </span>
-                </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {[
-                    { Icon: Video, label: t("catalogue.inclus1") },
-                    { Icon: Smartphone, label: t("catalogue.inclus2") },
-                    { Icon: RefreshCw, label: t("catalogue.inclus3") },
-                    { Icon: ShieldCheck, label: t("catalogue.inclus4") },
-                  ].map(({ Icon, label }) => (
-                    <li
-                      key={label}
-                      className="flex items-center gap-3 text-sm font-medium text-slate-800 dark:text-zinc-200"
-                    >
-                      <span className="w-8 h-8 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                <div className="sm:col-span-5 surface-contrast relative p-4 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden">
+                  <div
+                    className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full opacity-45"
+                    style={{
+                      background:
+                        "radial-gradient(circle, rgba(255,91,34,0.28) 0%, transparent 72%)",
+                    }}
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF8A60]">
+                      {t("catalogue.parcoursFormat")}
+                    </p>
+                    <h2 className="font-display font-bold text-lg sm:text-xl text-[#F4F6FA] leading-snug">
+                      {t("catalogue.ceQueVousObtenez")}
+                    </h2>
+                  </div>
+
+                  <div className="relative z-10 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Video
+                        className="w-4 h-4 text-[#FF8A60] shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-sans text-[13px] sm:text-sm font-semibold text-[#F4F6FA] leading-snug">
+                        {t("catalogue.inclus1")}
                       </span>
-                      <span className="min-w-0 leading-snug">{label}</span>
-                    </li>
-                  ))}
+                    </div>
+                    <span className="font-mono text-[11px] font-semibold text-[#FF8A60] tabular-nums shrink-0">
+                      01
+                    </span>
+                  </div>
+                </div>
+
+                <ul className="sm:col-span-7 grid grid-cols-2 gap-px bg-[var(--border-subtle)]">
+                  <li className="bg-deep-navy p-4 sm:p-5 flex flex-col justify-between gap-3 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <Smartphone
+                        className="w-4 h-4 text-brand-light shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-zinc-500 tabular-nums">
+                        02
+                      </span>
+                    </div>
+                    <span className="font-sans text-[13px] sm:text-sm font-medium text-ice-white leading-snug break-words">
+                      {t("catalogue.inclus2")}
+                    </span>
+                  </li>
+
+                  <li className="bg-deep-navy p-4 sm:p-5 flex flex-col justify-between gap-3 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <RefreshCw
+                        className="w-4 h-4 text-brand-light shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-zinc-500 tabular-nums">
+                        03
+                      </span>
+                    </div>
+                    <span className="font-sans text-[13px] sm:text-sm font-medium text-ice-white leading-snug break-words">
+                      {t("catalogue.inclus3")}
+                    </span>
+                  </li>
+
+                  <li className="col-span-2 bg-[var(--surface-well)]/75 p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <ShieldCheck
+                        className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-sans text-[13px] sm:text-sm font-semibold text-ice-white leading-snug">
+                        {t("catalogue.inclus4")}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] font-semibold text-brand-light tabular-nums shrink-0">
+                      04
+                    </span>
+                  </li>
                 </ul>
               </section>
 

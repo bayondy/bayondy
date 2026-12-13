@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { Loader2, MessageSquare, Send, Trash2 } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Loader2, MessageSquare, RotateCcw, Send, Trash2 } from "lucide-react";
 import type { User } from "firebase/auth";
 import { MAX_COMMENT_LENGTH } from "@/types/firestore";
 import { useAuth } from "@/lib/auth/AuthProvider";
@@ -67,6 +67,7 @@ export function LessonComments({
   const [comments, setComments] = useState<LessonCommentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const [draft, setDraft] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -76,8 +77,15 @@ export function LessonComments({
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
+  const userUid = user?.uid ?? null;
+  const userRef = useRef<User | null>(user);
   useEffect(() => {
-    if (!courseId || !lessonId || !user) return;
+    userRef.current = user;
+  }, [user]);
+
+  useEffect(() => {
+    const activeUser = userRef.current;
+    if (!courseId || !lessonId || !userUid || !activeUser) return;
     let cancelled = false;
 
     async function loadComments() {
@@ -85,7 +93,7 @@ export function LessonComments({
       const localItems = readLocalCommentsFallback(storage, courseId, lessonId);
 
       try {
-        const idToken = await user!.getIdToken();
+        const idToken = await activeUser!.getIdToken();
         const apiRes = await fetchLessonCommentsViaApi({
           idToken,
           courseId,
@@ -143,7 +151,7 @@ export function LessonComments({
     return () => {
       cancelled = true;
     };
-  }, [courseId, lessonId, user, t]);
+  }, [courseId, lessonId, userUid, retryNonce, t]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -335,6 +343,12 @@ export function LessonComments({
             setDraft(e.target.value);
             if (submitError) setSubmitError(null);
           }}
+          onKeyDown={(e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+              e.preventDefault();
+              void handleSubmit(e as unknown as React.FormEvent);
+            }
+          }}
           placeholder={t("lecteur.commentairePlaceholder")}
           disabled={submitting}
           className="w-full rounded-xl px-4 py-3 text-base sm:text-[15px] leading-relaxed bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light transition-shadow resize-y min-h-[92px] disabled:opacity-60"
@@ -390,26 +404,40 @@ export function LessonComments({
       )}
 
       {loadError && (
-        <p
+        <div
           role="alert"
-          className="text-xs sm:text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl px-3.5 py-2.5"
+          className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl px-3.5 py-2.5"
         >
-          {loadError}
-        </p>
+          <span>{loadError}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setLoading(true);
+              setLoadError(null);
+              setRetryNonce((n) => n + 1);
+            }}
+            className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg bg-white dark:bg-[var(--surface-well)] border border-red-200 dark:border-red-500/30 text-xs font-semibold text-red-700 dark:text-red-200 hover:brightness-95 cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{t("progression.reessayer")}</span>
+          </button>
+        </div>
       )}
 
       {/* Liste des commentaires */}
       {loading ? (
-        <div className="space-y-3 animate-pulse" aria-busy="true">
-          <div className="h-20 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)]" />
-          <div className="h-20 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)]" />
+        <div className="space-y-3" aria-busy="true">
+          <div className="h-20 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] studio-shimmer" />
+          <div className="h-20 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] studio-shimmer" />
         </div>
       ) : comments.length === 0 ? (
-        <div className="py-6 text-center rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] px-4">
-          <p className="font-sans text-sm text-slate-600 dark:text-zinc-200">
-            {t("lecteur.commentairesVide")}
-          </p>
-        </div>
+        !loadError ? (
+          <div className="py-6 text-center rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] px-4">
+            <p className="font-sans text-sm text-slate-600 dark:text-zinc-200">
+              {t("lecteur.commentairesVide")}
+            </p>
+          </div>
+        ) : null
       ) : (
         <ul className="space-y-3" role="list">
           {comments.map((comment) => {
@@ -442,7 +470,7 @@ export function LessonComments({
                           {comment.authorName}
                         </span>
                         {comment.authorIsAdmin && (
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-light">
+                          <span className="font-mono text-xs font-semibold text-brand-light">
                             · {t("lecteur.commentaireBadgeAdmin")}
                           </span>
                         )}

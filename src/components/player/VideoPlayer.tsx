@@ -14,7 +14,6 @@ import {
   ChevronRight,
   Clock,
   ExternalLink,
-  Loader2,
   Maximize,
   Minimize,
   Pause,
@@ -365,6 +364,7 @@ export function VideoPlayer({
   const [isSettling, setIsSettling] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
   const [tikTokPlaying, setTikTokPlaying] = useState(false);
+  const [tikTokIframeLoaded, setTikTokIframeLoaded] = useState(false);
 
   const [currentTimeSec, setCurrentTimeSec] = useState(0);
   const [durationSec, setDurationSec] = useState(
@@ -401,8 +401,7 @@ export function VideoPlayer({
     dpr: number;
   }>({ width: 0, height: 0, dpr: 1 });
 
-  const canShowControls =
-    phase === "playing" || phase === "paused" || phase === "ended";
+  const canShowControls = phase === "playing" || phase === "paused";
   const isQualityMenuOpen = qualityMenuOpen && canShowControls;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -426,6 +425,7 @@ export function VideoPlayer({
   const stageMetricsRef = useRef(stageMetrics);
   const qualitySwitchAtRef = useRef(0);
   const resumeFromSecRef = useRef(0);
+  const lastPointerTypeRef = useRef<string>("mouse");
 
   useEffect(() => {
     onEndedRef.current = onEnded;
@@ -556,7 +556,7 @@ export function VideoPlayer({
     [syncPlayerViewportSize]
   );
 
-  const clearSettlingCurtainSoon = useCallback((delayMs = 260) => {
+  const clearSettlingCurtainSoon = useCallback((delayMs = 180) => {
     if (settleTimerRef.current !== null) {
       return;
     }
@@ -568,6 +568,14 @@ export function VideoPlayer({
       }
     }, delayMs);
   }, []);
+
+  const prewarmYouTubeApi = useCallback(() => {
+    if (playback.provider === "youtube") {
+      loadYouTubeIframeApi().catch(() => {
+        // Prewarm silencieux : toute erreur sera gérée au lancement effectif
+      });
+    }
+  }, [playback.provider]);
 
   const syncFromYouTubeState = useCallback(
     (ytState: number, target?: YTPlayerInstance) => {
@@ -889,10 +897,13 @@ export function VideoPlayer({
     syncQualityFromPlayer,
   ]);
 
-  // Garde-fou chargement : synchronise l'état réel si un événement onStateChange a été manqué et bascule en fallback si bloqué
+  // Garde-fou chargement : synchronise l'état réel, relance playVideo si bloqué par politique autoplay asynchrone, sinon passe en pause/fallback
   useEffect(() => {
     if (!shouldMountYouTubePlayer) return;
     if (phase !== "loading" && !isSettling) return;
+
+    const loadingStartedAt = Date.now();
+    let retriedUnstarted = false;
 
     const pollId = window.setInterval(() => {
       const player = ytPlayerRef.current;
@@ -902,11 +913,21 @@ export function VideoPlayer({
         const state = player.getPlayerState();
         if (state === 1 || state === 2 || state === 0 || state === 5) {
           syncFromYouTubeState(state, player);
+          return;
+        }
+        if (
+          state === -1 &&
+          !retriedUnstarted &&
+          phaseRef.current === "loading" &&
+          Date.now() - loadingStartedAt > 1800
+        ) {
+          retriedUnstarted = true;
+          player.playVideo();
         }
       } catch {
         // ignore transient iframe error
       }
-    }, 200);
+    }, 180);
 
     const watchdogId =
       phase === "loading"
@@ -920,6 +941,14 @@ export function VideoPlayer({
                   syncFromYouTubeState(state, player);
                   return;
                 }
+                if (state === -1 || state === 5) {
+                  // Lecteur prêt mais autoplay bloqué par le navigateur : affiche le contrôle Play Bayondy
+                  setIsSettling(false);
+                  phaseRef.current = "paused";
+                  setPhase("paused");
+                  setControlsVisible(true);
+                  return;
+                }
               } catch {
                 // fallback below
               }
@@ -927,7 +956,7 @@ export function VideoPlayer({
             setIsSettling(false);
             phaseRef.current = "fallback";
             setPhase("fallback");
-          }, 8000)
+          }, 4500)
         : null;
 
     return () => {
@@ -1142,24 +1171,12 @@ export function VideoPlayer({
           applyQualityToPlayer(player, nextQuality);
 
           if (phaseRef.current === "playing" && player.loadVideoById) {
-            if (settleTimerRef.current !== null) {
-              window.clearTimeout(settleTimerRef.current);
-              settleTimerRef.current = null;
-            }
             qualitySwitchAtRef.current = Date.now();
-            hasPlayedOnceRef.current = false;
-            setIsSettling(true);
             player.loadVideoById({
               videoId: playback.videoId,
               startSeconds: resumeAt,
               suggestedQuality: suggested,
             });
-            settleTimerRef.current = window.setTimeout(() => {
-              settleTimerRef.current = null;
-              if (mountedRef.current) {
-                setIsSettling(false);
-              }
-            }, 3500);
           } else if (phaseRef.current === "paused" && player.cueVideoById) {
             player.cueVideoById({
               videoId: playback.videoId,
@@ -1385,6 +1402,99 @@ export function VideoPlayer({
     </>
   );
 
+  const renderStudioLaunchReveal = () => (
+    <div
+      className="absolute inset-0 z-[25] flex flex-col items-center justify-center p-4 sm:p-6 bg-[#0B0E17] pointer-events-none select-none overflow-hidden"
+      aria-busy="true"
+    >
+      {renderPosterBackdrop()}
+
+      {/* Anneaux architecturaux concentriques + PortalSymbol Bayondy */}
+      <div className="relative z-10 flex flex-col items-center gap-4 sm:gap-5 max-w-md w-full text-center">
+        <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
+          {/* Orbite extérieure */}
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute inset-0 w-full h-full animate-player-orbit"
+            aria-hidden="true"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              fill="none"
+              stroke="rgba(255,255,255,0.08)"
+              strokeWidth="1.5"
+            />
+            <circle
+              cx="50"
+              cy="50"
+              r="45"
+              fill="none"
+              stroke="#FF5B22"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray="68 216"
+            />
+          </svg>
+
+          {/* Contre-orbite intérieure fine */}
+          <svg
+            viewBox="0 0 100 100"
+            className="absolute inset-2.5 w-[calc(100%-20px)] h-[calc(100%-20px)] animate-player-orbit-counter"
+            aria-hidden="true"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="44"
+              fill="none"
+              stroke="rgba(255,136,92,0.38)"
+              strokeWidth="1.25"
+              strokeLinecap="round"
+              strokeDasharray="24 252"
+            />
+          </svg>
+
+          {/* Coeur studio */}
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 flex items-center justify-center shadow-[0_10px_28px_rgba(255,91,34,0.22)]">
+            <PortalSymbol size={24} />
+          </div>
+        </div>
+
+        {/* Onde studio + faisceau de progression sans texte de chargement */}
+        <div className="flex flex-col items-center gap-2.5 w-full max-w-[220px]">
+          <div className="flex items-end justify-center gap-1.5 h-5" aria-hidden="true">
+            {[
+              { delay: "0ms", h: "h-3" },
+              { delay: "140ms", h: "h-5" },
+              { delay: "280ms", h: "h-4" },
+              { delay: "420ms", h: "h-5" },
+              { delay: "180ms", h: "h-3" },
+            ].map((bar, idx) => (
+              <span
+                key={idx}
+                style={{ animationDelay: bar.delay }}
+                className={`w-1 ${bar.h} rounded-full bg-gradient-to-t from-[#FF5B22] to-[#FF9269] animate-player-eq`}
+              />
+            ))}
+          </div>
+
+          <div
+            className="relative w-36 sm:w-44 h-[3px] rounded-full bg-white/10 overflow-hidden"
+            aria-hidden="true"
+          >
+            <div className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#FF6A38] to-transparent animate-player-beam" />
+          </div>
+
+          <p className="font-display font-medium text-xs sm:text-sm text-slate-200/85 line-clamp-1 text-balance mt-0.5">
+            {lessonTitle}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="space-y-3">
       <div
@@ -1450,32 +1560,62 @@ export function VideoPlayer({
                 </a>
               </div>
             ) : tikTokPlaying && playback.videoId ? (
-              <iframe
-                src={buildTikTokEmbedUrl(playback.videoId, { autoplay: true })}
-                title={lessonTitle || t("hero.apercu.badge")}
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
+              <div className="relative w-full h-full bg-[#0B0E17]">
+                {!tikTokIframeLoaded && renderStudioLaunchReveal()}
+                <iframe
+                  src={buildTikTokEmbedUrl(playback.videoId, { autoplay: true })}
+                  title={lessonTitle || t("hero.apercu.badge")}
+                  loading="lazy"
+                  onLoad={() => setTikTokIframeLoaded(true)}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                  allowFullScreen
+                  className={`w-full h-full border-0 transition-opacity duration-300 ${
+                    tikTokIframeLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </div>
             ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-between p-4 sm:p-6 text-center bg-[#0B0E17]">
+              <div
+                onClick={() => setTikTokPlaying(true)}
+                className="absolute inset-0 flex flex-col items-center justify-between p-4 sm:p-6 text-center bg-[#0B0E17] cursor-pointer"
+              >
                 {renderPosterBackdrop()}
                 <div className="relative z-10 w-full flex items-center justify-between gap-3 text-left">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#FF885C] min-w-0">
+                  <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-medium text-[#FF885C] min-w-0">
                     <PortalSymbol size={16} className="shrink-0 opacity-90" />
                     <span className="truncate">{badgeLabel || "TikTok"}</span>
                   </div>
-                  {formattedDuration && (
-                    <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-200/85 tabular-nums shrink-0">
-                      <Clock className="w-3.5 h-3.5 text-[#FF885C]" aria-hidden="true" />
-                      {formattedDuration}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-2 shrink-0">
+                    {formattedDuration && (
+                      <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-200/85 tabular-nums shrink-0">
+                        <Clock className="w-3.5 h-3.5 text-[#FF885C]" aria-hidden="true" />
+                        {formattedDuration}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFullscreen();
+                      }}
+                      aria-label={
+                        isAnyFullscreen
+                          ? t("lecteur.quitterPleinEcran")
+                          : t("lecteur.pleinEcran")
+                      }
+                      className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 inline-flex items-center justify-center text-zinc-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                    >
+                      {isAnyFullscreen ? (
+                        <Minimize className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <Maximize className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 <div className="relative z-10 flex flex-col items-center gap-4 my-auto px-2">
-                  <h2 className="font-display font-semibold text-base sm:text-2xl text-slate-100 drop-shadow-md max-w-xl line-clamp-2">
+                  <h2 className="font-display font-semibold text-base sm:text-2xl text-slate-100 drop-shadow-md max-w-xl line-clamp-2 text-balance">
                     {lessonTitle}
                   </h2>
                   <StudioPlayButton
@@ -1493,13 +1633,16 @@ export function VideoPlayer({
             /* Scène studio d'accueil Bayondy : zéro miniature YouTube, zéro logo YouTube */
             <div
               onClick={togglePlay}
+              onPointerEnter={prewarmYouTubeApi}
+              onTouchStart={prewarmYouTubeApi}
+              onFocus={prewarmYouTubeApi}
               className="absolute inset-0 flex flex-col items-center justify-between p-4 sm:p-6 text-center bg-[#0B0E17] cursor-pointer"
             >
               {renderPosterBackdrop()}
 
               {/* Barre supérieure discrète Bayondy Studio */}
               <div className="relative z-10 w-full flex items-center justify-between gap-3 text-left">
-                <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#FF885C] min-w-0">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-medium text-[#FF885C] min-w-0">
                   <PortalSymbol size={16} className="shrink-0 opacity-90" />
                   <span className="truncate">{badgeLabel || t("hero.apercu.badge")}</span>
                 </div>
@@ -1619,9 +1762,22 @@ export function VideoPlayer({
                 />
               </div>
 
-              {/* Zone d'interaction directe Bayondy (Play/Pause au clic, Plein écran au double-clic) */}
+              {/* Zone d'interaction directe Bayondy (révèle les contrôles au premier tap tactile, Play/Pause sinon, Plein écran au double-clic) */}
               <div
-                onClick={togglePlay}
+                onPointerDown={(e) => {
+                  lastPointerTypeRef.current = e.pointerType || "mouse";
+                }}
+                onClick={() => {
+                  if (
+                    lastPointerTypeRef.current === "touch" &&
+                    phase === "playing" &&
+                    !showControlsBar
+                  ) {
+                    scheduleHideControls();
+                    return;
+                  }
+                  togglePlay();
+                }}
                 onDoubleClick={toggleFullscreen}
                 className="absolute inset-0 z-10 cursor-pointer"
                 aria-hidden="true"
@@ -1641,37 +1797,30 @@ export function VideoPlayer({
                     </span>
                   </div>
                   {badgeLabel && (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#FF885C] shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-[#FF885C] shrink-0">
                       {badgeLabel}
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Rideau initial pendant le chargement & la disparition des bannières initiales */}
-              {(phase === "loading" || isSettling) && (
-                <div className="absolute inset-0 z-[25] flex flex-col items-center justify-center gap-3 bg-[#05070B] text-slate-200 pointer-events-none">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#FF885C]" aria-hidden="true" />
-                  <span className="font-mono text-xs tracking-wider text-slate-300/80">
-                    {t("lecteur.chargementVideo")}
-                  </span>
-                </div>
-              )}
+              {/* Animation Studio d'ouverture (sans texte ni spinner générique) */}
+              {(phase === "loading" || isSettling) && renderStudioLaunchReveal()}
 
-              {/* Écran de pause Bayondy : masque totalement les suggestions YouTube en pause */}
+              {/* Écran de pause Bayondy : masque totalement les suggestions YouTube en pause sans collision avec la barre basse */}
               {phase === "paused" && (
                 <div
                   onClick={togglePlay}
-                  className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-[#07090F]/82 backdrop-blur-xs cursor-pointer"
+                  className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 pb-16 sm:p-6 sm:pb-20 text-center bg-[#07090F]/82 backdrop-blur-xs cursor-pointer"
                 >
                   <StudioPlayButton
                     onClick={togglePlay}
                     ariaLabel={t("lecteur.lecture")}
                   />
-                  <p className="mt-4 font-display font-semibold text-sm sm:text-lg text-slate-100 max-w-md line-clamp-1">
+                  <p className="hidden sm:block mt-4 font-display font-semibold text-sm sm:text-lg text-slate-100 max-w-md line-clamp-1">
                     {lessonTitle}
                   </p>
-                  <span className="mt-1 font-mono text-xs text-slate-300/75 tabular-nums">
+                  <span className="hidden sm:inline-block mt-1 font-mono text-xs text-slate-300/75 tabular-nums">
                     {formatPlaybackTime(currentTimeSec)} / {formatPlaybackTime(durationSec)}
                   </span>
                 </div>
@@ -1762,10 +1911,20 @@ export function VideoPlayer({
                     onKeyDown={(e) => {
                       if (e.key === "ArrowLeft") {
                         e.preventDefault();
+                        e.stopPropagation();
                         seekBy(-5);
                       } else if (e.key === "ArrowRight") {
                         e.preventDefault();
+                        e.stopPropagation();
                         seekBy(5);
+                      } else if (e.key === "Home") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        seekBy(-Math.max(durationSec, currentTimeSec, 1));
+                      } else if (e.key === "End" && durationSec > 0) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        seekBy(durationSec);
                       }
                     }}
                     className="group/scrub relative py-2 touch-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] rounded"
@@ -1820,7 +1979,7 @@ export function VideoPlayer({
                         type="button"
                         onClick={() => seekBy(-10)}
                         aria-label={t("lecteur.reculer10s")}
-                        className="hidden sm:inline-flex w-9 h-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="inline-flex w-7 h-9 sm:w-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
                       >
                         <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -1829,7 +1988,7 @@ export function VideoPlayer({
                         type="button"
                         onClick={() => seekBy(10)}
                         aria-label={t("lecteur.avancer10s")}
-                        className="hidden sm:inline-flex w-9 h-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="inline-flex w-7 h-9 sm:w-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
                       >
                         <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -1859,7 +2018,7 @@ export function VideoPlayer({
 
                       <span className="font-mono text-[10px] sm:text-xs text-zinc-200 tabular-nums ml-0.5 truncate">
                         {formatPlaybackTime(currentTimeSec)}{" "}
-                        <span className="text-zinc-400">
+                        <span className="hidden min-[400px]:inline text-zinc-400">
                           / {formatPlaybackTime(durationSec)}
                         </span>
                       </span>

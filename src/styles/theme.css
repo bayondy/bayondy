@@ -411,6 +411,94 @@ h1, h2, h3, h4 {
   animation: stroke-draw 850ms cubic-bezier(0.16, 1, 0.3, 1) 260ms forwards;
 }
 
+/* Animations Studio pour le lecteur vidéo et l'espace de lecture (compositor-only) */
+@keyframes player-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes player-orbit-counter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes player-eq-wave {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes player-beam-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes studio-shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-player-orbit {
+  animation: player-orbit-spin 2.2s linear infinite;
+  will-change: transform;
+}
+
+.animate-player-orbit-counter {
+  animation: player-orbit-counter 3.4s linear infinite;
+  will-change: transform;
+}
+
+.animate-player-eq {
+  transform-origin: bottom center;
+  animation: player-eq-wave 1.05s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-player-beam {
+  animation: player-beam-sweep 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+.studio-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+  animation: studio-shimmer-sweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* Respect strict des préférences de réduction de mouvement */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-track {
@@ -429,6 +517,15 @@ h1, h2, h3, h4 {
   .animate-stroke-draw {
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;
+  }
+
+  .animate-player-orbit,
+  .animate-player-orbit-counter,
+  .animate-player-eq,
+  .animate-player-beam,
+  .studio-shimmer::after {
+    animation: none !important;
+    transform: none !important;
   }
 
   *,

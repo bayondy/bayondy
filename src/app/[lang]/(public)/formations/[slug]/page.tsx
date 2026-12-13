@@ -236,28 +236,28 @@ export default async function CourseDetailPage({ params }: PageProps) {
       />
       <Navbar />
 
-      <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 sm:py-12 lg:pb-16">
-        {/* Fil d'Ariane structuré */}
+      <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-20 sm:py-12 lg:pb-16">
+        {/* Fil d'Ariane structuré compact sur mobile */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-5 sm:mb-7 flex flex-wrap items-center gap-1.5 font-mono text-xs text-slate-600 dark:text-zinc-400"
+          className="mb-4 sm:mb-7 flex items-center gap-1 font-mono text-[11px] sm:text-xs text-slate-600 dark:text-zinc-400 min-w-0"
         >
           <Link
             href={homePath}
-            className="min-h-[36px] inline-flex items-center px-1.5 rounded hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+            className="min-h-[40px] sm:min-h-[36px] inline-flex items-center px-1.5 rounded hover:text-[var(--home-orange-light)] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
           >
             {t("catalogue.accueilFil", lang)}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" aria-hidden="true" />
           <Link
             href={catalogPath}
-            className="min-h-[36px] inline-flex items-center px-1.5 rounded hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+            className="min-h-[40px] sm:min-h-[36px] inline-flex items-center px-1.5 rounded hover:text-[var(--home-orange-light)] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
           >
             {t("nav.formations", lang)}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" aria-hidden="true" />
           <span
-            className="text-ice-white font-semibold truncate max-w-[220px] sm:max-w-md px-1"
+            className="text-ice-white font-semibold truncate min-w-0 flex-1 px-1"
             aria-current="page"
           >
             {course.title}
@@ -265,10 +265,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
         </nav>
 
         {/* Layout CSS Grid : sur mobile Prix+MonCash juste après le visuel ; sur desktop sidebar sticky à droite */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-start">
           {/* Bloc 1 (haut gauche) : Métadonnées + Titre + Couverture */}
-          <div className="lg:col-span-8 lg:col-start-1 space-y-5 sm:space-y-6">
-            <div className="animate-hero-1 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs uppercase tracking-wider text-slate-600 dark:text-zinc-400 tabular-nums">
+          <div className="lg:col-span-8 lg:col-start-1 space-y-4 sm:space-y-6">
+            <div className="animate-hero-1 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-slate-600 dark:text-zinc-400 tabular-nums">
               <span className="text-[var(--home-orange-light)] font-semibold">
                 {t(levelKey, lang)}
               </span>
@@ -325,13 +325,13 @@ export default async function CourseDetailPage({ params }: PageProps) {
             </div>
 
             {/* Titre unique H1 */}
-            <h1 className="animate-hero-2 font-display font-extrabold text-3xl sm:text-4xl lg:text-[3rem] tracking-[-0.03em] text-ice-white leading-[1.08] text-balance">
+            <h1 className="animate-hero-2 font-display font-extrabold text-[1.7rem] sm:text-4xl lg:text-[3rem] tracking-[-0.03em] text-ice-white leading-[1.09] text-balance">
               {course.title}
             </h1>
 
             {/* Description courte introductive */}
             {course.shortDescription && (
-              <p className="animate-hero-2 font-sans text-base sm:text-xl text-slate-700 dark:text-zinc-300 leading-relaxed max-w-3xl">
+              <p className="animate-hero-2 font-sans text-[15px] sm:text-xl text-slate-700 dark:text-zinc-300 leading-relaxed max-w-3xl">
                 {course.shortDescription}
               </p>
             )}
@@ -387,24 +387,24 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 />
 
                 {/* Récapitulatif compact des atouts */}
-                <ul className="pt-3.5 border-t border-[var(--border-subtle)] space-y-2">
-                  <li className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-zinc-200">
+                <ul className="pt-3 border-t border-[var(--border-subtle)] grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-1 gap-2">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-zinc-200 min-w-0">
                     <Check className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" strokeWidth={2.5} aria-hidden="true" />
-                    <span>
+                    <span className="truncate sm:whitespace-normal">
                       {t("catalogue.langueDuCours", lang)} : {t(languageKey, lang)}
                     </span>
                   </li>
-                  <li className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-zinc-200">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-zinc-200 min-w-0">
                     <Check className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" strokeWidth={2.5} aria-hidden="true" />
                     <span>{t("catalogue.atoutMobile", lang)}</span>
                   </li>
-                  <li className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-zinc-200">
+                  <li className="flex items-center gap-2 text-xs sm:text-sm text-slate-800 dark:text-zinc-200 min-w-0 min-[420px]:col-span-2 lg:col-span-1">
                     <Check className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" strokeWidth={2.5} aria-hidden="true" />
                     <span>{t("catalogue.atoutRythme", lang)}</span>
                   </li>
                 </ul>
 
-                <div className="pt-3 border-t border-[var(--border-faint)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="pt-2.5 border-t border-[var(--border-faint)] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400">
                     <ShieldCheck
                       className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
@@ -414,7 +414,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </span>
                   <Link
                     href={contactFormationPath}
-                    className="inline-flex items-center gap-1.5 font-medium text-ice-white hover:text-[var(--home-orange-light)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+                    className="min-h-[36px] inline-flex items-center gap-1.5 font-medium text-ice-white hover:text-[var(--home-orange-light)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
                   >
                     <MessageCircle
                       className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0"
@@ -428,20 +428,20 @@ export default async function CourseDetailPage({ params }: PageProps) {
           </aside>
 
           {/* Bloc 3 (bas gauche) : Ruban specs + 01 Inclus + 02 Programme + 03 À propos + 04 Paiement */}
-          <div className="lg:col-span-8 lg:col-start-1 space-y-10 sm:space-y-12">
-            {/* Ruban architectural 4 métriques */}
+          <div className="lg:col-span-8 lg:col-start-1 space-y-8 sm:space-y-12">
+            {/* Ruban architectural 4 métriques — grille 2x2 nette sur mobile sans cassure de bordure */}
             <section
               aria-label={t("catalogue.specsBadge", lang)}
               className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden"
             >
-              <div className="px-4 sm:px-5 py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 bg-[var(--surface-well)]/55">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--home-orange-light)]">
+              <div className="px-4 sm:px-5 py-2.5 sm:py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 bg-[var(--surface-well)]/55">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[var(--home-orange-light)]">
                   {t("catalogue.specsBadge", lang)}
                 </p>
                 {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
                   <a
                     href="#programme"
-                    className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-[var(--home-orange-light)] whitespace-nowrap shrink-0 transition-colors"
+                    className="min-h-[32px] inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-[var(--home-orange-light)] whitespace-nowrap shrink-0 transition-colors"
                   >
                     <span>{t("catalogue.decouvrirProgramme", lang)}</span>
                     <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -449,8 +449,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
-                <div className="p-3.5 sm:p-4 space-y-1">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[var(--border-subtle)]">
+                <div className="bg-[var(--deep-navy)] p-3.5 sm:p-4 space-y-1">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-400">
                     <Layers className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.niveau", lang)}</span>
@@ -460,7 +460,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="p-3.5 sm:p-4 space-y-1">
+                <div className="bg-[var(--deep-navy)] p-3.5 sm:p-4 space-y-1">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-400">
                     <Globe className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.langue", lang)}</span>
@@ -470,7 +470,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="p-3.5 sm:p-4 space-y-1">
+                <div className="bg-[var(--deep-navy)] p-3.5 sm:p-4 space-y-1">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-400">
                     <Clock className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.dureeLabel", lang)}</span>
@@ -480,7 +480,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   </p>
                 </div>
 
-                <div className="p-3.5 sm:p-4 space-y-1">
+                <div className="bg-[var(--deep-navy)] p-3.5 sm:p-4 space-y-1">
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-400">
                     <BookOpen className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.structureLabel", lang)}</span>
@@ -504,10 +504,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
               </div>
             </section>
 
-            {/* 01 · Inclus avec cette formation */}
+            {/* 01 · Inclus avec cette formation — Composition asymétrique mobile-first */}
             <section
               aria-label={t("catalogue.ceQueVousObtenez", lang)}
-              className="space-y-5"
+              className="space-y-4 sm:space-y-5"
             >
               <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400">
                 <span className="text-[var(--home-orange-light)] tabular-nums">01</span>
@@ -515,33 +515,93 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 <span>{t("catalogue.sectionInclusEyebrow", lang)}</span>
               </div>
 
-              <div className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
-                  <h2 className="font-display font-bold text-lg sm:text-xl text-ice-white">
-                    {t("catalogue.ceQueVousObtenez", lang)}
-                  </h2>
-                  <span className="font-mono text-[11px] text-[var(--home-orange-light)] font-semibold">
-                    {t("catalogue.parcoursFormat", lang)}
-                  </span>
+              <div className="grid grid-cols-1 sm:grid-cols-12 rounded-2xl border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden bg-[var(--deep-navy)]">
+                {/* Bloc ancre contrasté : titre éditorial + point fort 01 */}
+                <div className="sm:col-span-5 surface-contrast relative p-4 sm:p-6 flex flex-col justify-between gap-4 overflow-hidden">
+                  <div
+                    className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full opacity-45"
+                    style={{
+                      background:
+                        "radial-gradient(circle, rgba(255,91,34,0.28) 0%, transparent 72%)",
+                    }}
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 space-y-1.5">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF8A60]">
+                      {t("catalogue.parcoursFormat", lang)}
+                    </p>
+                    <h2 className="font-display font-bold text-lg sm:text-xl text-[#F4F6FA] leading-snug">
+                      {t("catalogue.ceQueVousObtenez", lang)}
+                    </h2>
+                  </div>
+
+                  <div className="relative z-10 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Video
+                        className="w-4 h-4 text-[#FF8A60] shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-sans text-[13px] sm:text-sm font-semibold text-[#F4F6FA] leading-snug">
+                        {t("catalogue.inclus1", lang)}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] font-semibold text-[#FF8A60] tabular-nums shrink-0">
+                      01
+                    </span>
+                  </div>
                 </div>
 
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {[
-                    { Icon: Video, label: t("catalogue.inclus1", lang) },
-                    { Icon: Smartphone, label: t("catalogue.inclus2", lang) },
-                    { Icon: RefreshCw, label: t("catalogue.inclus3", lang) },
-                    { Icon: ShieldCheck, label: t("catalogue.inclus4", lang) },
-                  ].map(({ Icon, label }) => (
-                    <li
-                      key={label}
-                      className="flex items-center gap-3 text-sm font-medium text-slate-800 dark:text-zinc-200"
-                    >
-                      <span className="w-8 h-8 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-[var(--home-orange-light)] flex items-center justify-center shrink-0">
-                        <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                {/* Grille asymétrique 2 + 1 sur mobile et desktop */}
+                <ul className="sm:col-span-7 grid grid-cols-2 gap-px bg-[var(--border-subtle)]">
+                  <li className="bg-[var(--deep-navy)] p-4 sm:p-5 flex flex-col justify-between gap-3 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <Smartphone
+                        className="w-4 h-4 text-[var(--home-orange-light)] shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-zinc-500 tabular-nums">
+                        02
                       </span>
-                      <span className="min-w-0 leading-snug">{label}</span>
-                    </li>
-                  ))}
+                    </div>
+                    <span className="font-sans text-[13px] sm:text-sm font-medium text-ice-white leading-snug break-words">
+                      {t("catalogue.inclus2", lang)}
+                    </span>
+                  </li>
+
+                  <li className="bg-[var(--deep-navy)] p-4 sm:p-5 flex flex-col justify-between gap-3 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <RefreshCw
+                        className="w-4 h-4 text-[var(--home-orange-light)] shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-zinc-500 tabular-nums">
+                        03
+                      </span>
+                    </div>
+                    <span className="font-sans text-[13px] sm:text-sm font-medium text-ice-white leading-snug break-words">
+                      {t("catalogue.inclus3", lang)}
+                    </span>
+                  </li>
+
+                  <li className="col-span-2 bg-[var(--surface-well)]/75 p-4 sm:px-5 sm:py-4 flex items-center justify-between gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <ShieldCheck
+                        className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
+                        strokeWidth={2}
+                        aria-hidden="true"
+                      />
+                      <span className="font-sans text-[13px] sm:text-sm font-semibold text-ice-white leading-snug">
+                        {t("catalogue.inclus4", lang)}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[11px] font-semibold text-[var(--home-orange-light)] tabular-nums shrink-0">
+                      04
+                    </span>
+                  </li>
                 </ul>
               </div>
             </section>
@@ -587,9 +647,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 <span>{t("catalogue.sectionPaiementEyebrow", lang)}</span>
               </div>
 
-              <div className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-                  <div className="space-y-1">
+              <div className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-4 sm:p-6 space-y-4 sm:space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 sm:pb-4 border-b border-[var(--border-subtle)]">
+                  <div className="space-y-1 min-w-0">
                     <h2 className="font-display font-bold text-lg sm:text-xl text-ice-white">
                       {t("paiement.titreSection", lang)}
                     </h2>
@@ -600,8 +660,8 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   <MonCashMark size="sm" className="shrink-0" />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-between gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
+                  <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <PaymentBrandLogo method="moncash" size="md" />
                       <div className="min-w-0 flex-1">
@@ -613,13 +673,13 @@ export default async function CourseDetailPage({ params }: PageProps) {
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0 self-start min-[380px]:self-center">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{t("paiement.statutDisponible", lang)}</span>
                     </span>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[var(--surface-well)]/70 border border-[var(--border-subtle)] flex items-center justify-between gap-3 opacity-85">
+                  <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-well)]/70 border border-[var(--border-subtle)] flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 sm:gap-3 opacity-85">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <PaymentBrandLogo method="natcash" size="md" />
                       <div className="min-w-0 flex-1">
@@ -631,20 +691,20 @@ export default async function CourseDetailPage({ params }: PageProps) {
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap shrink-0">
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap shrink-0 self-start min-[380px]:self-center">
                       <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{t("paiement.statutAvenir", lang)}</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] overflow-hidden">
                   {checkoutSteps.map((step) => (
                     <div
                       key={step.num}
-                      className="p-3.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] space-y-1"
+                      className="p-3 sm:p-4 bg-[var(--surface-well)] flex items-baseline sm:block gap-3 sm:space-y-1"
                     >
-                      <span className="font-mono text-[11px] font-bold text-[var(--home-orange-light)] tabular-nums block">
+                      <span className="font-mono text-[11px] font-bold text-[var(--home-orange-light)] tabular-nums shrink-0 sm:block">
                         {step.num}
                       </span>
                       <p className="font-sans text-xs sm:text-sm font-medium text-ice-white leading-snug">

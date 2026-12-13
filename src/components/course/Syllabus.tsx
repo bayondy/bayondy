@@ -95,15 +95,15 @@ export function Syllabus({
                 type="button"
                 onClick={() => toggleModule(modIdx)}
                 aria-expanded={isOpen}
-                className={`w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-[18px] text-left cursor-pointer min-h-[56px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
+                className={`w-full flex items-center justify-between gap-3 sm:gap-4 px-4 py-3.5 sm:px-6 sm:py-[18px] text-left cursor-pointer min-h-[54px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
                   isOpen
                     ? "bg-[var(--surface-well)]/65"
                     : "hover:bg-[var(--surface-well)]/45"
                 }`}
               >
-                <div className="flex items-baseline gap-3.5 sm:gap-4 min-w-0">
+                <div className="flex items-baseline gap-3 sm:gap-4 min-w-0">
                   <span
-                    className={`w-6 shrink-0 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                    className={`w-5 sm:w-6 shrink-0 font-mono text-xs font-semibold tabular-nums transition-colors ${
                       isOpen
                         ? "text-[var(--home-orange-light)]"
                         : "text-slate-500 dark:text-zinc-500"
@@ -112,7 +112,7 @@ export function Syllabus({
                     {String(modIdx + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0 space-y-0.5">
-                    <span className="font-display font-semibold text-[15.5px] sm:text-[17px] tracking-[-0.01em] text-ice-white block leading-snug break-words">
+                    <span className="font-display font-semibold text-[15px] sm:text-[17px] tracking-[-0.01em] text-ice-white block leading-snug break-words">
                       {mod.title}
                     </span>
                     <span className="font-sans text-xs text-slate-600 dark:text-zinc-400 sm:hidden tabular-nums block">
@@ -121,7 +121,7 @@ export function Syllabus({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3.5 shrink-0">
+                <div className="flex items-center gap-3 sm:gap-3.5 shrink-0">
                   <span className="font-sans text-[13px] font-medium text-slate-600 dark:text-zinc-400 hidden sm:inline tabular-nums whitespace-nowrap">
                     {lessonCount} {lessonsLabel}
                   </span>
@@ -146,8 +146,8 @@ export function Syllabus({
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 sm:px-6 py-1.5 border-t border-[var(--border-faint)] bg-[var(--surface-well)]/35">
-                      <ul className="pl-9 sm:pl-10 divide-y divide-[var(--border-faint)]">
+                    <div className="px-4 sm:px-6 py-1.5 border-t border-[var(--border-faint)] bg-[var(--surface-well)]/35">
+                      <ul className="pl-5 sm:pl-10 divide-y divide-[var(--border-faint)]">
                         {mod.lessons?.map((lesson, lessonIdx) => {
                           const normalizedTitle = (lesson.title || "").trim().toLowerCase();
                           const isPreview =
@@ -158,9 +158,9 @@ export function Syllabus({
                           return (
                             <li
                               key={`mod-${modIdx}-l-${lessonIdx}`}
-                              className="py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4"
+                              className="py-2.5 sm:py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4"
                             >
-                              <div className="flex items-baseline gap-3 min-w-0 flex-1">
+                              <div className="flex items-baseline gap-2.5 sm:gap-3 min-w-0 flex-1">
                                 <span className="w-5 shrink-0 font-mono text-[11px] font-medium text-slate-500 dark:text-zinc-500 tabular-nums">
                                   {String(lessonIdx + 1).padStart(2, "0")}
                                 </span>
@@ -169,12 +169,12 @@ export function Syllabus({
                                   strokeWidth={1.8}
                                   aria-hidden="true"
                                 />
-                                <span className="font-sans text-[14.5px] sm:text-[15px] font-medium text-slate-800 dark:text-zinc-200 leading-relaxed break-words">
+                                <span className="font-sans text-sm sm:text-[15px] font-medium text-slate-800 dark:text-zinc-200 leading-relaxed break-words">
                                   {lesson.title}
                                 </span>
                               </div>
                               {isPreview && (
-                                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[var(--home-orange-light)] shrink-0 whitespace-nowrap pl-8 sm:pl-0">
+                                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[var(--home-orange-light)] shrink-0 whitespace-nowrap pl-7 sm:pl-0">
                                   <PlayCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   <span>{t("lecteur.apercuGratuitBadge", lang)}</span>
                                 </span>
