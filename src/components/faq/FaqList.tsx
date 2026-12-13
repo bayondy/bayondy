@@ -37,9 +37,9 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
               aria-expanded={isOpen}
               aria-controls={panelId}
               onClick={() => setOpenIndex(isOpen ? null : index)}
-              className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer select-none font-display font-semibold text-lg sm:text-xl text-ice-white min-h-[58px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] hover:text-[var(--home-orange-light)] transition-colors"
+              className="w-full py-4 sm:py-6 flex items-center justify-between gap-4 text-left cursor-pointer select-none font-display font-semibold text-base sm:text-xl text-ice-white min-h-[54px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] hover:text-[var(--home-orange-light)] transition-colors"
             >
-              <span className="pr-4">{item.q}</span>
+              <span className="pr-2 sm:pr-4">{item.q}</span>
               <motion.span
                 animate={{ rotate: isOpen ? 45 : 0 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -66,7 +66,7 @@ export function FaqList({ accent = "brand" }: FaqListProps = {}) {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="pb-6 text-base sm:text-[17px] text-slate-600 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
+                  <div className="pb-4 sm:pb-6 text-[14.5px] sm:text-[17px] text-slate-600 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
                     {item.a}
                   </div>
                 </motion.div>

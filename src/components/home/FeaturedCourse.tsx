@@ -69,8 +69,8 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
     const courseHref = localizePath(`/formations/${course.slug}`, lang);
 
     return (
-      <section className="w-full py-16 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+      <section className="w-full py-12 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7 sm:space-y-12">
           <Reveal>
             <SectionHeader
               index="02"
@@ -81,7 +81,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               action={
                 <Link
                   href={localizePath("/formations", lang)}
-                  className="group inline-flex items-center gap-2 text-base font-semibold text-ice-white hover:text-[var(--home-orange-light)] transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md whitespace-nowrap"
+                  className="group inline-flex items-center gap-2 text-[15px] sm:text-base font-semibold text-ice-white hover:text-[var(--home-orange-light)] border-b border-[var(--border-strong)] hover:border-[var(--home-orange)] py-1.5 min-h-[40px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-sm whitespace-nowrap"
                 >
                   <span>{t("une.cta", lang)}</span>
                   <ArrowRight
@@ -95,13 +95,23 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
           </Reveal>
 
           <Reveal delayMs={60}>
-            <div className="group rounded-3xl bg-deep-navy border border-[var(--border-subtle)] dark:border-white/12 shadow-[var(--card-shadow)] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              <div className="lg:col-span-6 flex flex-col gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+              {/* Colonne gauche (5 col.) : Ancre sombre studio + couverture + métriques intégrées */}
+              <div className="group lg:col-span-5 relative overflow-hidden rounded-2xl sm:rounded-3xl surface-contrast border border-black/10 dark:border-white/12 p-3.5 sm:p-5 flex flex-col justify-between gap-4">
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 65% 55% at 88% 14%, rgba(255,91,34,0.16) 0%, transparent 70%)",
+                  }}
+                  aria-hidden="true"
+                />
+
                 <Link
                   href={courseHref}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block rounded-2xl overflow-hidden border border-[var(--border-subtle)] dark:border-white/12 hover:border-[var(--home-orange-vivid)]/55 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] transition-colors bg-[var(--surface-well)]"
+                  className="relative z-10 block rounded-xl sm:rounded-2xl overflow-hidden border border-white/12 hover:border-[#FF5B22]/60 bg-[#0A0D14] transition-colors"
                 >
                   <CoverImage
                     src={course.coverUrl}
@@ -110,73 +120,75 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                         ? `${t("catalogue.couvertureAlt", lang)} ${course.title}`
                         : ""
                     }
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                     imageClassName="object-contain transition-transform duration-500 group-hover:scale-[1.015]"
                     accent="orange"
-                    symbolSize={48}
+                    symbolSize={44}
                   />
                 </Link>
 
-                <div
-                  className={`grid ${
-                    durationText ? "grid-cols-3" : "grid-cols-2"
-                  } divide-x divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/70`}
-                >
-                  <div className="px-4 py-3.5 text-center">
-                    <p className="font-display font-extrabold text-2xl text-ice-white tabular-nums leading-none">
-                      {modulesCount > 0 ? modulesCount : "—"}
-                    </p>
-                    <p className="mt-1.5 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300 truncate">
-                      {modulesCount === 1
-                        ? t("catalogue.moduleSingulier", lang)
-                        : t("catalogue.modules", lang)}
-                    </p>
-                  </div>
-
-                  <div className="px-4 py-3.5 text-center">
-                    <p className="font-display font-extrabold text-2xl text-ice-white tabular-nums leading-none">
-                      {course.lessonsCount > 0 ? course.lessonsCount : "—"}
-                    </p>
-                    <p className="mt-1.5 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300 truncate">
-                      {course.lessonsCount === 1
-                        ? t("catalogue.leconSingulier", lang)
-                        : t("catalogue.lecons", lang)}
-                    </p>
-                  </div>
-
-                  {durationText && (
-                    <div className="px-4 py-3.5 text-center">
-                      <p className="font-display font-extrabold text-2xl text-ice-white tabular-nums leading-none">
-                        {durationText}
+                <div className="relative z-10 space-y-3.5 pt-1">
+                  <div
+                    className={`grid ${
+                      durationText ? "grid-cols-3" : "grid-cols-2"
+                    } divide-x divide-white/10 pt-3 border-t border-white/10`}
+                  >
+                    <div className="px-2 sm:px-3 text-center">
+                      <p className="font-display font-extrabold text-xl sm:text-2xl text-white tabular-nums leading-none">
+                        {modulesCount > 0 ? String(modulesCount).padStart(2, "0") : "—"}
                       </p>
-                      <p className="mt-1.5 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300 truncate">
-                        {t("catalogue.dureeLabel", lang)}
+                      <p className="mt-1 font-mono text-[11px] sm:text-xs font-medium text-zinc-400 truncate">
+                        {modulesCount === 1
+                          ? t("catalogue.moduleSingulier", lang)
+                          : t("catalogue.modules", lang)}
                       </p>
                     </div>
-                  )}
-                </div>
 
-                <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-sans text-slate-600 dark:text-zinc-300 px-1">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
-                    <span>{t("catalogue.inclus1", lang)}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
-                    <span>{t("catalogue.inclus3", lang)}</span>
-                  </span>
+                    <div className="px-2 sm:px-3 text-center">
+                      <p className="font-display font-extrabold text-xl sm:text-2xl text-white tabular-nums leading-none">
+                        {course.lessonsCount > 0
+                          ? String(course.lessonsCount).padStart(2, "0")
+                          : "—"}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] sm:text-xs font-medium text-zinc-400 truncate">
+                        {course.lessonsCount === 1
+                          ? t("catalogue.leconSingulier", lang)
+                          : t("catalogue.lecons", lang)}
+                      </p>
+                    </div>
+
+                    {durationText && (
+                      <div className="px-2 sm:px-3 text-center">
+                        <p className="font-display font-extrabold text-xl sm:text-2xl text-white tabular-nums leading-none">
+                          {durationText}
+                        </p>
+                        <p className="mt-1 font-mono text-[11px] sm:text-xs font-medium text-zinc-400 truncate">
+                          {t("catalogue.dureeLabel", lang)}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="pt-3 border-t border-white/10 text-center font-sans text-xs sm:text-[13px] text-zinc-300 leading-snug">
+                    {t("catalogue.inclus1", lang)}
+                    <span className="mx-2 text-[#FF8457]" aria-hidden="true">
+                      ·
+                    </span>
+                    {t("catalogue.inclus3", lang)}
+                  </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-6 flex flex-col gap-6">
-                <div className="space-y-3">
+              {/* Colonne droite (7 col.) : Détails éditoriaux, programme et action */}
+              <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5 sm:gap-6">
+                <div className="space-y-2.5 sm:space-y-3">
                   {metaParts.length > 0 && (
-                    <p className="font-sans text-sm font-semibold text-[var(--home-orange-light)]">
+                    <p className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-[var(--home-orange-light)]">
                       {metaParts.join(" · ")}
                     </p>
                   )}
 
-                  <h3 className="font-display font-bold text-2xl sm:text-[1.85rem] lg:text-[2rem] text-ice-white tracking-[-0.025em] leading-[1.15] text-balance">
+                  <h3 className="font-display font-extrabold text-[1.45rem] sm:text-[1.95rem] lg:text-[2.1rem] text-ice-white tracking-[-0.025em] leading-[1.12] text-balance">
                     <Link
                       href={courseHref}
                       className="hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
@@ -186,20 +198,20 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   </h3>
 
                   {excerpt && (
-                    <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed line-clamp-3">
+                    <p className="text-[14.5px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed line-clamp-2 sm:line-clamp-3">
                       {excerpt}
                     </p>
                   )}
                 </div>
 
                 {firstLessons.length > 0 && (
-                  <div className="space-y-2.5">
+                  <div className="space-y-2">
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-zinc-400">
+                      <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400">
                         {t("catalogue.programme", lang)}
                       </p>
                       {singleModuleHeader && (
-                        <span className="font-sans text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[220px]">
+                        <span className="font-sans text-xs font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[200px]">
                           {singleModuleHeader}
                         </span>
                       )}
@@ -208,17 +220,17 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                       {firstLessons.map((lesson, idx) => (
                         <div
                           key={`${lesson.title}-${idx}`}
-                          className="py-3 flex items-start gap-3.5 transition-transform duration-150 hover:translate-x-1"
+                          className="py-2.5 sm:py-3 flex items-start gap-3 transition-transform duration-150 hover:translate-x-1"
                         >
-                          <span className="font-display text-sm font-bold tabular-nums text-[var(--home-orange-light)] w-6 shrink-0 pt-0.5">
+                          <span className="font-mono text-xs sm:text-sm font-bold tabular-nums text-[var(--home-orange-light)] w-5 shrink-0 pt-0.5">
                             0{idx + 1}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="font-sans text-[15px] sm:text-base font-semibold text-ice-white leading-snug">
+                            <p className="font-sans text-[14.5px] sm:text-base font-semibold text-ice-white leading-snug">
                               {lesson.title}
                             </p>
                             {hasDistinctModules && lesson.moduleTitle && (
-                              <p className="mt-0.5 font-sans text-xs sm:text-[13px] text-slate-500 dark:text-zinc-400 truncate">
+                              <p className="mt-0.5 font-sans text-xs text-slate-500 dark:text-zinc-400 truncate">
                                 {lesson.moduleTitle}
                               </p>
                             )}
@@ -229,15 +241,15 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 border-t border-[var(--border-subtle)]">
-                  <div className="min-w-0 space-y-1.5">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-1">
+                  <div className="min-w-0 space-y-1">
                     <PriceTag
                       priceUSD={course.priceUSD}
                       priceHTG={course.priceHTG}
                       size="lg"
                       lang={lang}
                     />
-                    <p className="inline-flex items-center gap-2 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300">
+                    <p className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
                       <PaymentBrandLogo method="moncash" size="xs" />
                       <span>
                         {t("paiement.moncashTitre", lang)} · {t("paiement.accesTypeValeur", lang)}
@@ -247,7 +259,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
 
                   <Link
                     href={courseHref}
-                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
+                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
                   >
                     <span>{t("catalogue.gadeFormasyon", lang)}</span>
                     <ArrowRight
@@ -284,8 +296,8 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
   ];
 
   return (
-    <section className="w-full py-16 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
+    <section className="w-full py-12 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7 sm:space-y-12">
         <Reveal>
           <SectionHeader
             index="02"
@@ -296,7 +308,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
         </Reveal>
 
         <Reveal delayMs={60}>
-          <div className="relative overflow-hidden rounded-[28px] surface-contrast border border-black/10 dark:border-white/12 text-white p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="relative overflow-hidden rounded-2xl sm:rounded-[28px] surface-contrast border border-black/10 dark:border-white/12 text-white p-5 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
             <div
               className="pointer-events-none absolute inset-0"
               style={{
@@ -306,19 +318,19 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               aria-hidden="true"
             />
 
-            <div className="relative z-10 lg:col-span-6 space-y-5">
+            <div className="relative z-10 lg:col-span-7 space-y-4 sm:space-y-5">
               <h3 className="font-display font-bold text-2xl sm:text-3xl lg:text-[2.1rem] text-white tracking-tight leading-[1.12] text-balance">
                 {t("une.titre", lang)}
               </h3>
 
-              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans max-w-xl">
+              <p className="text-[15px] sm:text-lg text-zinc-300 leading-relaxed font-sans max-w-xl">
                 {t("une.description", lang)}
               </p>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   href={localizePath("/formations", lang)}
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
                 >
                   <span>{t("une.cta", lang)}</span>
                   <ArrowRight
@@ -330,8 +342,8 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               </div>
             </div>
 
-            <div className="relative z-10 lg:col-span-6 rounded-2xl bg-white/[0.04] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/10 font-mono text-xs sm:text-sm text-zinc-300">
+            <div className="relative z-10 lg:col-span-5 rounded-2xl bg-white/[0.04] border border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] p-4 sm:p-6">
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10 font-mono text-xs sm:text-sm text-zinc-300">
                 <span>{t("hero.apercu.listeTitre", lang)}</span>
                 <span className="text-[#FF8457] font-semibold">1080p HD</span>
               </div>
@@ -340,17 +352,17 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                 {previewLessons.map((lesson) => (
                   <div
                     key={lesson.num}
-                    className="py-4 last:pb-1 flex items-baseline justify-between gap-4 transition-transform duration-150 hover:translate-x-1"
+                    className="py-3.5 last:pb-1 flex items-baseline justify-between gap-3 transition-transform duration-150 hover:translate-x-1"
                   >
-                    <div className="flex items-baseline gap-3.5 min-w-0">
-                      <span className="font-mono text-sm font-semibold tabular-nums text-[#FF8457] shrink-0">
+                    <div className="flex items-baseline gap-3 min-w-0">
+                      <span className="font-mono text-xs sm:text-sm font-semibold tabular-nums text-[#FF8457] shrink-0">
                         {lesson.num}
                       </span>
-                      <p className="font-sans text-base sm:text-[17px] font-medium text-white truncate">
+                      <p className="font-sans text-[14.5px] sm:text-base font-medium text-white truncate">
                         {lesson.title}
                       </p>
                     </div>
-                    <span className="font-mono text-sm text-zinc-300 tabular-nums shrink-0">
+                    <span className="font-mono text-xs sm:text-sm text-zinc-300 tabular-nums shrink-0">
                       {lesson.duration}
                     </span>
                   </div>

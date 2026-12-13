@@ -22,7 +22,7 @@ export function SectionHeader({
   className = "",
 }: SectionHeaderProps) {
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div className={`space-y-3 sm:space-y-4 ${className}`}>
       <div className="flex items-center gap-3 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)]">
         {index && (
           <span className="font-bold tabular-nums shrink-0">{index}</span>
@@ -35,9 +35,9 @@ export function SectionHeader({
       </div>
 
       {align === "split" ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-10 items-end">
           <div className="lg:col-span-7">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-[-0.03em] leading-[1.08] text-balance">
+            <h2 className="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.03em] leading-[1.08] text-balance">
               <span className="text-ice-white">{titlePrimary}</span>
               {titleMuted && (
                 <>
@@ -51,9 +51,9 @@ export function SectionHeader({
           </div>
 
           {(description || action) && (
-            <div className="lg:col-span-5 flex flex-col items-start gap-3.5 lg:pb-1">
+            <div className="lg:col-span-5 flex flex-col items-start gap-3 lg:pb-1">
               {description && (
-                <p className="text-base sm:text-[17px] text-slate-600 dark:text-zinc-300 font-sans leading-relaxed text-pretty">
+                <p className="text-[15px] sm:text-[17px] text-slate-600 dark:text-zinc-300 font-sans leading-relaxed text-pretty">
                   {description}
                 </p>
               )}

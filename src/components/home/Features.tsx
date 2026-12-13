@@ -12,9 +12,9 @@ export function Features({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   return (
     <section
       id="kijan"
-      className="w-full py-16 sm:py-24 bg-[var(--surface-band)] border-t border-[var(--border-subtle)] relative scroll-mt-20 transition-colors duration-200"
+      className="w-full py-12 sm:py-24 bg-[var(--surface-band)] border-t border-[var(--border-subtle)] relative scroll-mt-20 transition-colors duration-200"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7 sm:space-y-12">
         <Reveal>
           <SectionHeader
             index="01"

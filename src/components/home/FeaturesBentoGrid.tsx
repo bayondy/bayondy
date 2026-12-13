@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Languages, Play, Smartphone, Zap } from "lucide-react";
+import { CheckCircle2, Languages, Play, Smartphone } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import {
   computeMilestoneProgressPct,
@@ -25,10 +25,10 @@ export function FeaturesBentoGrid() {
   const sampleClock = formatStreamClock(765);
 
   return (
-    <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
+    <RevealStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-5">
       {/* 01 — Carte maîtresse contrastée : Leçons en créole */}
       <RevealItem className="md:col-span-2 lg:col-span-7">
-        <article className="group relative h-full overflow-hidden rounded-3xl surface-contrast border border-black/10 dark:border-white/12 p-7 sm:p-8 flex flex-col justify-between gap-7">
+        <article className="group relative h-full overflow-hidden rounded-2xl sm:rounded-3xl surface-contrast border border-black/10 dark:border-white/12 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-7">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -49,17 +49,16 @@ export function FeaturesBentoGrid() {
             />
           </div>
 
-          <div className="relative z-10 space-y-2.5 max-w-xl">
-            <h3 className="font-display font-bold text-2xl sm:text-[1.75rem] text-white tracking-[-0.025em] leading-[1.15]">
+          <div className="relative z-10 space-y-2 max-w-xl">
+            <h3 className="font-display font-bold text-xl sm:text-[1.75rem] text-white tracking-[-0.025em] leading-[1.15]">
               {t("fonctionnalites.creole.titre")}
             </h3>
-            <p className="text-[15px] sm:text-base text-zinc-300 font-sans leading-relaxed">
+            <p className="text-[14.5px] sm:text-base text-zinc-300 font-sans leading-relaxed">
               {t("fonctionnalites.creole.description")}
             </p>
           </div>
 
-          {/* Aperçu studio minimaliste séparé par une ligne fine */}
-          <div className="relative z-10 pt-5 border-t border-white/10 space-y-3">
+          <div className="relative z-10 pt-4 sm:pt-5 border-t border-white/10 space-y-2.5 sm:space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
@@ -90,9 +89,9 @@ export function FeaturesBentoGrid() {
         </article>
       </RevealItem>
 
-      {/* 02 — Pensé pour mobile */}
+      {/* 02 — Pensé pour mobile (rythme asymétrique sur mobile) */}
       <RevealItem className="md:col-span-1 lg:col-span-5">
-        <article className="group h-full rounded-3xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-all duration-200">
+        <article className="group h-full rounded-2xl sm:rounded-3xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-5 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 transition-all duration-200">
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
               02 · {t("bento.badgeMobile")}
@@ -104,17 +103,16 @@ export function FeaturesBentoGrid() {
             />
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             <h3 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-[-0.02em] leading-snug">
               {t("fonctionnalites.mobile.titre")}
             </h3>
-            <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
+            <p className="text-[14.5px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
               {t("fonctionnalites.mobile.description")}
             </p>
           </div>
 
-          {/* Indicateur de flux adaptatif */}
-          <div className="pt-4 border-t border-[var(--border-subtle)] flex items-end justify-between gap-4">
+          <div className="pt-3.5 sm:pt-4 border-t border-[var(--border-subtle)] flex items-end justify-between gap-4">
             <div className="font-mono text-xs font-medium text-slate-500 dark:text-zinc-400 tabular-nums flex items-center gap-2">
               <span>360p</span>
               <span aria-hidden="true">·</span>
@@ -125,10 +123,7 @@ export function FeaturesBentoGrid() {
               </span>
             </div>
 
-            <div
-              className="flex items-end gap-1 shrink-0"
-              aria-hidden="true"
-            >
+            <div className="flex items-end gap-1 shrink-0" aria-hidden="true">
               <span className="w-1.5 h-2 rounded-full bg-[var(--home-orange)]" />
               <span className="w-1.5 h-3 rounded-full bg-[var(--home-orange)]" />
               <span className="w-1.5 h-4 rounded-full bg-[var(--home-orange)]" />
@@ -138,9 +133,9 @@ export function FeaturesBentoGrid() {
         </article>
       </RevealItem>
 
-      {/* 03 — Paiement local simple */}
+      {/* 03 — Paiement local simple (surface distincte + rails MonCash/NatCash) */}
       <RevealItem className="md:col-span-1 lg:col-span-5">
-        <article className="group h-full rounded-3xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-7 sm:p-8 flex flex-col justify-between gap-6 transition-all duration-200">
+        <article className="group h-full rounded-2xl sm:rounded-3xl bg-[var(--surface-well)]/80 dark:bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-5 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 transition-all duration-200">
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
               03 · {t("bento.badgePaiement")}
@@ -150,16 +145,15 @@ export function FeaturesBentoGrid() {
             </span>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             <h3 className="font-display font-bold text-xl sm:text-2xl text-ice-white tracking-[-0.02em] leading-snug">
               {t("fonctionnalites.paiement.titre")}
             </h3>
-            <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
+            <p className="text-[14.5px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
               {t("fonctionnalites.paiement.description")}
             </p>
           </div>
 
-          {/* Lignes de paiement locales (sans boîtes imbriquées) */}
           <div className="pt-2 border-t border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)]">
             <div className="py-2.5 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold text-ice-white">
@@ -185,9 +179,9 @@ export function FeaturesBentoGrid() {
         </article>
       </RevealItem>
 
-      {/* 04 — Accès automatique & progression mémorisée */}
+      {/* 04 — Accès automatique : split horizontal même sur téléphone */}
       <RevealItem className="md:col-span-2 lg:col-span-7">
-        <article className="group relative h-full overflow-hidden rounded-3xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-7 sm:p-8 transition-all duration-200">
+        <article className="group relative h-full overflow-hidden rounded-2xl sm:rounded-3xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-5 sm:p-8 transition-all duration-200">
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -197,29 +191,22 @@ export function FeaturesBentoGrid() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 h-full grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-center">
-            <div className="sm:col-span-7 h-full flex flex-col justify-between gap-5">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
-                  04 · {t("bento.badgeAcces")}
-                </span>
-                <Zap
-                  className="w-4 h-4 text-[var(--home-orange-light)] sm:hidden shrink-0"
-                  strokeWidth={2}
-                  aria-hidden="true"
-                />
-              </div>
+          <div className="relative z-10 h-full grid grid-cols-[1fr_auto] sm:grid-cols-12 gap-4 sm:gap-8 items-center">
+            <div className="sm:col-span-7 h-full flex flex-col justify-between gap-3.5 sm:gap-5 min-w-0">
+              <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
+                04 · {t("bento.badgeAcces")}
+              </span>
 
-              <div className="space-y-2.5">
-                <h3 className="font-display font-bold text-2xl sm:text-[1.65rem] text-ice-white tracking-[-0.02em] leading-snug">
+              <div className="space-y-2">
+                <h3 className="font-display font-bold text-xl sm:text-[1.65rem] text-ice-white tracking-[-0.02em] leading-snug">
                   {t("fonctionnalites.acces.titre")}
                 </h3>
-                <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
+                <p className="text-[14.5px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed">
                   {t("fonctionnalites.acces.description")}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1.5 font-sans text-sm font-medium text-slate-700 dark:text-zinc-300">
+              <div className="pt-3 sm:pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-xs sm:text-sm font-medium text-slate-700 dark:text-zinc-300">
                 <span>{t("fonctionnalites.progression.titre")}</span>
                 <span
                   className="text-slate-300 dark:text-zinc-600"
@@ -231,11 +218,11 @@ export function FeaturesBentoGrid() {
               </div>
             </div>
 
-            <div className="sm:col-span-5 flex sm:flex-col items-center justify-between sm:justify-center gap-4 pt-4 sm:pt-0 border-t sm:border-t-0 sm:border-l border-[var(--border-subtle)] sm:pl-6">
-              <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
+            <div className="sm:col-span-5 flex flex-col items-center justify-center gap-2.5 sm:gap-3.5 pl-3.5 sm:pl-6 border-l border-[var(--border-subtle)] shrink-0">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
                 <svg
                   viewBox="0 0 96 96"
-                  className="w-24 h-24 -rotate-90"
+                  className="w-20 h-20 sm:w-24 sm:h-24 -rotate-90"
                   aria-hidden="true"
                 >
                   <circle
@@ -258,12 +245,12 @@ export function FeaturesBentoGrid() {
                     style={{ strokeDashoffset: fullArcOffset }}
                   />
                 </svg>
-                <span className="absolute font-display font-extrabold text-xl text-ice-white tabular-nums tracking-tight">
+                <span className="absolute font-display font-extrabold text-lg sm:text-xl text-ice-white tabular-nums tracking-tight">
                   {t("bento.progressionCent")}
                 </span>
               </div>
 
-              <p className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-400 sm:text-center leading-snug max-w-[16ch]">
+              <p className="font-mono text-[11px] sm:text-xs font-medium text-slate-600 dark:text-zinc-400 text-center leading-snug max-w-[13ch] sm:max-w-[16ch]">
                 {t("hero.studio.accesDebloque")}
               </p>
             </div>

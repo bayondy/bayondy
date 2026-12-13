@@ -96,8 +96,8 @@ export function HeroPreview() {
         </div>
       </div>
 
-      {/* Pied de carte sobre : description + sélecteur pilule */}
-      <div className="p-4 sm:p-5 pt-2.5 space-y-4 border-t border-white/10 bg-[#111520]">
+      {/* Pied de carte sobre : description + sélecteur */}
+      <div className="p-3.5 sm:p-5 pt-2.5 space-y-3 sm:space-y-4 border-t border-white/10 bg-[#111520]">
         <AnimatePresence mode="wait">
           <motion.p
             key={activeStage.id}
@@ -105,7 +105,7 @@ export function HeroPreview() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="text-sm text-zinc-300 font-sans leading-relaxed line-clamp-2 min-h-[42px]"
+            className="text-[13px] sm:text-sm text-zinc-300 font-sans leading-relaxed line-clamp-2 min-h-[38px] sm:min-h-[42px]"
           >
             {activeStage.pillarDesc}
           </motion.p>
@@ -124,14 +124,14 @@ export function HeroPreview() {
                 type="button"
                 onClick={() => setActiveIdx(idx)}
                 aria-pressed={isActive}
-                className={`min-h-[40px] px-2.5 py-1.5 rounded-full font-sans text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+                className={`min-h-[38px] sm:min-h-[40px] px-1.5 sm:px-2.5 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
                   isActive
                     ? "bg-white text-[#0B0D12] font-semibold shadow-xs"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
                 <span
-                  className={`font-mono text-xs tabular-nums shrink-0 ${
+                  className={`font-mono text-[11px] sm:text-xs tabular-nums shrink-0 ${
                     isActive ? "text-[#C93004] font-bold" : "text-zinc-400"
                   }`}
                 >
