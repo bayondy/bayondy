@@ -95,13 +95,13 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
           </Reveal>
 
           <Reveal delayMs={60}>
-            <div className="group rounded-3xl surface-glass border border-[var(--border-subtle)] dark:border-white/12 shadow-[var(--card-shadow)] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+            <div className="group rounded-3xl bg-deep-navy border border-[var(--border-subtle)] dark:border-white/12 shadow-[var(--card-shadow)] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div className="lg:col-span-6 flex flex-col gap-4">
                 <Link
                   href={courseHref}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block rounded-2xl overflow-hidden border border-[var(--border-subtle)] dark:border-white/12 hover:border-[var(--home-orange-vivid)]/55 shadow-[0_14px_34px_-16px_rgba(0,0,0,0.65)] transition-colors bg-[var(--surface-well)]"
+                  className="block rounded-2xl overflow-hidden border border-[var(--border-subtle)] dark:border-white/12 hover:border-[var(--home-orange-vivid)]/55 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] transition-colors bg-[var(--surface-well)]"
                 >
                   <CoverImage
                     src={course.coverUrl}
@@ -117,63 +117,66 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   />
                 </Link>
 
-                <div className="grid grid-cols-3 divide-x divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/75">
-                  <div className="px-3 py-3.5 text-center">
-                    <p className="font-display font-bold text-xl sm:text-2xl text-ice-white tabular-nums leading-none">
+                <div
+                  className={`grid ${
+                    durationText ? "grid-cols-3" : "grid-cols-2"
+                  } divide-x divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/70`}
+                >
+                  <div className="px-4 py-3.5 text-center">
+                    <p className="font-display font-extrabold text-2xl text-ice-white tabular-nums leading-none">
                       {modulesCount > 0 ? modulesCount : "—"}
                     </p>
-                    <p className="mt-1.5 font-mono text-xs sm:text-sm text-slate-600 dark:text-zinc-300 truncate">
+                    <p className="mt-1.5 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300 truncate">
                       {modulesCount === 1
                         ? t("catalogue.moduleSingulier", lang)
                         : t("catalogue.modules", lang)}
                     </p>
                   </div>
 
-                  <div className="px-3 py-3.5 text-center">
-                    <p className="font-display font-bold text-xl sm:text-2xl text-ice-white tabular-nums leading-none">
+                  <div className="px-4 py-3.5 text-center">
+                    <p className="font-display font-extrabold text-2xl text-ice-white tabular-nums leading-none">
                       {course.lessonsCount > 0 ? course.lessonsCount : "—"}
                     </p>
-                    <p className="mt-1.5 font-mono text-xs sm:text-sm text-slate-600 dark:text-zinc-300 truncate">
+                    <p className="mt-1.5 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300 truncate">
                       {course.lessonsCount === 1
                         ? t("catalogue.leconSingulier", lang)
                         : t("catalogue.lecons", lang)}
                     </p>
                   </div>
 
-                  <div className="px-3 py-3.5 text-center">
-                    {durationText ? (
-                      <>
-                        <p className="font-display font-bold text-xl sm:text-2xl text-ice-white tabular-nums leading-none">
-                          {durationText}
-                        </p>
-                        <p className="mt-1.5 font-mono text-xs sm:text-sm text-slate-600 dark:text-zinc-300 truncate">
-                          {t("catalogue.dureeLabel", lang)}
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <p className="inline-flex items-center justify-center gap-1.5 font-display font-bold text-base sm:text-lg text-ice-white leading-none">
-                          <PaymentBrandLogo method="moncash" size="xs" />
-                          <span>{t("paiement.moncashTitre", lang)}</span>
-                        </p>
-                        <p className="mt-1.5 font-mono text-xs sm:text-sm text-slate-600 dark:text-zinc-300 truncate">
-                          {t("paiement.accesTypeValeur", lang)}
-                        </p>
-                      </>
-                    )}
-                  </div>
+                  {durationText && (
+                    <div className="px-4 py-3.5 text-center">
+                      <p className="font-display font-extrabold text-2xl text-ice-white tabular-nums leading-none">
+                        {durationText}
+                      </p>
+                      <p className="mt-1.5 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300 truncate">
+                        {t("catalogue.dureeLabel", lang)}
+                      </p>
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-sans text-slate-600 dark:text-zinc-300 px-1">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
+                    <span>{t("catalogue.inclus1", lang)}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
+                    <span>{t("catalogue.inclus3", lang)}</span>
+                  </span>
                 </div>
               </div>
 
-              <div className="lg:col-span-6 flex flex-col justify-between gap-6">
-                <div className="space-y-3.5">
+              <div className="lg:col-span-6 flex flex-col gap-6">
+                <div className="space-y-3">
                   {metaParts.length > 0 && (
-                    <p className="font-mono text-sm text-[var(--home-orange-light)] font-medium tabular-nums">
+                    <p className="font-sans text-sm font-semibold text-[var(--home-orange-light)]">
                       {metaParts.join(" · ")}
                     </p>
                   )}
 
-                  <h3 className="font-display font-bold text-2xl sm:text-[2rem] text-ice-white tracking-tight leading-[1.12] text-balance">
+                  <h3 className="font-display font-bold text-2xl sm:text-[1.85rem] lg:text-[2rem] text-ice-white tracking-[-0.025em] leading-[1.15] text-balance">
                     <Link
                       href={courseHref}
                       className="hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
@@ -183,7 +186,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   </h3>
 
                   {excerpt && (
-                    <p className="text-base sm:text-[17px] text-slate-700 dark:text-zinc-300 font-sans leading-relaxed max-w-2xl">
+                    <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed line-clamp-3">
                       {excerpt}
                     </p>
                   )}
@@ -192,11 +195,11 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                 {firstLessons.length > 0 && (
                   <div className="space-y-2.5">
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300">
+                      <p className="font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.1em] text-slate-500 dark:text-zinc-400">
                         {t("catalogue.programme", lang)}
                       </p>
                       {singleModuleHeader && (
-                        <span className="font-mono text-xs sm:text-sm text-slate-500 dark:text-zinc-400 truncate max-w-[200px]">
+                        <span className="font-sans text-xs sm:text-sm font-medium text-slate-500 dark:text-zinc-400 truncate max-w-[220px]">
                           {singleModuleHeader}
                         </span>
                       )}
@@ -205,21 +208,21 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                       {firstLessons.map((lesson, idx) => (
                         <div
                           key={`${lesson.title}-${idx}`}
-                          className="group/row py-3.5 flex items-baseline justify-between gap-4 transition-transform duration-150 hover:translate-x-1"
+                          className="py-3 flex items-start gap-3.5 transition-transform duration-150 hover:translate-x-1"
                         >
-                          <div className="flex items-baseline gap-3.5 min-w-0">
-                            <span className="font-mono text-sm font-semibold tabular-nums text-[var(--home-orange-light)] shrink-0">
-                              0{idx + 1}
-                            </span>
-                            <p className="font-sans text-base font-medium text-ice-white truncate">
+                          <span className="font-display text-sm font-bold tabular-nums text-[var(--home-orange-light)] w-6 shrink-0 pt-0.5">
+                            0{idx + 1}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-sans text-[15px] sm:text-base font-semibold text-ice-white leading-snug">
                               {lesson.title}
                             </p>
+                            {hasDistinctModules && lesson.moduleTitle && (
+                              <p className="mt-0.5 font-sans text-xs sm:text-[13px] text-slate-500 dark:text-zinc-400 truncate">
+                                {lesson.moduleTitle}
+                              </p>
+                            )}
                           </div>
-                          {hasDistinctModules && lesson.moduleTitle && (
-                            <span className="font-mono text-xs sm:text-sm text-slate-600 dark:text-zinc-400 truncate shrink-0 max-w-[180px]">
-                              {lesson.moduleTitle}
-                            </span>
-                          )}
                         </div>
                       ))}
                     </div>
@@ -234,7 +237,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                       size="lg"
                       lang={lang}
                     />
-                    <p className="inline-flex items-center gap-2 font-sans text-sm text-slate-600 dark:text-zinc-300">
+                    <p className="inline-flex items-center gap-2 font-sans text-sm font-medium text-slate-600 dark:text-zinc-300">
                       <PaymentBrandLogo method="moncash" size="xs" />
                       <span>
                         {t("paiement.moncashTitre", lang)} · {t("paiement.accesTypeValeur", lang)}

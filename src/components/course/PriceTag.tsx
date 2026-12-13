@@ -28,7 +28,7 @@ export function PriceTag({
   if (!hasPrice) {
     return (
       <span
-        className={`inline-flex items-center font-mono font-medium rounded-lg border text-brand-light bg-[var(--surface-active)] border-[var(--home-orange-vivid)]/40 ${
+        className={`inline-flex items-center font-sans font-semibold rounded-lg border text-brand-light bg-[var(--surface-active)] border-[var(--home-orange-vivid)]/40 ${
           size === "lg" ? "text-sm sm:text-base px-3.5 py-1.5" : "text-xs px-2.5 py-1"
         } ${className}`}
       >
@@ -46,8 +46,8 @@ export function PriceTag({
     <div className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums ${className}`}>
       {formattedHTG && (
         <span
-          className={`font-display font-bold tracking-tight text-ice-white leading-none ${
-            size === "lg" ? "text-2xl sm:text-[30px]" : "text-lg sm:text-xl"
+          className={`font-display font-extrabold tracking-[-0.025em] text-ice-white leading-none ${
+            size === "lg" ? "text-2xl sm:text-[1.85rem]" : "text-lg sm:text-xl"
           }`}
         >
           {formattedHTG}
@@ -55,8 +55,8 @@ export function PriceTag({
       )}
       {formattedUSD && (
         <span
-          className={`font-mono text-slate-600 dark:text-zinc-300 ${
-            size === "lg" ? "text-sm sm:text-base" : "text-sm"
+          className={`font-sans font-medium text-slate-500 dark:text-zinc-400 ${
+            size === "lg" ? "text-[15px] sm:text-base" : "text-sm"
           }`}
         >
           {formattedHTG ? `≈ ${roundedUSD ?? formattedUSD}` : formattedUSD}
