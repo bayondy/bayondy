@@ -219,10 +219,10 @@ export default async function AProposPage({ params }: PageProps) {
       <Navbar />
 
       <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">
-        {/* Hero éditorial & Fiche Studio */}
-        <section className="relative w-full pt-8 pb-14 sm:pt-14 sm:pb-20 overflow-hidden bg-transparent transition-colors duration-200">
+        {/* Hero éditorial & Portrait Studio */}
+        <section className="relative w-full pt-8 pb-12 sm:pt-12 sm:pb-16 overflow-hidden bg-transparent transition-colors duration-200">
           <div
-            className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-0 dark:opacity-85"
+            className="absolute inset-x-0 top-0 h-[440px] pointer-events-none opacity-0 dark:opacity-85"
             style={{
               background:
                 "radial-gradient(ellipse 65% 55% at 50% 0%, var(--brand-glow) 0%, var(--brand-glow-soft) 48%, transparent 78%)",
@@ -233,7 +233,7 @@ export default async function AProposPage({ params }: PageProps) {
           <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               {/* Colonne éditoriale gauche */}
-              <div className="lg:col-span-7 flex flex-col justify-between gap-7 sm:gap-8">
+              <div className="lg:col-span-7 flex flex-col justify-center gap-6 sm:gap-7 py-1 lg:py-4">
                 <div className="space-y-5">
                   <div className="animate-hero-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)]">
                     <span>{t("apropos.heroSurTitre", lang)}</span>
@@ -259,7 +259,7 @@ export default async function AProposPage({ params }: PageProps) {
                     </span>
                   </h1>
 
-                  <div className="animate-hero-2 space-y-3 max-w-2xl font-sans text-[15px] sm:text-[17px] text-slate-700 dark:text-zinc-300 leading-relaxed">
+                  <div className="animate-hero-2 space-y-3 max-w-xl font-sans text-[15px] sm:text-[17px] text-slate-700 dark:text-zinc-300 leading-relaxed">
                     <p>{t("apropos.heroDesc", lang)}</p>
                     <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400">
                       {t("apropos.bioSecondaire", lang)}
@@ -267,7 +267,7 @@ export default async function AProposPage({ params }: PageProps) {
                   </div>
                 </div>
 
-                {/* Actions + métadonnées factuelles */}
+                {/* Actions principales immédiatement accessibles */}
                 <div className="animate-hero-3 space-y-5">
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
@@ -303,142 +303,137 @@ export default async function AProposPage({ params }: PageProps) {
                     </a>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-slate-600 dark:text-zinc-400">
-                    <span>{t("apropos.titreNom", lang)}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{t("apropos.carteRoleValeur", lang)}</span>
+                  <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-slate-600 dark:text-zinc-400">
+                      <span className="text-ice-white font-semibold">
+                        {t("apropos.titreNom", lang)}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{t("apropos.carteBaseValeur", lang)}</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      {cardProfiles.map((profile) => (
+                        <a
+                          key={profile.label}
+                          href={profile.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/link inline-flex items-center gap-1 text-xs font-medium text-slate-700 dark:text-zinc-300 hover:text-[var(--home-orange-light)] transition-colors whitespace-nowrap shrink-0 min-h-[40px] px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded"
+                        >
+                          <span>{profile.label}</span>
+                          <ArrowUpRight
+                            className="w-3 h-3 text-[var(--home-orange-light)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Colonne droite : Fiche Studio Contraste Obsidienne */}
+              {/* Colonne droite : Portrait Studio Pleine Hauteur */}
               <div className="lg:col-span-5 animate-hero-4">
-                <div className="h-full rounded-2xl surface-contrast border border-white/10 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                <figure className="group relative w-full max-w-md mx-auto lg:max-w-none aspect-[3/4] lg:aspect-auto lg:h-full lg:min-h-[520px] rounded-2xl overflow-hidden surface-contrast border border-white/15 shadow-[var(--contrast-shadow)]">
+                  <Image
+                    src={BAYONDY_PHOTO_PATH}
+                    alt={t("apropos.titreNom", lang)}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 460px"
+                    className="object-cover object-[50%_12%] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+
+                  {/* Halo studio subtil en coin sans masquer le visage */}
                   <div
-                    className="absolute -top-20 -right-20 w-64 h-64 rounded-full pointer-events-none opacity-55"
+                    className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(255, 91, 34, 0.22) 0%, transparent 68%)",
+                        "radial-gradient(circle at 88% 12%, rgba(255, 91, 34, 0.16) 0%, transparent 45%)",
                     }}
                     aria-hidden="true"
                   />
 
-                  <div className="relative z-10">
-                    <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] rounded-xl overflow-hidden border border-white/10 bg-[#040A17] mb-5">
-                      <Image
-                        src={BAYONDY_PHOTO_PATH}
-                        alt={t("apropos.titreNom", lang)}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                        className="object-cover object-[50%_14%]"
-                      />
-                      <div
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B0D12]/80 to-transparent"
-                        aria-hidden="true"
-                      />
+                  {/* Scrim de lisibilité mesuré pour la légende inférieure */}
+                  <div
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#07090E]/95 via-[#07090E]/60 to-transparent"
+                    aria-hidden="true"
+                  />
+
+                  <figcaption className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 lg:p-7 flex items-end justify-between gap-4">
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF885C]">
+                        {t("apropos.carteLabel", lang)} · {t("apropos.carteBaseValeur", lang)}
+                      </p>
+                      <p className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight mt-1 leading-tight truncate">
+                        {t("apropos.titreNom", lang)}
+                      </p>
+                      <p className="font-sans text-xs sm:text-sm text-zinc-200 mt-1.5 leading-snug max-w-xs">
+                        {t("apropos.carteRoleValeur", lang)}
+                      </p>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10">
-                      <div className="min-w-0">
-                        <p className="font-display font-bold text-base sm:text-lg text-white truncate leading-tight">
-                          {t("apropos.titreNom", lang)}
-                        </p>
-                        <p className="font-sans text-xs text-zinc-300 truncate mt-0.5">
-                          {t("apropos.carteLabel", lang)} ·{" "}
-                          {t("apropos.carteBaseValeur", lang)}
-                        </p>
-                      </div>
+                    <a
+                      href={PORTFOLIO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1 min-h-[44px] min-w-[44px] px-2.5 rounded-xl bg-white/10 hover:bg-[#FF5B22] text-white hover:text-[#07080A] border border-white/15 backdrop-blur-md transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                      aria-label={t("apropos.ctaPortfolio", lang)}
+                      title={t("apropos.profilPortfolioUrl", lang)}
+                    >
+                      <Globe className="w-4 h-4" aria-hidden="true" />
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
 
-                      <a
-                        href={PORTFOLIO_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1 text-[#FF885C] hover:text-white transition-colors shrink-0 min-h-[44px] min-w-[44px] px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] rounded"
-                        aria-label={t("apropos.ctaPortfolio", lang)}
-                        title={t("apropos.profilPortfolioUrl", lang)}
-                      >
-                        <Globe className="w-4 h-4" aria-hidden="true" />
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-white/10">
-                      <div className="min-w-0">
-                        <p className="font-sans text-[11px] font-medium text-zinc-400">
-                          {t("apropos.carteRoleLabel", lang)}
-                        </p>
-                        <p className="font-sans text-[13px] font-medium text-white mt-1 leading-snug">
-                          {t("apropos.carteRoleValeur", lang)}
-                        </p>
-                      </div>
-                      <div className="min-w-0 sm:border-l sm:border-white/10 sm:pl-4">
-                        <p className="font-sans text-[11px] font-medium text-zinc-400">
-                          {t("apropos.carteFocusLabel", lang)}
-                        </p>
-                        <p className="font-sans text-[13px] font-medium text-white mt-1 leading-snug">
-                          {t("apropos.carteFocusValeur", lang)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="py-4 border-b border-white/10">
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="font-sans text-[11px] font-medium text-zinc-400">
-                          {t("apropos.stackTitre", lang)}
-                        </span>
-                        <span className="font-mono text-[11px] text-[#FF885C] tabular-nums">
-                          09
-                        </span>
-                      </div>
-
-                      <ul className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2">
-                        {coreTechs.map((tech, idx) => (
-                          <li key={tech} className="flex items-center gap-1.5 min-w-0">
-                            <span className="font-mono text-[10px] text-[#FF885C] tabular-nums shrink-0">
-                              0{idx + 1}
-                            </span>
-                            <span className="font-sans text-[13px] font-medium text-zinc-100 truncate">
-                              {tech}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-sans text-[11px] font-medium text-zinc-400">
-                        {t("apropos.cartePresenceLabel", lang)}
-                      </span>
-                      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1">
-                        {cardProfiles.map((profile) => (
-                          <a
-                            key={profile.label}
-                            href={profile.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/link inline-flex items-center gap-1 text-xs font-medium text-zinc-200 hover:text-[#FF885C] transition-colors whitespace-nowrap shrink-0 min-h-[44px] px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] rounded"
-                          >
-                            <span>{profile.label}</span>
-                            <ArrowUpRight
-                              className="w-3 h-3 text-[#FF885C] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform"
-                              aria-hidden="true"
-                            />
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                    <span className="font-display text-xs font-semibold tracking-wider text-zinc-300">
-                      {SITE_NAME}
-                    </span>
-                    <span className="font-serif italic text-sm text-[#FF885C]">
-                      {t("accueil.slogan", lang)}
-                    </span>
-                  </div>
+            {/* Barre Studio & Compétences pleine largeur sous le split Hero */}
+            <div className="animate-hero-4 mt-10 sm:mt-12 pt-7 border-t border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                <div className="min-w-0">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400">
+                    {t("apropos.carteRoleLabel", lang)}
+                  </p>
+                  <p className="font-sans text-sm font-medium text-ice-white mt-1.5 leading-snug">
+                    {t("apropos.carteRoleValeur", lang)}
+                  </p>
                 </div>
+
+                <div className="min-w-0 sm:border-l sm:border-[var(--border-subtle)] sm:pl-6">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400">
+                    {t("apropos.carteFocusLabel", lang)}
+                  </p>
+                  <p className="font-sans text-sm font-medium text-ice-white mt-1.5 leading-snug">
+                    {t("apropos.carteFocusValeur", lang)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-400">
+                    {t("apropos.stackTitre", lang)}
+                  </span>
+                  <span className="font-mono text-[11px] font-semibold text-[var(--home-orange-light)] tabular-nums">
+                    09
+                  </span>
+                </div>
+
+                <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 xl:grid-cols-5 gap-x-4 gap-y-2">
+                  {coreTechs.map((tech, idx) => (
+                    <li key={tech} className="flex items-center gap-1.5 min-w-0">
+                      <span className="font-mono text-[10px] text-[var(--home-orange-light)] tabular-nums shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span className="font-sans text-[13px] font-medium text-ice-white truncate">
+                        {tech}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
