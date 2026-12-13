@@ -51,9 +51,10 @@ export function HeroPreview() {
   return (
     <div
       data-testid="hero-studio-showcase"
-      className="group animate-hero-4 rounded-2xl bg-white/[0.04] border border-white/12 p-3 sm:p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] space-y-3"
+      className="group animate-hero-4 rounded-2xl bg-[#111520] border border-white/12 overflow-hidden shadow-[0_24px_54px_-22px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
-      <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#0A0D14] ring-1 ring-inset ring-white/10">
+      {/* Visuel studio pleine largeur */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0D14]">
         <Image
           src={heroStudioImage}
           alt={t("seo.ogAlt")}
@@ -64,7 +65,7 @@ export function HeroPreview() {
         />
 
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#07090E] via-[#07090E]/72 via-45% to-[#07090E]/15 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-t from-[#111520] via-[#090B10]/55 via-42% to-transparent pointer-events-none"
           aria-hidden="true"
         />
 
@@ -72,11 +73,11 @@ export function HeroPreview() {
           <AnimatePresence mode="wait">
             <motion.div
               key={activeStage.id}
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-1.5"
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="space-y-1"
             >
               <div className="flex items-center justify-between gap-3 font-mono text-xs sm:text-[13px] font-semibold">
                 <span className="text-[#FF8457] tabular-nums">
@@ -90,45 +91,57 @@ export function HeroPreview() {
               <p className="font-display font-bold text-lg sm:text-xl text-white leading-snug">
                 {activeStage.lessonTitle}
               </p>
-
-              <p className="text-sm text-zinc-200/95 font-sans leading-relaxed line-clamp-2">
-                {activeStage.pillarDesc}
-              </p>
             </motion.div>
           </AnimatePresence>
         </div>
       </div>
 
-      <div
-        role="group"
-        aria-label={t("hero.studio.etiquette")}
-        className="grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-black/35 border border-white/10"
-      >
-        {stages.map((stage, idx) => {
-          const isActive = idx === activeIdx;
-          return (
-            <button
-              key={stage.id}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              aria-pressed={isActive}
-              className={`min-h-[42px] px-2.5 py-2 rounded-lg font-sans text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
-                isActive
-                  ? "bg-white text-[#0B0D12] font-semibold shadow-xs"
-                  : "text-zinc-300 hover:text-white hover:bg-white/[0.06]"
-              }`}
-            >
-              <span
-                className={`font-mono text-xs tabular-nums shrink-0 ${
-                  isActive ? "text-[#C93004] font-bold" : "text-zinc-400"
+      {/* Pied de carte sobre : description + sélecteur pilule */}
+      <div className="p-4 sm:p-5 pt-2.5 space-y-4 border-t border-white/10 bg-[#111520]">
+        <AnimatePresence mode="wait">
+          <motion.p
+            key={activeStage.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="text-sm text-zinc-300 font-sans leading-relaxed line-clamp-2 min-h-[42px]"
+          >
+            {activeStage.pillarDesc}
+          </motion.p>
+        </AnimatePresence>
+
+        <div
+          role="group"
+          aria-label={t("hero.studio.etiquette")}
+          className="grid grid-cols-3 gap-1 p-1 rounded-full bg-white/[0.05] border border-white/10"
+        >
+          {stages.map((stage, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                aria-pressed={isActive}
+                className={`min-h-[40px] px-2.5 py-1.5 rounded-full font-sans text-sm font-medium inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+                  isActive
+                    ? "bg-white text-[#0B0D12] font-semibold shadow-xs"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.06]"
                 }`}
               >
-                {stage.num}
-              </span>
-              <span className="truncate">{stage.pillarTitle}</span>
-            </button>
-          );
-        })}
+                <span
+                  className={`font-mono text-xs tabular-nums shrink-0 ${
+                    isActive ? "text-[#C93004] font-bold" : "text-zinc-400"
+                  }`}
+                >
+                  {stage.num}
+                </span>
+                <span className="truncate">{stage.pillarTitle}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
