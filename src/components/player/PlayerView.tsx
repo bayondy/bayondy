@@ -20,7 +20,6 @@ import { Footer } from "@/components/layout/Footer";
 import { VideoPlayer } from "@/components/player/VideoPlayer";
 import { LessonList } from "@/components/player/LessonList";
 import { LessonComments } from "@/components/player/LessonComments";
-import { ProgressBar } from "@/components/player/ProgressBar";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
 import { formatDuration } from "@/lib/courses/format";
 import { hasCourseAccess } from "@/lib/learning/access";
@@ -406,9 +405,12 @@ export function PlayerView({ slug }: PlayerViewProps) {
                 <div className="aspect-video w-full rounded-2xl bg-[#0B0E17] border border-[var(--border-subtle)] studio-shimmer" />
                 <div className="h-36 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
               </div>
-              <div className="lg:col-span-4 space-y-5">
-                <div className="h-24 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
-                <div className="h-80 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+              <div className="lg:col-span-4 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] overflow-hidden">
+                <div className="h-28 surface-contrast studio-shimmer" />
+                <div className="p-4 space-y-3">
+                  <div className="h-10 rounded-xl bg-[var(--surface-well)] studio-shimmer" />
+                  <div className="h-64 rounded-xl bg-[var(--surface-well)] studio-shimmer" />
+                </div>
               </div>
             </div>
           </div>
@@ -714,42 +716,22 @@ export function PlayerView({ slug }: PlayerViewProps) {
                 </div>
               </div>
 
-              {/* 2. Colonne Latérale (Progression + Liste des leçons) */}
+              {/* 2. Colonne Latérale Unifiée (Progression + Liste des leçons) */}
               <aside
                 className={
                   theaterMode
-                    ? "lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-                    : "lg:col-span-4 lg:row-span-2 space-y-5 lg:sticky lg:top-24"
+                    ? "lg:col-span-12"
+                    : "lg:col-span-4 lg:row-span-2 lg:sticky lg:top-24"
                 }
               >
-                <div
-                  className={`p-5 sm:p-6 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-3 ${
-                    theaterMode ? "lg:col-span-4" : ""
-                  }`}
-                >
-                  <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-300 block">
-                    {t("lecteur.progressionGlobale")}
-                  </span>
-                  <ProgressBar
-                    completedCount={validCompletedCount}
-                    totalCount={lessons.length}
-                    size="md"
-                    lang={lang}
-                  />
-                </div>
-
-                <div
-                  className={`p-5 sm:p-6 rounded-2xl surface-glass border border-[var(--border-subtle)] ${
-                    theaterMode ? "lg:col-span-8" : ""
-                  }`}
-                >
-                  <LessonList
-                    lessons={lessons}
-                    currentLessonId={currentLesson.id}
-                    completedLessonIds={completedLessonIds}
-                    onSelectLesson={handleSelectLesson}
-                  />
-                </div>
+                <LessonList
+                  lessons={lessons}
+                  currentLessonId={currentLesson.id}
+                  completedLessonIds={completedLessonIds}
+                  completedCount={validCompletedCount}
+                  theaterMode={theaterMode}
+                  onSelectLesson={handleSelectLesson}
+                />
               </aside>
 
               {/* 3. Espace commentaires par leçon (création élève/admin, suppression admin uniquement) */}
