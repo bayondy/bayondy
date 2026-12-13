@@ -82,6 +82,7 @@ Ce qui me motive : des interfaces épurées, des produits rapides, et des soluti
   <img src="https://skillicons.dev/icons?i=git,github,vercel&theme=dark" alt="Icônes des outils de travail : Git, GitHub et Vercel" />
 </p>
 
+> [!NOTE]
 > Stack réellement utilisée dans mes dépôts publics — vérifiable directement sur [github.com/bongondydesign-dev](https://github.com/bongondydesign-dev?tab=repositories).
 
 ---
@@ -150,10 +151,14 @@ CRM de gestion de prospects avec générateur de messages de prospection assist�
   </tr>
 </table>
 
-### 📁 Autres projets réels
+<details>
+<summary><b>📁 Autres projets réels</b> — EduHaïti · Démo e-commerce <i>(cliquer pour déplier)</i></summary>
+<br/>
 
 - **EduHaïti** — plateforme de gestion scolaire pour les écoles haïtiennes : élèves, finances, présences, notes et communication avec les familles. [Site en ligne](https://eduhaiti-platform.vercel.app/) · dépôt non public.
 - **Démo e-commerce** — catalogue produits, panier et paiements mobiles simulés (MonCash, NatCash), bilingue français / kreyòl. [Dépôt GitHub](https://github.com/bongondydesign-dev/e-commerce-d-mo-yondy-web) · pas encore déployée.
+
+</details>
 
 ---
 
@@ -207,9 +212,12 @@ CRM de gestion de prospects avec générateur de messages de prospection assist�
 - 🤖 IA appliquée aux produits : CRM de prospection et catalogue de formations « Motion Design avec l'IA » sur BAYONDY AKADEMI
 - 📚 Apprentissage et expérimentation autour de Next.js, Firebase et des API d'IA
 
----
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,100:22D3EE&height=42&section=header&anim=twinkling" width="100%" alt="Séparateur animé en dégradé violet et cyan" />
 
 ## 💼 Freelance &amp; collaboration
+
+> [!IMPORTANT]
+> **Disponible pour de nouveaux projets** — me joindre par [email](mailto:bongondydesign@gmail.com) ou via la [communauté WhatsApp](https://chat.whatsapp.com/Fk0ZKVVAQQG6XCbf6hWPXs).
 
 Je travaille en freelance sous la marque **BAYONDY**, sur des projets en ligne. Ce que je peux construire pour vous :
 
@@ -254,4 +262,4 @@ Je travaille en freelance sous la marque **BAYONDY**, sur des projets en ligne. 
 
 ---
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,55:7C3AED,100:0D1117&height=150&section=footer&text=Edouard%20Bayondy%20%C2%B7%20BAYONDY&fontSize=26&fontColor=ffffff&desc=bayondy.web.app&descSize=14" width="100%" alt="Pied de page — Edouard Bayondy, BAYONDY, bayondy.web.app" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,55:7C3AED,100:0D1117&height=150&section=footer&text=Edouard%20Bayondy%20%C2%B7%20BAYONDY&fontSize=26&fontColor=ffffff&desc=bayondy.web.app&descSize=14&anim=twinkling" width="100%" alt="Pied de page — Edouard Bayondy, BAYONDY, bayondy.web.app" />
