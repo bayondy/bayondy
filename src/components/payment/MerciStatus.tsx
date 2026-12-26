@@ -50,6 +50,7 @@ interface StoredLastOrder {
   courseSlug?: string;
   courseTitle?: string | null;
   amount?: number | null;
+  method?: string | null;
 }
 
 const MAX_AUTO_POLLS = 5;
@@ -173,12 +174,13 @@ export function MerciStatus() {
   useEffect(() => {
     const stored = readStoredOrder();
     let preloadTimer: ReturnType<typeof setTimeout> | null = null;
-    if (stored && (stored.courseTitle || stored.amount || stored.orderId)) {
+    if (stored && (stored.courseTitle || stored.amount || stored.orderId || stored.method)) {
       preloadTimer = setTimeout(() => {
         if (!urlOrderId && stored.orderId) setResolvedOrderId(stored.orderId);
         if (!urlCourseSlug && stored.courseSlug) setResolvedCourseSlug(stored.courseSlug);
         if (stored.courseTitle) setResolvedCourseTitle(stored.courseTitle);
         if (typeof stored.amount === "number") setResolvedAmount(stored.amount);
+        if (stored.method) setResolvedMethod(formatCheckoutMethodLabel(stored.method));
       }, 0);
     }
     return () => {

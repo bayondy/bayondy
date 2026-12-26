@@ -202,3 +202,37 @@ test("buildLocalizedMonCashReturnUrl enforces whitelisted locale and pinned orig
     "https://bayondy.com/merci?orderId=byd_123"
   );
 });
+
+test("validateMonCashCreateInput validates payment rail method and defaults to moncash", () => {
+  const defaulted = validateMonCashCreateInput({
+    amount: 1000,
+    orderId: "order_default_rail",
+    returnUrl: "https://bayondy.com/merci",
+  });
+  assert.equal(defaulted.ok, true);
+  if (defaulted.ok) {
+    assert.equal(defaulted.data.method, "moncash");
+  }
+
+  const natcash = validateMonCashCreateInput({
+    amount: 1000,
+    orderId: "order_natcash_rail",
+    returnUrl: "https://bayondy.com/merci",
+    method: "NatCash",
+  });
+  assert.equal(natcash.ok, true);
+  if (natcash.ok) {
+    assert.equal(natcash.data.method, "natcash");
+  }
+
+  const invalid = validateMonCashCreateInput({
+    amount: 1000,
+    orderId: "order_bad_rail",
+    returnUrl: "https://bayondy.com/merci",
+    method: "paypal",
+  });
+  assert.equal(invalid.ok, false);
+  if (!invalid.ok) {
+    assert.equal(invalid.code, "INVALID_PAYMENT_METHOD");
+  }
+});

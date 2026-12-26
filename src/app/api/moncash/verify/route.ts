@@ -179,6 +179,8 @@ export async function POST(req: NextRequest) {
       amount?: number;
       currency?: string;
       method?: string;
+      provider?: string;
+      paymentUrl?: string | null;
       status?: string;
       failureReason?: string | null;
       createdAt?: unknown;
@@ -300,7 +302,12 @@ export async function POST(req: NextRequest) {
 
     const course = await resolveCourseDetails(db, courseId);
 
-    if (method.toLowerCase() === "natcash") {
+    // Ne court-circuiter que les anciennes soumissions NatCash manuelles (sans URL MCC ni provider moncashconnect)
+    const isManualNatCash =
+      method.toLowerCase() === "natcash" &&
+      paymentData.provider !== "moncashconnect" &&
+      !paymentData.paymentUrl;
+    if (isManualNatCash) {
       return NextResponse.json(
         {
           ok: true,
@@ -532,7 +539,7 @@ export async function POST(req: NextRequest) {
           courseTitle: course.title,
           amount: amount ?? parsedStatusData.amount,
           currency,
-          method,
+          method: parsedStatusData.method || method,
           paidAt: parsedStatusData.completedAt || new Date().toISOString(),
           source: "pay-status",
         },

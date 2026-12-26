@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { amount: clientAmount, orderId, returnUrl, courseId } = validation.data;
+  const { amount: clientAmount, orderId, returnUrl, courseId, method } = validation.data;
   if (!courseId) {
     return NextResponse.json(
       { error: "Fòmasyon an obligatwa pou peman sa a.", code: "COURSE_REQUIRED" },
@@ -208,10 +208,15 @@ export async function POST(req: NextRequest) {
         expiredRefs.push(pDoc.ref);
         continue;
       }
+      const existingMethod =
+        typeof pData.method === "string" && pData.method.trim().toLowerCase() === "natcash"
+          ? "natcash"
+          : "moncash";
       if (
         !reusablePaymentUrl &&
         isCheckoutSessionReusable(createdAtMs, nowMs) &&
         pData.amount === serverAmount &&
+        existingMethod === method &&
         isSafePaymentRedirectUrl(pData.paymentUrl)
       ) {
         reusablePaymentUrl = pData.paymentUrl;
@@ -265,7 +270,8 @@ export async function POST(req: NextRequest) {
       merchantReference: orderId,
       amount: serverAmount,
       currency: "HTG",
-      method: "moncash",
+      method,
+      provider: "moncashconnect",
       status: "awaiting_payment",
       returnUrl: serverReturnUrl,
       paymentUrl: null,
@@ -288,6 +294,8 @@ export async function POST(req: NextRequest) {
   }
 
   // 8. Appel serveur vers MonCashConnect (/v1/pay-create)
+  //    Le champ `method` ("moncash" ou "natcash") force directement le rail choisi
+  //    sans afficher la page intermédiaire de sélection MCC.
   let mccResponse: Response;
   try {
     mccResponse = await fetch(MONCASH_PAY_CREATE_URL, {
@@ -297,6 +305,7 @@ export async function POST(req: NextRequest) {
         amount: serverAmount,
         referenceId: orderId,
         returnUrl: serverReturnUrl,
+        method,
         ...(customerName ? { customerName } : {}),
         ...(customerEmail ? { customerEmail } : {}),
       }),

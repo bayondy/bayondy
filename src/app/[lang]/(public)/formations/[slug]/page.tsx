@@ -679,7 +679,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                     </span>
                   </div>
 
-                  <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-well)]/70 border border-[var(--border-subtle)] flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 sm:gap-3 opacity-85">
+                  <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 sm:gap-3">
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <PaymentBrandLogo method="natcash" size="md" />
                       <div className="min-w-0 flex-1">
@@ -691,9 +691,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap shrink-0 self-start min-[380px]:self-center">
-                      <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                      <span>{t("paiement.statutAvenir", lang)}</span>
+                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap shrink-0 self-start min-[380px]:self-center">
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{t("paiement.statutDisponible", lang)}</span>
                     </span>
                   </div>
                 </div>

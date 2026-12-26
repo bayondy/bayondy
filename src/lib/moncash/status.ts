@@ -8,6 +8,7 @@ export interface ParsedMonCashPayStatus {
   currency: string | null;
   completedAt: string | number | null;
   failureReason: string | null;
+  method?: "moncash" | "natcash" | null;
 }
 
 const COMPLETED_STATUSES = new Set([
@@ -496,6 +497,18 @@ export function parseMonCashPayStatusResponse(
     }
   }
 
+  let method: "moncash" | "natcash" | null = null;
+  for (const obj of candidates) {
+    const rawMethod = obj.method;
+    if (typeof rawMethod === "string") {
+      const normalizedMethod = rawMethod.trim().toLowerCase();
+      if (normalizedMethod === "moncash" || normalizedMethod === "natcash") {
+        method = normalizedMethod;
+        break;
+      }
+    }
+  }
+
   return {
     ok: true,
     data: {
@@ -505,6 +518,7 @@ export function parseMonCashPayStatusResponse(
       currency,
       completedAt,
       failureReason,
+      ...(method ? { method } : {}),
     },
   };
 }

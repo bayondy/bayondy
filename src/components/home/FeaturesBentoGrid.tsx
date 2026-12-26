@@ -166,13 +166,14 @@ export function FeaturesBentoGrid() {
               </span>
             </div>
 
-            <div className="pt-2.5 flex items-center justify-between gap-3 opacity-80">
-              <span className="inline-flex items-center gap-2.5 font-sans text-sm font-medium text-slate-700 dark:text-zinc-300">
+            <div className="pt-2.5 flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2.5 font-sans text-sm font-semibold text-ice-white">
                 <PaymentBrandLogo method="natcash" size="compact" />
                 <span>{t("paiement.natcashTitre")}</span>
               </span>
-              <span className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400 shrink-0">
-                {t("paiement.statutAvenir")}
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 shrink-0">
+                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t("paiement.statutDisponible")}</span>
               </span>
             </div>
           </div>

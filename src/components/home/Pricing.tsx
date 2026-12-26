@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { AppLang, DEFAULT_APP_LANG } from "@/lib/i18n/config";
 import { localizePath } from "@/lib/i18n/routing";
@@ -100,7 +100,7 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 </span>
               </div>
 
-              <div className="p-4 sm:p-6 flex items-start sm:items-center justify-between gap-3 sm:gap-4 opacity-90">
+              <div className="p-4 sm:p-6 flex items-start sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                   <PaymentBrandLogo method="natcash" size="md" />
                   <div className="min-w-0">
@@ -113,9 +113,9 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-400 shrink-0 whitespace-nowrap pt-0.5 sm:pt-0">
-                  <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{t("tarifs.statutAvenir", lang)}</span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-400 shrink-0 whitespace-nowrap pt-0.5 sm:pt-0">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{t("tarifs.statutDisponible", lang)}</span>
                 </span>
               </div>
 

@@ -15,6 +15,7 @@ import { hasCourseAccess } from "@/lib/learning/access";
 import { getEnrollmentForCourse } from "@/lib/learning/queries";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import {
+  type CheckoutMethod,
   formatMonCashAmountHTG,
 } from "@/lib/moncash/buttonDisplay";
 import {
@@ -170,14 +171,14 @@ export function EnrollButton({
               </span>
             </div>
 
-            <div className="py-2 flex items-center justify-between gap-2 opacity-85">
-              <span className="inline-flex items-center gap-2 text-slate-700 dark:text-zinc-300 font-medium">
+            <div className="py-2 flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 text-ice-white font-medium">
                 <PaymentBrandLogo method="natcash" size="compact" />
                 <span>{t("paiement.natcashTitre")}</span>
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-400 whitespace-nowrap">
-                <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>{t("paiement.statutAvenir")}</span>
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{t("paiement.statutDisponible")}</span>
               </span>
             </div>
           </div>
@@ -226,7 +227,7 @@ export function EnrollButton({
     );
   }
 
-  const handlePayMonCash = async () => {
+  const handlePay = async (method: CheckoutMethod) => {
     if (submitting) return;
     setSubmitting(true);
     setErrorMessage(null);
@@ -251,6 +252,7 @@ export function EnrollButton({
             courseSlug,
             courseTitle: courseTitle || null,
             amount: amountHTG,
+            method,
           })
         );
       } catch {
@@ -268,6 +270,7 @@ export function EnrollButton({
           orderId,
           returnUrl,
           courseId,
+          method,
           locale: lang,
         }),
         signal: controller.signal,
@@ -297,7 +300,7 @@ export function EnrollButton({
   return (
     <div className={`space-y-3 ${className}`}>
       <MonCashPayButton
-        onClick={handlePayMonCash}
+        onClick={handlePay}
         loading={submitting}
         amountHTG={amountHTG}
         priceUSD={priceUSD}

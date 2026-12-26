@@ -3,11 +3,30 @@ export const MAX_MONCASH_ORDER_ID_LENGTH = 100;
 export const ORDER_ID_REGEX = /^[A-Za-z0-9_-]{3,100}$/;
 const COURSE_ID_REGEX = /^[A-Za-z0-9_-]{1,128}$/;
 
+export type CheckoutPaymentMethod = "moncash" | "natcash";
+
 export interface ValidatedMonCashCreateInput {
   amount: number;
   orderId: string;
   returnUrl: string;
   courseId?: string;
+  method: CheckoutPaymentMethod;
+}
+
+export function resolveCheckoutPaymentMethod(
+  raw: unknown
+): CheckoutPaymentMethod | null {
+  if (raw === undefined || raw === null || raw === "") {
+    return "moncash";
+  }
+  if (typeof raw !== "string") {
+    return null;
+  }
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "moncash" || normalized === "natcash") {
+    return normalized;
+  }
+  return null;
 }
 
 export interface ValidateMonCashCreateOptions {
@@ -188,12 +207,24 @@ export function validateMonCashCreateInput(
     courseId = body.courseId.trim();
   }
 
+  // 5. Méthode de paiement MonCashConnect ("moncash" par défaut, ou "natcash")
+  const method = resolveCheckoutPaymentMethod(body.method);
+  if (!method) {
+    return {
+      ok: false,
+      status: 400,
+      code: "INVALID_PAYMENT_METHOD",
+      error: "Metòd peman an pa valid.",
+    };
+  }
+
   return {
     ok: true,
     data: {
       amount,
       orderId: rawOrderId,
       returnUrl: rawReturnUrl,
+      method,
       ...(courseId ? { courseId } : {}),
     },
   };
