@@ -1,9 +1,11 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowDown,
+  ArrowRight,
   BookOpen,
   Check,
   CheckCircle2,
@@ -28,10 +30,7 @@ import { EnrollButton } from "@/components/course/EnrollButton";
 import { CourseCard } from "@/components/course/CourseCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import {
-  MonCashMark,
-  PaymentBrandLogo,
-} from "@/components/payment/MonCashPayButton";
+import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
 import { getPublishedCourseBySlug, getPublishedCourses } from "@/lib/courses/queries";
 import { getSimilarCourses } from "@/lib/courses/catalog";
 import { formatDuration } from "@/lib/courses/format";
@@ -236,7 +235,11 @@ export default async function CourseDetailPage({ params }: PageProps) {
       />
       <Navbar />
 
-      <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-20 sm:py-12 lg:pb-16">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4 pb-28 sm:py-12 lg:pb-16 focus:outline-none"
+      >
         {/* Fil d'Ariane structuré compact sur mobile */}
         <nav
           aria-label="Breadcrumb"
@@ -268,7 +271,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-12 items-start">
           {/* Bloc 1 (haut gauche) : Métadonnées + Titre + Couverture */}
           <div className="lg:col-span-8 lg:col-start-1 space-y-4 sm:space-y-6">
-            <div className="animate-hero-1 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-mono text-[11px] sm:text-xs uppercase tracking-wider text-slate-600 dark:text-zinc-400 tabular-nums">
+            <div className="animate-hero-1 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 font-sans text-xs sm:text-[13px] text-slate-600 dark:text-zinc-400 tabular-nums">
               <span className="text-[var(--home-orange-light)] font-semibold">
                 {t(levelKey, lang)}
               </span>
@@ -346,7 +349,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
           </div>
 
           {/* Bloc 2 (sur mobile juste sous la couverture, sur desktop sidebar sticky droite) */}
-          <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-3 min-w-0 lg:sticky lg:top-24 animate-hero-4">
+          <aside
+            id="inscription"
+            className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-3 min-w-0 lg:sticky lg:top-24 scroll-mt-24 animate-hero-4"
+          >
             <div className="relative rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-4 sm:p-6 overflow-hidden">
               <div
                 className="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full opacity-35 dark:opacity-45"
@@ -361,7 +367,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 {/* En-tête Prix & Accès */}
                 <div className="space-y-2 pb-3.5 border-b border-[var(--border-subtle)]">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-zinc-400 uppercase tracking-[0.14em]">
+                    <span className="font-sans text-xs font-semibold text-slate-600 dark:text-zinc-400">
                       {t("catalogue.prixLabel", lang)}
                     </span>
                     <span className="font-sans text-xs font-semibold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
@@ -435,7 +441,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
               className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden"
             >
               <div className="px-4 sm:px-5 py-2.5 sm:py-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 bg-[var(--surface-well)]/55">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[var(--home-orange-light)]">
+                <p className="font-sans text-xs font-semibold text-[var(--home-orange-light)]">
                   {t("catalogue.specsBadge", lang)}
                 </p>
                 {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
@@ -509,9 +515,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
               aria-label={t("catalogue.ceQueVousObtenez", lang)}
               className="space-y-4 sm:space-y-5"
             >
-              <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400">
-                <span className="text-[var(--home-orange-light)] tabular-nums">01</span>
-                <span className="h-px w-8 bg-[var(--border-strong)]" aria-hidden="true" />
+              <div className="flex items-center gap-3 font-sans text-[13px] font-semibold text-slate-600 dark:text-zinc-400">
+                <span className="font-mono text-xs font-bold text-[var(--home-orange-light)] tabular-nums">01</span>
+                <span className="h-px w-6 bg-[var(--border-strong)]" aria-hidden="true" />
                 <span>{t("catalogue.sectionInclusEyebrow", lang)}</span>
               </div>
 
@@ -528,7 +534,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                   />
 
                   <div className="relative z-10 space-y-1.5">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF8A60]">
+                    <p className="font-sans text-xs font-medium text-[#FF9A73]">
                       {t("catalogue.parcoursFormat", lang)}
                     </p>
                     <h2 className="font-display font-bold text-lg sm:text-xl text-[#F4F6FA] leading-snug">
@@ -609,9 +615,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
             {/* 02 · Programme / Syllabus */}
             {Array.isArray(course.syllabus) && course.syllabus.length > 0 && (
               <section id="programme" className="scroll-mt-24 space-y-5">
-                <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400">
-                  <span className="text-[var(--home-orange-light)] tabular-nums">02</span>
-                  <span className="h-px w-8 bg-[var(--border-strong)]" aria-hidden="true" />
+                <div className="flex items-center gap-3 font-sans text-[13px] font-semibold text-slate-600 dark:text-zinc-400">
+                  <span className="font-mono text-xs font-bold text-[var(--home-orange-light)] tabular-nums">02</span>
+                  <span className="h-px w-6 bg-[var(--border-strong)]" aria-hidden="true" />
                   <span>{t("catalogue.sectionProgrammeEyebrow", lang)}</span>
                 </div>
 
@@ -622,9 +628,9 @@ export default async function CourseDetailPage({ params }: PageProps) {
             {/* 03 · Description détaillée */}
             {hasDescription && (
               <section className="space-y-5 pt-2">
-                <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400">
-                  <span className="text-[var(--home-orange-light)] tabular-nums">03</span>
-                  <span className="h-px w-8 bg-[var(--border-strong)]" aria-hidden="true" />
+                <div className="flex items-center gap-3 font-sans text-[13px] font-semibold text-slate-600 dark:text-zinc-400">
+                  <span className="font-mono text-xs font-bold text-[var(--home-orange-light)] tabular-nums">03</span>
+                  <span className="h-px w-6 bg-[var(--border-strong)]" aria-hidden="true" />
                   <span>{t("catalogue.sectionAProposEyebrow", lang)}</span>
                 </div>
 
@@ -637,13 +643,50 @@ export default async function CourseDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* 04 · Paiement transparent MonCash & NatCash à venir */}
+            {/* Formateur / Fondateur */}
+            <section
+              aria-label={t("apropos.titreNom", lang)}
+              className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5"
+            >
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-[var(--surface-well)] border border-[var(--border-subtle)] shrink-0">
+                <Image
+                  src="/assets/aistudio/file_00000000c0a481f5a8dec994cf646b78__1__01b539e2.png"
+                  alt={t("apropos.titreNom", lang)}
+                  fill
+                  sizes="80px"
+                  className="object-cover object-top"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display font-bold text-lg text-ice-white">
+                    {t("apropos.titreNom", lang)}
+                  </h2>
+                  <Link
+                    href={localizePath("/a-propos", lang)}
+                    className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[var(--home-orange-light)] hover:underline whitespace-nowrap"
+                  >
+                    <span>{t("nav.apropos", lang)}</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+                <p className="font-sans text-xs font-medium text-slate-600 dark:text-zinc-400">
+                  {t("apropos.carteRoleValeur", lang)} · {t("apropos.carteBaseValeur", lang)}
+                </p>
+                <p className="font-sans text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                  {t("apropos.bio", lang)}
+                </p>
+              </div>
+            </section>
+
+            {/* Paiement transparent MonCash & NatCash */}
             <section className="space-y-5 pt-2">
-              <div className="flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400">
-                <span className="text-[var(--home-orange-light)] tabular-nums">
+              <div className="flex items-center gap-3 font-sans text-[13px] font-semibold text-slate-600 dark:text-zinc-400">
+                <span className="font-mono text-xs font-bold text-[var(--home-orange-light)] tabular-nums">
                   {paymentIndex}
                 </span>
-                <span className="h-px w-8 bg-[var(--border-strong)]" aria-hidden="true" />
+                <span className="h-px w-6 bg-[var(--border-strong)]" aria-hidden="true" />
                 <span>{t("catalogue.sectionPaiementEyebrow", lang)}</span>
               </div>
 
@@ -657,7 +700,10 @@ export default async function CourseDetailPage({ params }: PageProps) {
                       {t("paiement.uniquePaiement", lang)}
                     </p>
                   </div>
-                  <MonCashMark size="sm" className="shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <PaymentBrandLogo method="moncash" size="xs" />
+                    <PaymentBrandLogo method="natcash" size="xs" />
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
@@ -735,6 +781,25 @@ export default async function CourseDetailPage({ params }: PageProps) {
           />
         </Suspense>
       </main>
+
+      {/* Barre sticky mobile d'inscription */}
+      <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--surface-nav)] backdrop-blur-xl px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-8px_24px_-12px_rgba(15,23,42,0.18)]">
+        <div className="min-w-0">
+          <PriceTag
+            priceUSD={course.priceUSD}
+            priceHTG={course.priceHTG}
+            size="sm"
+            lang={lang}
+          />
+        </div>
+        <a
+          href="#inscription"
+          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+        >
+          <span>{t("paiement.choisirPaiement", lang)}</span>
+          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
 
       <Footer />
     </div>

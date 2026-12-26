@@ -175,9 +175,12 @@ export function ContactPageClient({
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <p className="animate-hero-1 font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-[var(--home-orange-light)]">
-                {SITE_NAME} · {t("contact.badge")}
-              </p>
+              <div className="animate-hero-1 inline-flex items-center gap-3">
+                <span className="w-6 h-px bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
+                <p className="font-sans text-[13px] sm:text-sm font-semibold text-[var(--home-orange-light)]">
+                  {SITE_NAME} · {t("contact.badge")}
+                </p>
+              </div>
 
               <h1 className="animate-hero-2 font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-[3.4rem] tracking-[-0.035em] text-ice-white leading-[1.06] text-balance">
                 <span className="block">{t("contact.titreLigne1")}</span>

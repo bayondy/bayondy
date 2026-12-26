@@ -91,7 +91,11 @@ export default async function FaqPage({ params }: PageProps) {
       />
       <Navbar />
 
-      <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 sm:py-16">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 sm:py-16 focus:outline-none"
+      >
         <header className="mb-10 sm:mb-12 animate-hero-1">
           <div className="inline-flex items-center gap-3 mb-4">
             <span className="w-6 h-px bg-[var(--home-orange)] shrink-0" aria-hidden="true" />

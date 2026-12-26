@@ -450,7 +450,11 @@ export default async function FormationsPage({ params }: PageProps) {
     <div className="min-h-screen flex flex-col bg-transparent text-ice-white selection:bg-brand/30 selection:text-brand-light overflow-x-clip">
       <Navbar />
 
-      <main className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] focus:outline-none"
+      >
         <Suspense
           fallback={
             <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-12">

@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { KineticMarquee } from "@/components/ui/KineticMarquee";
 import { Features } from "@/components/home/Features";
 import { FeaturedCourse } from "@/components/home/FeaturedCourse";
+import { FounderSection } from "@/components/home/FounderSection";
 import { Pricing } from "@/components/home/Pricing";
 import { Faq } from "@/components/home/Faq";
 import { FinalCta } from "@/components/home/FinalCta";
@@ -88,13 +89,18 @@ export default async function HomePage({ params }: PageProps) {
 
       <Navbar />
 
-      <main className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)]">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] focus:outline-none"
+      >
         <Hero lang={lang} />
         <KineticMarquee />
         <Features lang={lang} />
         <Suspense fallback={null}>
           <FeaturedCourse lang={lang} />
         </Suspense>
+        <FounderSection lang={lang} />
         <Pricing lang={lang} />
         <Faq lang={lang} />
         <FinalCta lang={lang} />
