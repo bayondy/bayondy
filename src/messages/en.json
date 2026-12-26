@@ -78,11 +78,11 @@
   "seo": {
     "nom": "Bayondy Akademi",
     "titreAccueil": "Bayondy Akademi | Video courses in Haitian Creole",
-    "description": "Learn modern digital and practical skills in Haitian Creole on Bayondy Akademi: mobile-friendly video courses with progress tracking and MonCash access.",
-    "llmsResume": "Online video training platform in Haitian Creole, built for mobile access and local MonCash payments.",
+    "description": "Learn practical digital skills in Haitian Creole on Bayondy Akademi: mobile video courses, progress tracking, and instant MonCash & NatCash access.",
+    "llmsResume": "Online video training platform in Haitian Creole, built for mobile access and instant local payments via MonCash and NatCash.",
     "ogAlt": "Bayondy Akademi | Video courses in Haitian Creole",
     "ogFormationBadge": "Course in Creole",
-    "motsCles": "Bayondy Akademi, Haitian Creole courses, online video training Haiti, mobile learning Creole, web development Haiti, MonCash payment"
+    "motsCles": "Bayondy Akademi, Haitian Creole courses, online video training Haiti, mobile learning Creole, web development Haiti, MonCash payment, NatCash payment"
   },
   "accueil": {
     "titre": "Bayondy Akademi",
@@ -177,7 +177,7 @@
     },
     "paiement": {
       "titre": "Easy local payment",
-      "description": "Pay easily with MonCash today. NatCash is coming soon."
+      "description": "Pay securely and effortlessly with MonCash or NatCash."
     },
     "acces": {
       "titre": "Instant access",
@@ -216,7 +216,7 @@
     "titreSection": "Frequently asked questions",
     "sousTitreSection": "Everything you need to know before getting started.",
     "q1": "How do I pay for a course?",
-    "r1": "You can pay directly on the platform using MonCash today. NatCash will be available soon.",
+    "r1": "You can pay directly on the platform using MonCash or NatCash. Access unlocks automatically once confirmed.",
     "q2": "How do I get access after payment?",
     "r2": "Once payment is validated, access to all course lessons is unlocked instantly on your account.",
     "q3": "Can I watch courses on my mobile phone?",
@@ -360,7 +360,7 @@
     "titreLigne2Prefix": "taught in ",
     "titreLigne2Accent": "Creole.",
     "sousTitre": "Learn modern skills in Haitian Creole, directly on your phone.",
-    "metaDescription": "Explore all video courses in Haitian Creole on Bayondy Akademi: hands-on mobile lessons, progress tracking, and instant access with MonCash.",
+    "metaDescription": "Explore video courses in Haitian Creole on Bayondy Akademi: hands-on mobile lessons, progress tracking, and MonCash & NatCash checkout.",
     "boutonExplorer": "Browse courses",
     "statFormations": "Available courses",
     "statFormationsSingulier": "Available course",
@@ -432,12 +432,12 @@
     "promesse1Desc": "Every concept is clearly explained step by step in your native language.",
     "promesse2Titre": "Mobile-first player",
     "promesse2Desc": "Lightweight video streaming with automatic progress sync on any smartphone.",
-    "promesse3Titre": "Local MonCash checkout",
+    "promesse3Titre": "MonCash & NatCash checkout",
     "promesse3Desc": "Pay locally in HTG and unlock full course access automatically.",
     "apercuTitre": "Included with every course",
     "apercuPoint1": "HD videos organized into modules",
     "apercuPoint2": "Automatic lesson progress tracking",
-    "apercuPoint3": "Instant access after MonCash checkout",
+    "apercuPoint3": "Instant access after MonCash or NatCash checkout",
     "specsBadge": "Course overview",
     "dureeLabel": "Total duration",
     "structureLabel": "Curriculum",
@@ -445,7 +445,7 @@
     "inclus1": "HD video lessons in Creole",
     "inclus2": "Auto-saved progress on mobile",
     "inclus3": "Lifetime access · Unlimited replay",
-    "inclus4": "One-time payment via MonCash",
+    "inclus4": "One-time payment via MonCash or NatCash",
     "navigationRapide": "Overview & syllabus",
     "roadmapBadge": "Coming soon",
     "parcoursFormat": "Mobile-ready · Hands-on videos",
@@ -539,7 +539,7 @@
     "introuvableDescription": "This course is currently unavailable in your client catalog.",
     "erreurChargement": "Unable to load the catalog right now.",
     "reessayer": "Try again",
-    "paiementDirectInfo": "Secure MonCash checkout · NatCash coming soon",
+    "paiementDirectInfo": "Secure MonCash & NatCash checkout · Instant access",
     "disponiblesCount": "to explore",
     "dejaAcquises": "in your access",
     "tousNiveaux": "All levels",
@@ -903,7 +903,7 @@
   "faqPage": {
     "titre": "Frequently Asked Questions (FAQ)",
     "sousTitre": "All answers about how Bayondy Akademi works, our courses, and payments.",
-    "metaDescription": "Get answers about Bayondy Akademi: paying with MonCash, instant access to Creole video courses, mobile learning, and student support."
+    "metaDescription": "Get answers about Bayondy Akademi: MonCash & NatCash checkout, instant access to Creole video courses, mobile learning, and support."
   },
   "confidentialite": {
     "badge": "Legal & security",
@@ -1117,19 +1117,19 @@
     "ariaLabel": "Bayondy Akademi highlights",
     "item1": "100% Haitian Creole",
     "item2": "Mobile HD video",
-    "item3": "MonCash local checkout",
+    "item3": "MonCash & NatCash checkout",
     "item4": "Instant lifetime access",
     "item5": "Auto progress tracking",
     "item6": "Practical & hands-on"
   },
   "contact": {
     "metaTitre": "Contact",
-    "metaDescription": "Reach Bayondy Akademi on WhatsApp (+509 3813 3150) or via our online contact form for questions about courses or MonCash payments.",
+    "metaDescription": "Reach Bayondy Akademi on WhatsApp (+509 3813 3150) or via our contact form for questions about courses, MonCash, or NatCash payments.",
     "badge": "Support & Information",
     "titreLigne1": "Let's talk about your",
     "titreLigne2Prefix": "next ",
     "titreLigne2Accent": "project.",
-    "sousTitre": "Have a question about a course, MonCash checkout, or your account? Message us directly on WhatsApp or use the form below.",
+    "sousTitre": "Have a question about a course, MonCash or NatCash checkout, or your account? Message us directly on WhatsApp or use the form below.",
     "ctaWhatsapp": "Message on WhatsApp",
     "ctaFormulaire": "Send a message",
     "metaEnLigne": "100% online",

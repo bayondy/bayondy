@@ -20,7 +20,7 @@ import { CourseFilters } from "@/components/course/CourseFilters";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
 import { Reveal } from "@/components/ui/Reveal";
 import { HeroUnderlineWord } from "@/components/ui/HeroUnderlineWord";
-import { MonCashMark } from "@/components/payment/MonCashPayButton";
+import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
 import { getPublishedCourses } from "@/lib/courses/queries";
 import { computeCatalogStats } from "@/lib/courses/catalog";
 import { t } from "@/lib/i18n";
@@ -137,7 +137,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
       />
 
       {/* 1. Split Hero Éditorial du Catalogue */}
-      <section className="relative w-full pt-8 pb-8 sm:pt-14 sm:pb-12 overflow-hidden bg-transparent transition-colors duration-200">
+      <section className="relative w-full pt-10 pb-10 sm:pt-16 sm:pb-14 overflow-hidden bg-transparent transition-colors duration-200">
         <div
           className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-0 dark:opacity-85"
           style={{
@@ -148,13 +148,16 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5">
-              <p className="animate-hero-1 font-sans text-xs uppercase tracking-[0.16em] text-[var(--home-orange-light)] font-semibold">
-                {SITE_NAME} · {t("catalogue.badge", lang)}
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6">
+              <div className="animate-hero-1 inline-flex items-center gap-3">
+                <span className="w-6 h-px bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
+                <p className="font-sans text-[13px] sm:text-sm text-[var(--home-orange-light)] font-semibold">
+                  {SITE_NAME} · {t("catalogue.badge", lang)}
+                </p>
+              </div>
 
-              <h1 className="animate-hero-2 font-display font-extrabold text-[2rem] sm:text-5xl lg:text-[3.4rem] tracking-[-0.03em] text-ice-white leading-[1.06] text-balance">
+              <h1 className="animate-hero-2 font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-[3.4rem] tracking-[-0.035em] text-ice-white leading-[1.06] text-balance">
                 <span className="block">{t("catalogue.titreLigne1", lang)}</span>
                 <span className="block mt-1">
                   {t("catalogue.titreLigne2Prefix", lang)}
@@ -260,7 +263,10 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
                   <p className="font-display text-sm font-semibold text-white tracking-tight">
                     {t("catalogue.apercuTitre", lang)}
                   </p>
-                  <MonCashMark size="sm" className="shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <PaymentBrandLogo method="moncash" size="xs" />
+                    <PaymentBrandLogo method="natcash" size="xs" />
+                  </div>
                 </div>
 
                 <ul className="relative z-10 divide-y divide-white/10 text-[14.5px] font-sans text-zinc-200 flex-1 flex flex-col justify-center">
@@ -301,7 +307,7 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
                 <div className="w-11 h-11 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
                   <PortalSymbol accent="brand" size={26} className="opacity-95" />
                 </div>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--home-orange-light)]">
+                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[var(--home-orange-light)]">
                   <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{t("catalogue.roadmapBadge", lang)}</span>
                 </span>

@@ -78,11 +78,11 @@
   "seo": {
     "nom": "Bayondy Akademi",
     "titreAccueil": "Bayondy Akademi | Fòmasyon videyo an kreyòl ayisyen",
-    "description": "Aprann konpetans dijital ak pratik an kreyòl ayisyen sou Bayondy Akademi : kou videyo klè pou telefòn ou, swivi pwogrè ak aksè tousuit ak MonCash.",
-    "llmsResume": "Platfòm fòmasyon videyo an kreyòl ayisyen, optimize pou telefòn mobil ak peman lokal MonCash.",
+    "description": "Aprann konpetans dijital an kreyòl ayisyen sou Bayondy Akademi : kou videyo pou telefòn, swivi pwogrè ak aksè rapid ak MonCash & NatCash.",
+    "llmsResume": "Platfòm fòmasyon videyo an kreyòl ayisyen, optimize pou telefòn mobil ak peman lokal tousuit atravè MonCash ak NatCash.",
     "ogAlt": "Bayondy Akademi | Fòmasyon videyo an kreyòl ayisyen",
     "ogFormationBadge": "Fòmasyon an kreyòl",
-    "motsCles": "Bayondy Akademi, fòmasyon an kreyòl ayisyen, kou videyo sou entènèt Ayiti, aprann sou telefòn, devlopman web Ayiti, peman MonCash"
+    "motsCles": "Bayondy Akademi, fòmasyon an kreyòl ayisyen, kou videyo sou entènèt Ayiti, aprann sou telefòn, devlopman web Ayiti, peman MonCash, peman NatCash"
   },
   "accueil": {
     "titre": "Bayondy Akademi",
@@ -177,7 +177,7 @@
     },
     "paiement": {
       "titre": "Peman lokal fasil",
-      "description": "Peye ak MonCash kounye a san difikilte. Peman ak NatCash ap vini talè."
+      "description": "Peye fasilman epi an tout sekirite ak MonCash oswa NatCash."
     },
     "acces": {
       "titre": "Aksè otomatik",
@@ -216,7 +216,7 @@
     "titreSection": "Kesyon moun poze souvan",
     "sousTitreSection": "Tout sa w bezwen konnen anvan w kòmanse.",
     "q1": "Kijan pou m peye yon fòmasyon ?",
-    "r1": "Ou ka peye dirèkteman sou platfòm nan ak MonCash kounye a. Peman ak NatCash ap disponib talè.",
+    "r1": "Ou ka peye dirèkteman sou platfòm nan ak MonCash oswa NatCash. Aksè a debloke otomatikman kou peman an konfime.",
     "q2": "Kijan m ap jwenn aksè apre peman an ?",
     "r2": "Kou peman an fin valide, aksè a louvri otomatikman sou kont ou pou tout leson fòmasyon an.",
     "q3": "Èske m ka swiv kou yo sou telefòn mwen ?",
@@ -360,7 +360,7 @@
     "titreLigne2Prefix": "fèt an ",
     "titreLigne2Accent": "kreyòl.",
     "sousTitre": "Aprann konpetans modèn nan lang kreyòl, dirèkteman sou telefòn ou.",
-    "metaDescription": "Dekouvri tout fòmasyon videyo an kreyòl ayisyen sou Bayondy Akademi : kou pratik pou telefòn ou, swivi pwogrè ak aksè rapid atravè MonCash.",
+    "metaDescription": "Dekouvri fòmasyon videyo an kreyòl ayisyen sou Bayondy Akademi : kou pratik pou telefòn, swivi pwogrè ak peman MonCash & NatCash.",
     "boutonExplorer": "Gade fòmasyon yo",
     "statFormations": "Fòmasyon disponib",
     "statFormationsSingulier": "Fòmasyon disponib",
@@ -432,12 +432,12 @@
     "promesse1Desc": "Chak konsèp eksplike klèman nan lang ou, etap pa etap, san baryè.",
     "promesse2Titre": "Optimize pou telefòn",
     "promesse2Desc": "Lektè rapid ak pwogrè ki anrejistre otomatikman pou w aprann tout kote.",
-    "promesse3Titre": "Peman lokal MonCash",
+    "promesse3Titre": "Peman MonCash & NatCash",
     "promesse3Desc": "Peye an goud (HTG) epi jwenn aksè w imedyatman kou konfimasyon an fèt.",
     "apercuTitre": "Sa chak fòmasyon genyen ladan l",
     "apercuPoint1": "Videyo HD ki òganize pa modil",
     "apercuPoint2": "Swivi pwogrè otomatik",
-    "apercuPoint3": "Aksè tousuit apre peman MonCash",
+    "apercuPoint3": "Aksè tousuit apre peman MonCash oswa NatCash",
     "specsBadge": "Detay fòmasyon an",
     "dureeLabel": "Dire total",
     "structureLabel": "Pwogram",
@@ -445,7 +445,7 @@
     "inclus1": "Leson videyo HD an kreyòl",
     "inclus2": "Swivi otomatik sou telefòn",
     "inclus3": "Aksè pou tout tan · Revi san limit",
-    "inclus4": "Yon sèl peman ak MonCash",
+    "inclus4": "Yon sèl peman ak MonCash oswa NatCash",
     "navigationRapide": "Apèsi ak pwogram",
     "roadmapBadge": "Disponib talè",
     "parcoursFormat": "Fòma mobil · Videyo pratik",
@@ -539,7 +539,7 @@
     "introuvableDescription": "Fòmasyon sa a pa disponib nan katalòg kliyan w lan pou kounye a.",
     "erreurChargement": "Nou pa t kapab chaje katalòg la pou kounye a.",
     "reessayer": "Reye",
-    "paiementDirectInfo": "Peman sekirize MonCash · NatCash ap vini talè",
+    "paiementDirectInfo": "Peman sekirize MonCash & NatCash · Aksè tousuit",
     "disponiblesCount": "pou dekouvri",
     "dejaAcquises": "nan aksè w yo",
     "tousNiveaux": "Tout nivo yo",
@@ -903,7 +903,7 @@
   "faqPage": {
     "titre": "Kesyon yo poze souvan (FAQ)",
     "sousTitre": "Tout repons sou fason Bayondy Akademi fonksyone, fòmasyon yo ak peman yo.",
-    "metaDescription": "Tout repons sou Bayondy Akademi : peman ak MonCash, aksè otomatik nan fòmasyon videyo an kreyòl, aprantisaj sou telefòn ak sipò."
+    "metaDescription": "Tout repons sou Bayondy Akademi : peman MonCash & NatCash, aksè otomatik nan kou videyo an kreyòl, aprantisaj sou telefòn ak sipò."
   },
   "confidentialite": {
     "badge": "Lwa ak sekirite",
@@ -1117,19 +1117,19 @@
     "ariaLabel": "Avantaj Bayondy Akademi",
     "item1": "100% an kreyòl ayisyen",
     "item2": "Videyo HD sou telefòn",
-    "item3": "Peman lokal MonCash",
+    "item3": "Peman MonCash & NatCash",
     "item4": "Aksè tousuit pou tout tan",
     "item5": "Swivi otomatik",
     "item6": "Pratik etap pa etap"
   },
   "contact": {
     "metaTitre": "Kontak",
-    "metaDescription": "Kontakte Bayondy Akademi sou WhatsApp (+509 3813 3150) oswa nan fòmilè anliy lan pou tout kesyon sou fòmasyon ak peman MonCash.",
+    "metaDescription": "Kontakte Bayondy Akademi sou WhatsApp (+509 3813 3150) oswa nan fòmilè anliy lan pou tout kesyon sou fòmasyon, MonCash oswa NatCash.",
     "badge": "Asistans & Enfòmasyon",
     "titreLigne1": "Ann pale de",
     "titreLigne2Prefix": "pwochen ",
     "titreLigne2Accent": "pwojè w la.",
-    "sousTitre": "Ou gen yon kesyon sou yon fòmasyon, peman MonCash oswa kont ou ? Ekri nou dirèkteman sou WhatsApp oswa ranpli fòmilè a.",
+    "sousTitre": "Ou gen yon kesyon sou yon fòmasyon, peman MonCash oswa NatCash, oswa kont ou ? Ekri nou dirèkteman sou WhatsApp oswa ranpli fòmilè a.",
     "ctaWhatsapp": "Ekri sou WhatsApp",
     "ctaFormulaire": "Voye yon mesaj",
     "metaEnLigne": "100% anliy",

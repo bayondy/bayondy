@@ -8,29 +8,29 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function FinalCta({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   return (
-    <section className="w-full py-10 sm:py-20 bg-[var(--surface-band)] relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+    <section className="w-full py-14 sm:py-24 bg-[var(--surface-band)] relative border-t border-[var(--border-subtle)] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="relative rounded-2xl sm:rounded-[28px] surface-contrast border border-black/10 dark:border-white/12 text-white px-5 py-8 sm:px-12 sm:py-14 overflow-hidden">
+          <div className="relative rounded-2xl sm:rounded-3xl surface-contrast border border-black/10 dark:border-white/12 text-white px-6 py-10 sm:px-12 sm:py-16 overflow-hidden">
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 55% 65% at 92% 18%, rgba(255,91,34,0.17) 0%, rgba(255,91,34,0.04) 45%, transparent 72%)",
+                  "radial-gradient(ellipse 55% 65% at 92% 18%, rgba(255,91,34,0.18) 0%, rgba(255,91,34,0.04) 45%, transparent 72%)",
               }}
               aria-hidden="true"
             />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-              <div className="lg:col-span-7 max-w-xl space-y-3 sm:space-y-4 text-left">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 items-center">
+              <div className="lg:col-span-7 max-w-xl space-y-3.5 sm:space-y-4 text-left">
                 <div className="inline-flex items-center gap-3">
                   <span className="w-6 h-px bg-[#FF5B22] shrink-0" aria-hidden="true" />
-                  <span className="font-mono text-xs sm:text-[13px] font-medium uppercase tracking-[0.18em] text-[#FF8457]">
+                  <span className="font-sans text-[13px] sm:text-sm font-medium text-[#FF9A73]">
                     {t("final.badge", lang)}
                   </span>
                 </div>
 
-                <h2 className="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.65rem] text-white tracking-[-0.03em] leading-[1.08] text-balance">
+                <h2 className="font-display font-extrabold text-[1.85rem] sm:text-[2.5rem] lg:text-[2.85rem] text-white tracking-[-0.032em] leading-[1.06] text-balance">
                   {t("final.titre", lang)}
                 </h2>
 

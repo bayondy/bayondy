@@ -16,12 +16,12 @@ export function Pricing({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   ];
 
   return (
-    <section className="w-full py-12 sm:py-24 bg-[var(--surface-band)] relative border-t border-[var(--border-subtle)] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7 sm:space-y-12">
+    <section className="w-full py-16 sm:py-24 lg:py-28 bg-[var(--surface-band)] relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
         <Reveal>
           <SectionHeader
             index="03"
-            eyebrow={`${t("tarifs.badge", lang)} · MonCash`}
+            eyebrow={`${t("tarifs.badge", lang)} · MonCash & NatCash`}
             titlePrimary={t("tarifs.titrePrimary", lang)}
             titleMuted={t("tarifs.titreMuted", lang)}
             description={t("tarifs.description", lang)}

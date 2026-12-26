@@ -74,7 +74,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     ...buildBilingualEntries(siteUrl, "/formations", "weekly", 0.9, {
       lastModified: catalogLastModified,
-      frImages: [`${siteUrl}/fr/opengraph-image`],
+      frImages: [`${siteUrl}/opengraph-image`],
       htImages: [`${siteUrl}/ht/opengraph-image`],
     }),
     ...buildBilingualEntries(siteUrl, "/faq", "monthly", 0.7, {

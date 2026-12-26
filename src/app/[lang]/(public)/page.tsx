@@ -44,6 +44,7 @@ export default async function HomePage({ params }: PageProps) {
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${websiteUrl}/#website`,
     name: SITE_NAME,
     ...(SITE_ALTERNATE_NAMES.length > 0
       ? { alternateName: SITE_ALTERNATE_NAMES }
@@ -52,10 +53,22 @@ export default async function HomePage({ params }: PageProps) {
     description: t("seo.description", lang),
     inLanguage: appLangToHtmlLang(lang),
     publisher: {
-      "@type": "EducationalOrganization",
-      name: SITE_NAME,
-      url: siteUrl,
+      "@id": `${siteUrl}/#organization`,
     },
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: appLangToHtmlLang(lang),
+    mainEntity: ([1, 2, 3, 4, 5] as const).map((n) => ({
+      "@type": "Question",
+      name: t(`faq.q${n}`, lang),
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: t(`faq.r${n}`, lang),
+      },
+    })),
   };
 
   return (
@@ -64,6 +77,12 @@ export default async function HomePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
 

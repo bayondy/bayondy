@@ -69,8 +69,8 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
     const courseHref = localizePath(`/formations/${course.slug}`, lang);
 
     return (
-      <section className="w-full py-12 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7 sm:space-y-12">
+      <section className="w-full py-16 sm:py-24 lg:py-28 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
           <Reveal>
             <SectionHeader
               index="02"
@@ -183,7 +183,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               <div className="lg:col-span-7 rounded-2xl sm:rounded-3xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-5 sm:gap-6">
                 <div className="space-y-2.5 sm:space-y-3">
                   {metaParts.length > 0 && (
-                    <p className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.1em] text-[var(--home-orange-light)]">
+                    <p className="font-sans text-[13px] font-semibold text-[var(--home-orange-light)]">
                       {metaParts.join(" · ")}
                     </p>
                   )}
@@ -198,7 +198,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   </h3>
 
                   {excerpt && (
-                    <p className="text-[14.5px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed line-clamp-2 sm:line-clamp-3">
+                    <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-300 font-sans leading-relaxed line-clamp-2 sm:line-clamp-3">
                       {excerpt}
                     </p>
                   )}
@@ -207,7 +207,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                 {firstLessons.length > 0 && (
                   <div className="space-y-2">
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400">
+                      <p className="font-sans text-xs font-semibold text-slate-500 dark:text-zinc-400">
                         {t("catalogue.programme", lang)}
                       </p>
                       {singleModuleHeader && (
@@ -249,10 +249,13 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                       size="lg"
                       lang={lang}
                     />
-                    <p className="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
-                      <PaymentBrandLogo method="moncash" size="xs" />
+                    <p className="inline-flex flex-wrap items-center gap-2 font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
+                      <span className="inline-flex items-center gap-1.5">
+                        <PaymentBrandLogo method="moncash" size="xs" />
+                        <PaymentBrandLogo method="natcash" size="xs" />
+                      </span>
                       <span>
-                        {t("paiement.moncashTitre", lang)} · {t("paiement.accesTypeValeur", lang)}
+                        {t("paiement.moncashTitre", lang)} &amp; {t("paiement.natcashTitre", lang)} · {t("paiement.accesTypeValeur", lang)}
                       </span>
                     </p>
                   </div>
@@ -296,8 +299,8 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
   ];
 
   return (
-    <section className="w-full py-12 sm:py-24 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-7 sm:space-y-12">
+    <section className="w-full py-16 sm:py-24 lg:py-28 bg-transparent relative border-t border-[var(--border-subtle)] transition-colors duration-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
         <Reveal>
           <SectionHeader
             index="02"

@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
           "/ht/catalogue",
           "/profil",
           "/ht/profil",
+          "/progression",
+          "/ht/progression",
           "/merci",
           "/ht/merci",
           "/connexion",

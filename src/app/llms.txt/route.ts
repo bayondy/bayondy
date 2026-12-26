@@ -28,7 +28,7 @@ export async function GET() {
     "- Founder: Bayondy Edouard (Web developer & educator based in Haiti)",
     "- Interface languages: French (`fr`, default at `/`), Haitian Creole (`ht`, at `/ht`)",
     "- Course instruction language: Haitian Creole (`ht`)",
-    "- Payment methods: MonCash (live, instant automatic access in HTG), NatCash (coming soon)",
+    "- Payment methods: MonCash & NatCash (both live, instant automatic access in HTG)",
     "- Device focus: Mobile-first video streaming optimized for smartphones and varying connections",
     "- Support: WhatsApp +509 3813 3150",
     `- Canonical Base URL: ${siteUrl}`,

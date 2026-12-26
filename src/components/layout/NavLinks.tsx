@@ -41,7 +41,7 @@ export function NavLinks() {
 
   return (
     <nav
-      className="hidden lg:flex items-center gap-5 xl:gap-6"
+      className="hidden lg:flex items-center gap-6 xl:gap-7"
       aria-label={t("nav.menu")}
     >
       {items.map((item) => (
@@ -49,19 +49,21 @@ export function NavLinks() {
           key={item.href}
           href={item.href}
           aria-current={item.isActive ? "page" : undefined}
-          className={`relative py-2 text-sm xl:text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-sm ${
+          className={`group relative py-2 text-sm xl:text-[15px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-sm ${
             item.isActive
               ? "text-ice-white font-semibold"
               : "text-slate-600 dark:text-zinc-300 hover:text-ice-white"
           }`}
         >
           <span>{item.label}</span>
-          {item.isActive && (
-            <span
-              className="absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[var(--home-orange)]"
-              aria-hidden="true"
-            />
-          )}
+          <span
+            className={`absolute inset-x-0 -bottom-[1px] h-[2px] rounded-full bg-[var(--home-orange)] transition-opacity duration-150 ${
+              item.isActive
+                ? "opacity-100"
+                : "opacity-0 group-hover:opacity-40"
+            }`}
+            aria-hidden="true"
+          />
         </Link>
       ))}
     </nav>

@@ -39,7 +39,7 @@ export function FeaturesBentoGrid() {
           />
 
           <div className="relative z-10 flex items-center justify-between gap-3">
-            <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#FF8457] tabular-nums">
+            <span className="font-sans text-[13px] font-semibold text-[#FF9A73] tabular-nums">
               01 · {t("bento.badgeCreole")}
             </span>
             <Languages
@@ -93,7 +93,7 @@ export function FeaturesBentoGrid() {
       <RevealItem className="md:col-span-1 lg:col-span-5">
         <article className="group h-full rounded-2xl sm:rounded-3xl bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-5 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 transition-all duration-200">
           <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
+            <span className="font-sans text-[13px] font-semibold text-[var(--home-orange-light)] tabular-nums">
               02 · {t("bento.badgeMobile")}
             </span>
             <Smartphone
@@ -137,7 +137,7 @@ export function FeaturesBentoGrid() {
       <RevealItem className="md:col-span-1 lg:col-span-5">
         <article className="group h-full rounded-2xl sm:rounded-3xl bg-[var(--surface-well)]/80 dark:bg-deep-navy border border-[var(--border-subtle)] hover:border-[var(--home-orange)]/40 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] p-5 sm:p-8 flex flex-col justify-between gap-4 sm:gap-6 transition-all duration-200">
           <div className="flex items-center justify-between gap-3">
-            <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
+            <span className="font-sans text-[13px] font-semibold text-[var(--home-orange-light)] tabular-nums">
               03 · {t("bento.badgePaiement")}
             </span>
             <span className="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400 tabular-nums">
@@ -194,7 +194,7 @@ export function FeaturesBentoGrid() {
 
           <div className="relative z-10 h-full grid grid-cols-[1fr_auto] sm:grid-cols-12 gap-4 sm:gap-8 items-center">
             <div className="sm:col-span-7 h-full flex flex-col justify-between gap-3.5 sm:gap-5 min-w-0">
-              <span className="font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)] tabular-nums">
+              <span className="font-sans text-[13px] font-semibold text-[var(--home-orange-light)] tabular-nums">
                 04 · {t("bento.badgeAcces")}
               </span>
 

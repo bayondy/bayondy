@@ -11,19 +11,19 @@ export function Faq({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
   return (
     <section
       id="faq"
-      className="w-full py-12 sm:py-24 bg-transparent scroll-mt-20 relative border-t border-[var(--border-subtle)] transition-colors duration-200"
+      className="w-full py-16 sm:py-24 lg:py-28 bg-transparent scroll-mt-20 relative border-t border-[var(--border-subtle)] transition-colors duration-200"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-4 text-left space-y-3 sm:space-y-4 lg:sticky lg:top-24">
-              <div className="flex items-center gap-3 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[var(--home-orange-light)]">
-                <span className="font-bold tabular-nums shrink-0">04</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-4 text-left space-y-3.5 sm:space-y-4 lg:sticky lg:top-24">
+              <div className="flex items-center gap-3 font-sans text-[13px] sm:text-sm font-semibold text-[var(--home-orange-light)]">
+                <span className="font-mono text-xs font-bold tabular-nums shrink-0">04</span>
                 <span className="h-px w-6 bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
                 <span>{t("nav.faq", lang)}</span>
               </div>
 
-              <h2 className="font-display font-extrabold text-[1.75rem] sm:text-4xl lg:text-[2.65rem] tracking-[-0.03em] leading-[1.06] text-balance">
+              <h2 className="font-display font-extrabold text-[1.85rem] sm:text-[2.5rem] lg:text-[2.75rem] tracking-[-0.032em] leading-[1.06] text-balance">
                 <span className="text-ice-white">{t("faq.titrePrimary", lang)}</span>{" "}
                 <span className="text-[var(--home-orange)]">
                   {t("faq.titreMuted", lang)}

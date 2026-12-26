@@ -217,7 +217,10 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
             {formattedHTG && (
               <span className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-slate-600 dark:text-zinc-400 whitespace-nowrap shrink-0">
                 <PaymentBrandLogo method="moncash" size="xs" />
-                <span>{t("paiement.moncashTitre")}</span>
+                <PaymentBrandLogo method="natcash" size="xs" />
+                <span className="sr-only">
+                  {t("paiement.moncashTitre")} &amp; {t("paiement.natcashTitre")}
+                </span>
               </span>
             )}
           </div>

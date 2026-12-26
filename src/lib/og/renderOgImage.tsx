@@ -497,7 +497,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                   color: "rgba(244, 246, 250, 0.76)",
                 }}
               >
-                {t("catalogue.langues.ht", lang)} · MonCash
+                {t("catalogue.langues.ht", lang)} · MonCash &amp; NatCash
               </span>
             </div>
 
@@ -858,7 +858,7 @@ export async function renderCourseOgImage(options: {
                 letterSpacing: "0.08em",
               }}
             >
-              MonCash · {t("catalogue.langues.ht", lang)}
+              MonCash · NatCash · {t("catalogue.langues.ht", lang)}
             </span>
           </div>
         </div>

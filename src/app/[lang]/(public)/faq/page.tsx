@@ -93,10 +93,13 @@ export default async function FaqPage({ params }: PageProps) {
 
       <main className="flex-1 home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 sm:py-16">
         <header className="mb-10 sm:mb-12 animate-hero-1">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--home-orange-light)] mb-4">
-            {t("nav.faq", lang)}
-          </p>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ice-white leading-tight text-balance">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <span className="w-6 h-px bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
+            <p className="font-sans text-[13px] sm:text-sm font-semibold text-[var(--home-orange-light)]">
+              {t("nav.faq", lang)}
+            </p>
+          </div>
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.032em] text-ice-white leading-[1.06] text-balance">
             {t("faqPage.titre", lang)}
           </h1>
           <p className="mt-4 font-sans text-base sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed">

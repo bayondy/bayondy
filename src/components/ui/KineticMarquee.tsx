@@ -19,12 +19,14 @@ export function KineticMarquee() {
     items.map((label, idx) => (
       <span
         key={`${copyPrefix}-${idx}`}
-        className="inline-flex items-center gap-6 px-3 sm:px-5 font-display font-semibold text-lg sm:text-xl tracking-tight text-slate-700 dark:text-zinc-200 whitespace-nowrap"
+        className="inline-flex items-center gap-6 px-4 sm:px-6 font-display font-medium text-base sm:text-lg tracking-[-0.01em] text-slate-700 dark:text-zinc-200 whitespace-nowrap"
       >
         <span
-          className="w-1.5 h-1.5 rotate-45 bg-[var(--home-orange)] shrink-0"
+          className="text-[var(--home-orange)] font-bold select-none"
           aria-hidden="true"
-        />
+        >
+          ·
+        </span>
         <span>{label}</span>
       </span>
     ));

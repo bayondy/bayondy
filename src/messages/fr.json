@@ -78,11 +78,11 @@
   "seo": {
     "nom": "Bayondy Akademi",
     "titreAccueil": "Bayondy Akademi | Formations vidéo en créole haïtien",
-    "description": "Apprenez des compétences numériques et pratiques en créole haïtien sur Bayondy Akademi : cours vidéo sur mobile, suivi et accès rapide via MonCash.",
-    "llmsResume": "Plateforme de formations vidéo en créole haïtien, optimisée pour le mobile et le paiement local MonCash.",
+    "description": "Apprenez des compétences numériques en créole haïtien sur Bayondy Akademi : cours vidéo mobile, suivi de progrès et accès via MonCash & NatCash.",
+    "llmsResume": "Plateforme de formations vidéo en créole haïtien, optimisée pour le mobile avec paiement local instantané via MonCash et NatCash.",
     "ogAlt": "Bayondy Akademi | Formations vidéo en créole haïtien",
     "ogFormationBadge": "Formation en créole",
-    "motsCles": "Bayondy Akademi, formations en créole haïtien, cours vidéo en ligne Haïti, apprentissage numérique créole, formation web Haïti, paiement MonCash"
+    "motsCles": "Bayondy Akademi, formations en créole haïtien, cours vidéo en ligne Haïti, apprentissage numérique créole, formation web Haïti, paiement MonCash, paiement NatCash"
   },
   "accueil": {
     "titre": "Bayondy Akademi",
@@ -177,7 +177,7 @@
     },
     "paiement": {
       "titre": "Paiement local simple",
-      "description": "Payez facilement avec MonCash dès maintenant. NatCash arrive bientôt."
+      "description": "Payez facilement et en toute sécurité avec MonCash ou NatCash."
     },
     "acces": {
       "titre": "Accès automatique",
@@ -216,7 +216,7 @@
     "titreSection": "Foire aux questions",
     "sousTitreSection": "Tout ce que vous devez savoir avant de commencer.",
     "q1": "Comment payer une formation ?",
-    "r1": "Vous pouvez payer directement sur la plateforme avec MonCash dès maintenant. NatCash sera bientôt disponible.",
+    "r1": "Vous pouvez payer directement sur la plateforme avec MonCash ou NatCash. L'accès est débloqué automatiquement dès confirmation.",
     "q2": "Comment obtenir l'accès après paiement ?",
     "r2": "Dès validation du paiement, l'accès à l'ensemble des leçons est débloqué automatiquement sur votre compte.",
     "q3": "Puis-je suivre les cours sur téléphone ?",
@@ -360,7 +360,7 @@
     "titreLigne2Prefix": "sont en ",
     "titreLigne2Accent": "créole.",
     "sousTitre": "Développez des compétences modernes en créole, directement sur votre téléphone.",
-    "metaDescription": "Explorez toutes les formations vidéo en créole haïtien sur Bayondy Akademi : apprentissage pratique sur mobile, suivi de progression et paiement MonCash.",
+    "metaDescription": "Explorez nos formations vidéo en créole haïtien sur Bayondy Akademi : cours pratiques sur mobile, suivi et paiement via MonCash & NatCash.",
     "boutonExplorer": "Découvrir le catalogue",
     "statFormations": "Formations disponibles",
     "statFormationsSingulier": "Formation disponible",
@@ -432,12 +432,12 @@
     "promesse1Desc": "Chaque notion est expliquée clairement dans votre langue maternelle, étape par étape.",
     "promesse2Titre": "Optimisé sur smartphone",
     "promesse2Desc": "Lecteur léger et progression sauvegardée pour apprendre partout, même en déplacement.",
-    "promesse3Titre": "Paiement local MonCash",
+    "promesse3Titre": "Paiement MonCash & NatCash",
     "promesse3Desc": "Réglez en gourdes (HTG) et recevez votre accès automatique dès confirmation.",
     "apercuTitre": "Ce que comprend chaque formation",
     "apercuPoint1": "Vidéos HD structurées par modules",
     "apercuPoint2": "Suivi de progression automatique",
-    "apercuPoint3": "Accès immédiat après paiement MonCash",
+    "apercuPoint3": "Accès immédiat après paiement MonCash ou NatCash",
     "specsBadge": "Détails de la formation",
     "dureeLabel": "Durée totale",
     "structureLabel": "Contenu",
@@ -445,7 +445,7 @@
     "inclus1": "Leçons vidéo HD en créole",
     "inclus2": "Suivi auto sur smartphone",
     "inclus3": "Accès à vie · Révision illimitée",
-    "inclus4": "Paiement unique via MonCash",
+    "inclus4": "Paiement unique via MonCash ou NatCash",
     "navigationRapide": "Aperçu & programme",
     "roadmapBadge": "Prochainement disponible",
     "parcoursFormat": "Format mobile · Vidéos pratiques",
@@ -539,7 +539,7 @@
     "introuvableDescription": "Cette formation n'est pas disponible actuellement dans votre catalogue client.",
     "erreurChargement": "Impossible de charger le catalogue pour le moment.",
     "reessayer": "Réessayer",
-    "paiementDirectInfo": "Paiement sécurisé MonCash · NatCash bientôt disponible",
+    "paiementDirectInfo": "Paiement sécurisé MonCash & NatCash · Accès immédiat",
     "disponiblesCount": "à découvrir",
     "dejaAcquises": "dans vos accès",
     "tousNiveaux": "Tous les niveaux",
@@ -903,7 +903,7 @@
   "faqPage": {
     "titre": "Foire aux questions (FAQ)",
     "sousTitre": "Toutes les réponses sur le fonctionnement de Bayondy Akademi, les formations et les paiements.",
-    "metaDescription": "Toutes les réponses sur Bayondy Akademi : paiement MonCash, accès immédiat aux formations vidéo en créole, suivi sur mobile et assistance."
+    "metaDescription": "Toutes les réponses sur Bayondy Akademi : paiements MonCash & NatCash, accès immédiat aux cours vidéo en créole, mobile et assistance."
   },
   "confidentialite": {
     "badge": "Légal et sécurité",
@@ -1117,19 +1117,19 @@
     "ariaLabel": "Points forts de Bayondy Akademi",
     "item1": "100% en créole haïtien",
     "item2": "Vidéos HD sur mobile",
-    "item3": "Paiement local MonCash",
+    "item3": "Paiement MonCash & NatCash",
     "item4": "Accès immédiat à vie",
     "item5": "Suivi automatique",
     "item6": "Pratique & guidé"
   },
   "contact": {
     "metaTitre": "Contact",
-    "metaDescription": "Contactez Bayondy Akademi sur WhatsApp (+509 3813 3150) ou via notre formulaire en ligne pour toute question sur les formations ou paiements MonCash.",
+    "metaDescription": "Contactez Bayondy Akademi sur WhatsApp (+509 3813 3150) ou via notre formulaire pour toute question sur les formations, MonCash ou NatCash.",
     "badge": "Assistance & Informations",
     "titreLigne1": "Parlons de votre",
     "titreLigne2Prefix": "prochain ",
     "titreLigne2Accent": "projet.",
-    "sousTitre": "Une question sur une formation, un paiement MonCash ou votre compte ? Écrivez-nous directement sur WhatsApp ou via le formulaire.",
+    "sousTitre": "Une question sur une formation, un paiement MonCash ou NatCash, ou votre compte ? Écrivez-nous directement sur WhatsApp ou via le formulaire.",
     "ctaWhatsapp": "Écrire sur WhatsApp",
     "ctaFormulaire": "Envoyer un message",
     "metaEnLigne": "100% en ligne",

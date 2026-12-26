@@ -42,7 +42,7 @@ export function Footer() {
 
           {/* Colonne 2 : Navigation */}
           <div className="lg:col-span-2">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400 mb-4">
+            <p className="font-sans text-[13px] font-semibold text-ice-white mb-4">
               {t("footer.navigationTitre")}
             </p>
             <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
@@ -91,7 +91,7 @@ export function Footer() {
 
           {/* Colonne 3 : Réseaux sociaux */}
           <div className="lg:col-span-3">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400 mb-4">
+            <p className="font-sans text-[13px] font-semibold text-ice-white mb-4">
               {t("footer.reseauxTitre")}
             </p>
             <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
@@ -117,7 +117,7 @@ export function Footer() {
 
           {/* Colonne 4 : Légal */}
           <div className="lg:col-span-2">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-zinc-400 mb-4">
+            <p className="font-sans text-[13px] font-semibold text-ice-white mb-4">
               {t("footer.legalTitre")}
             </p>
             <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
