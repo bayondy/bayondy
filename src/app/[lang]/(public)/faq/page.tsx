@@ -134,7 +134,7 @@ export default async function FaqPage({ params }: PageProps) {
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
             <Link
               href={localizePath("/contact", lang)}
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#FF5B22] hover:brightness-110 text-[#07080A] font-sans text-sm font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#914bf1] hover:brightness-110 text-[#07080A] font-sans text-sm font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
             >
               <span>{t("catalogue.aideContactBouton", lang)}</span>
               <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />

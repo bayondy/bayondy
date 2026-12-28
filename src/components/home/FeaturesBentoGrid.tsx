@@ -33,7 +33,7 @@ export function FeaturesBentoGrid() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse 58% 58% at 92% 10%, rgba(255,91,34,0.16) 0%, rgba(255,91,34,0.04) 45%, transparent 72%)",
+                "radial-gradient(ellipse 58% 58% at 92% 10%, rgba(145, 75, 241,0.16) 0%, rgba(145, 75, 241,0.04) 45%, transparent 72%)",
             }}
             aria-hidden="true"
           />
@@ -62,7 +62,7 @@ export function FeaturesBentoGrid() {
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <span
-                  className="w-7 h-7 rounded-full bg-[#FF5B22] text-white flex items-center justify-center shrink-0"
+                  className="w-7 h-7 rounded-full bg-[#914bf1] text-white flex items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
                   <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
@@ -81,7 +81,7 @@ export function FeaturesBentoGrid() {
               aria-hidden="true"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#FF5B22] to-[#FF8A60] animate-bar-fill"
+                className="h-full rounded-full bg-gradient-to-r from-[#914bf1] to-[#a870f6] animate-bar-fill"
                 style={{ width: `${lessonMilestonePct}%` }}
               />
             </div>

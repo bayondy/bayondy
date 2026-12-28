@@ -60,10 +60,10 @@ export function CourseDescription({
               {block.items.map((item, itemIdx) => (
                 <li
                   key={itemIdx}
-                  className="flex items-start gap-3 font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/80 leading-relaxed"
+                  className="flex items-start gap-3 font-sans text-sm sm:text-base text-[#5f5b55] leading-relaxed"
                 >
                   <span
-                    className="mt-1 w-5 h-5 rounded-full bg-brand/12 border border-brand/25 text-brand-light flex items-center justify-center shrink-0"
+                    className="mt-0.5 w-5 h-5 rounded-md bg-[#f3ecfe] border border-[#914bf1]/25 text-[#914bf1] flex items-center justify-center shrink-0"
                     aria-hidden="true"
                   >
                     <Check className="w-3 h-3" strokeWidth={2.5} />
@@ -81,9 +81,9 @@ export function CourseDescription({
               {block.items.map((item, itemIdx) => (
                 <li
                   key={itemIdx}
-                  className="flex items-start gap-3 font-sans text-sm sm:text-base text-slate-700 dark:text-ice-white/80 leading-relaxed"
+                  className="flex items-start gap-3 font-sans text-sm sm:text-base text-[#5f5b55] leading-relaxed"
                 >
-                  <span className="mt-0.5 w-6 h-6 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] text-brand-light font-mono text-xs font-semibold tabular-nums flex items-center justify-center shrink-0">
+                  <span className="mt-0.5 w-6 h-6 rounded-md bg-white border border-[#914bf1]/25 text-[#914bf1] font-mono text-xs font-semibold tabular-nums shadow-tag flex items-center justify-center shrink-0">
                     {String(itemIdx + 1).padStart(2, "0")}
                   </span>
                   <span className="min-w-0 flex-1">{renderInlineText(item)}</span>

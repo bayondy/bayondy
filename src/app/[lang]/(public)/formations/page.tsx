@@ -1,26 +1,11 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  ChevronRight,
-  Clock,
-  Languages,
-  MessageCircle,
-  PlayCircle,
-  ShieldCheck,
-  Smartphone,
-} from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CourseFilters } from "@/components/course/CourseFilters";
-import { PortalSymbol } from "@/components/ui/PortalSymbol";
-import { Reveal } from "@/components/ui/Reveal";
-import { HeroUnderlineWord } from "@/components/ui/HeroUnderlineWord";
-import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
+import { EyebrowTag } from "@/components/templyo/EyebrowTag";
+import { HowItWorksSection } from "@/components/templyo/HowItWorksSection";
+import { FinalCtaSection } from "@/components/templyo/FinalCtaSection";
 import { getPublishedCourses } from "@/lib/courses/queries";
 import { computeCatalogStats } from "@/lib/courses/catalog";
 import { t } from "@/lib/i18n";
@@ -28,8 +13,6 @@ import type { AppLang } from "@/lib/i18n/config";
 import { buildLocalizedMetadata, resolvePageLang } from "@/lib/i18n/metadata";
 import { localizePath } from "@/lib/i18n/routing";
 import { getSiteUrl, SITE_NAME } from "@/lib/site";
-
-const WHATSAPP_URL = "https://wa.me/50938133150";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
@@ -51,13 +34,13 @@ export async function generateMetadata({
 
 function CatalogSkeleton() {
   return (
-    <div className="space-y-8 animate-pulse" aria-busy="true">
-      <div className="h-44 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)]" />
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        {[0, 1, 2].map((i) => (
+    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 space-y-8 animate-pulse" aria-busy="true">
+      <div className="h-28 rounded-xl bg-white border border-[#e7e2da]" />
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            className="h-80 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)]"
+            className="h-80 rounded-xl bg-white border border-[#e7e2da]"
           />
         ))}
       </div>
@@ -68,8 +51,7 @@ function CatalogSkeleton() {
 async function CatalogContent({ lang }: { lang: AppLang }) {
   const courses = await getPublishedCourses();
   const { totalCourses, totalModules, totalLessons } = computeCatalogStats(courses);
-  const faqHref = localizePath("/faq", lang);
-  const contactHref = localizePath("/contact", lang);
+  const isKr = lang === "kr";
   const siteUrl = getSiteUrl();
   const catalogUrl = `${siteUrl}${localizePath("/formations", lang)}`;
   const homeUrl = `${siteUrl}${localizePath("/", lang)}`;
@@ -80,12 +62,8 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
     name: t("catalogue.titre", lang),
     description: t("catalogue.metaDescription", lang),
     url: catalogUrl,
-    inLanguage: lang === "kr" ? "ht" : "fr",
-    isPartOf: {
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: siteUrl,
-    },
+    inLanguage: isKr ? "ht" : "fr",
+    isPartOf: { "@type": "WebSite", name: SITE_NAME, url: siteUrl },
     ...(courses.length > 0
       ? {
           mainEntity: {
@@ -106,20 +84,31 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: SITE_NAME,
-        item: homeUrl,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: t("catalogue.titre", lang),
-        item: catalogUrl,
-      },
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: homeUrl },
+      { "@type": "ListItem", position: 2, name: t("catalogue.titre", lang), item: catalogUrl },
     ],
   };
+
+  const howSteps = [
+    {
+      title: isKr ? "Chwazi fòmasyon an" : "Choisissez votre formation",
+      description: isKr
+        ? "Aksede rapid ak MonCash oswa NatCash an yon sèl klik."
+        : "Parcourez le catalogue et débloquez votre accès avec MonCash ou NatCash en un clic.",
+    },
+    {
+      title: isKr ? "Aprann nan ritm pa w" : "Apprenez à votre rythme",
+      description: isKr
+        ? "Videyo klè, pwojè pratik ak egzèsis etap pa etap sou telefòn oswa òdinatè."
+        : "Des leçons claires, des projets concrets et des ressources modifiables partout.",
+    },
+    {
+      title: isKr ? "Pibliye & lanse" : "Lancez vos projets",
+      description: isKr
+        ? "Aplike sa w aprann pou kreye pwòp pwojè w oswa sèvis pa w."
+        : "Publiez vos créations, décrochez vos premiers clients et passez à l'action.",
+    },
+  ];
 
   return (
     <>
@@ -136,308 +125,106 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
         }}
       />
 
-      {/* 1. Split Hero Éditorial du Catalogue */}
-      <section className="relative w-full pt-10 pb-10 sm:pt-16 sm:pb-14 overflow-hidden bg-transparent transition-colors duration-200">
-        <div
-          className="absolute inset-x-0 top-0 h-[420px] pointer-events-none opacity-0 dark:opacity-85"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 55% at 50% 0%, var(--brand-glow) 0%, var(--brand-glow-soft) 48%, transparent 78%)",
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-5 sm:space-y-6">
-              <div className="animate-hero-1 inline-flex items-center gap-3">
-                <span className="w-6 h-px bg-[var(--home-orange)] shrink-0" aria-hidden="true" />
-                <p className="font-sans text-[13px] sm:text-sm text-[var(--home-orange-light)] font-semibold">
-                  {SITE_NAME} · {t("catalogue.badge", lang)}
-                </p>
-              </div>
-
-              <h1 className="animate-hero-2 font-display font-extrabold text-[2.1rem] sm:text-5xl lg:text-[3.4rem] tracking-[-0.035em] text-ice-white leading-[1.06] text-balance">
-                <span className="block">{t("catalogue.titreLigne1", lang)}</span>
-                <span className="block mt-1">
-                  {t("catalogue.titreLigne2Prefix", lang)}
-                  <HeroUnderlineWord>
-                    {t("catalogue.titreLigne2Accent", lang)}
-                  </HeroUnderlineWord>
-                </span>
+      {/* 1. Header + 3 KPI Stat Cards + 3-column Grid (templates.html layout) */}
+      <section className="border-b border-[#e7e2da] py-16 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <EyebrowTag label={isKr ? "Fòmasyon" : "Formations"} />
+              <h1 className="mt-5 font-heading text-balance text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#141414] sm:text-5xl">
+                {t("catalogue.titre", lang)}
               </h1>
-
-              <p className="animate-hero-2 font-sans text-[15px] sm:text-lg text-slate-700 dark:text-zinc-300 leading-relaxed max-w-xl text-balance">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#5f5b55]">
                 {t("catalogue.sousTitre", lang)}
               </p>
-
-              <div className="animate-hero-3 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 sm:gap-5 pt-1">
-                {totalCourses > 0 ? (
-                  <a
-                    href="#disponibles"
-                    className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap shrink-0"
-                  >
-                    <span>{t("catalogue.boutonExplorer", lang)}</span>
-                    <ArrowDown className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link
-                    href={contactHref}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all duration-200 whitespace-nowrap shrink-0"
-                  >
-                    <span>{t("catalogue.aideContactBouton", lang)}</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                  </Link>
-                )}
-
-                {(totalCourses > 0 || totalModules > 0 || totalLessons > 0) && (
-                  <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 font-sans font-medium tabular-nums">
-                    {totalCourses > 0 && (
-                      <div className="inline-flex items-baseline gap-1.5">
-                        <span className="font-mono font-bold text-[var(--home-orange-light)]">
-                          {String(totalCourses).padStart(2, "0")}
-                        </span>
-                        <span>
-                          {totalCourses > 1
-                            ? t("catalogue.statFormations", lang)
-                            : t("catalogue.statFormationsSingulier", lang)}
-                        </span>
-                      </div>
-                    )}
-
-                    {totalCourses > 0 && totalModules > 0 && (
-                      <span className="text-slate-400 dark:text-zinc-600" aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-
-                    {totalModules > 0 && (
-                      <div className="inline-flex items-baseline gap-1.5">
-                        <span className="font-mono font-bold text-[var(--home-orange-light)]">
-                          {String(totalModules).padStart(2, "0")}
-                        </span>
-                        <span>
-                          {totalModules > 1
-                            ? t("catalogue.statModules", lang)
-                            : t("catalogue.statModulesSingulier", lang)}
-                        </span>
-                      </div>
-                    )}
-
-                    {(totalCourses > 0 || totalModules > 0) && totalLessons > 0 && (
-                      <span className="text-slate-400 dark:text-zinc-600" aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-
-                    {totalLessons > 0 && (
-                      <div className="inline-flex items-baseline gap-1.5">
-                        <span className="font-mono font-bold text-[var(--home-orange-light)]">
-                          {String(totalLessons).padStart(2, "0")}
-                        </span>
-                        <span>
-                          {totalLessons > 1
-                            ? t("catalogue.statLecons", lang)
-                            : t("catalogue.statLeconsSingulier", lang)}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
             </div>
 
-            {/* Colonne droite : Fiche studio structurée (ce que comprend chaque formation) */}
-            <div className="lg:col-span-5 animate-hero-4 flex">
-              <div className="w-full rounded-2xl surface-contrast border border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden">
-                <div
-                  className="pointer-events-none absolute -top-20 -right-16 w-52 h-52 rounded-full opacity-50"
-                  style={{
-                    background:
-                      "radial-gradient(circle, rgba(255, 91, 34, 0.22) 0%, transparent 70%)",
-                  }}
-                  aria-hidden="true"
-                />
+            <div className="flex flex-wrap items-stretch gap-3" aria-label="Statistiques du catalogue">
+              <div className="flex min-w-[108px] flex-col justify-center rounded-xl border border-[#e7e2da] bg-white px-5 py-3.5 shadow-nudge">
+                <span className="font-heading text-2xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums">
+                  {totalCourses}
+                </span>
+                <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
+                  {isKr ? "Fòmasyon" : "Formations"}
+                </span>
+              </div>
 
-                <div className="relative z-10 flex items-center justify-between gap-3 pb-3.5 border-b border-white/10">
-                  <p className="font-display text-sm font-semibold text-white tracking-tight">
-                    {t("catalogue.apercuTitre", lang)}
-                  </p>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <PaymentBrandLogo method="moncash" size="xs" />
-                    <PaymentBrandLogo method="natcash" size="xs" />
-                  </div>
-                </div>
+              <div className="flex min-w-[108px] flex-col justify-center rounded-xl border border-[#e7e2da] bg-white px-5 py-3.5 shadow-nudge">
+                <span className="font-heading text-2xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums">
+                  {totalModules}
+                </span>
+                <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
+                  {isKr ? "Modil" : "Modules"}
+                </span>
+              </div>
 
-                <ul className="relative z-10 divide-y divide-white/10 text-[14.5px] font-sans text-zinc-200 flex-1 flex flex-col justify-center">
-                  <li className="py-3 first:pt-0 flex items-start gap-3">
-                    <PlayCircle
-                      className="w-4 h-4 text-[#FF885C] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-snug">{t("catalogue.apercuPoint1", lang)}</span>
-                  </li>
-                  <li className="py-3 flex items-start gap-3">
-                    <BarChart3
-                      className="w-4 h-4 text-[#FF885C] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-snug">{t("catalogue.apercuPoint2", lang)}</span>
-                  </li>
-                  <li className="py-3 last:pb-0 flex items-start gap-3">
-                    <CheckCircle2
-                      className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-snug">{t("catalogue.apercuPoint3", lang)}</span>
-                  </li>
-                </ul>
+              <div className="flex min-w-[108px] flex-col justify-center rounded-xl border border-[#e7e2da] bg-white px-5 py-3.5 shadow-nudge">
+                <span className="font-heading text-2xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums">
+                  {totalLessons}
+                </span>
+                <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
+                  {isKr ? "Leson" : "Leçons"}
+                </span>
               </div>
             </div>
+          </div>
+
+          <div className="mt-12">
+            {courses.length === 0 ? (
+              <div className="rounded-xl border border-[#e7e2da] bg-white p-10 text-center shadow-nudge">
+                <h2 className="font-heading text-2xl font-medium text-[#141414]">
+                  {t("catalogue.vide", lang)}
+                </h2>
+                <p className="mt-3 text-[#5f5b55] max-w-lg mx-auto">
+                  {t("catalogue.videDescription", lang)}
+                </p>
+              </div>
+            ) : (
+              <CourseFilters courses={courses} />
+            )}
           </div>
         </div>
       </section>
 
-      {/* 2. Corps du catalogue */}
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24 sm:pb-24 space-y-10 sm:space-y-12">
-        {courses.length === 0 ? (
-          <section className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                  <PortalSymbol accent="brand" size={26} className="opacity-95" />
-                </div>
-                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[var(--home-orange-light)]">
-                  <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t("catalogue.roadmapBadge", lang)}</span>
-                </span>
-              </div>
-              <div className="space-y-2">
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-ice-white tracking-tight text-balance">
-                  {t("catalogue.vide", lang)}
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-300 max-w-xl leading-relaxed">
-                  {t("catalogue.videDescription", lang)}
-                </p>
-              </div>
-            </div>
+      {/* 2. How It Works Section */}
+      <HowItWorksSection
+        eyebrow={isKr ? "Kijan sa mache" : "Comment ça marche"}
+        heading={
+          isKr
+            ? "Etap fasil pou nouvo pwojè w la."
+            : "Des étapes simples vers vos objectifs."
+        }
+        description={
+          isKr
+            ? "Soti nan lide rive nan pwojè reyèl san w pa kòmanse nan vid."
+            : "De la découverte à la maîtrise sans partir d'une page blanche."
+        }
+        steps={howSteps}
+        buttonLabel={isKr ? "Kòmanse kounye a" : "Commencer"}
+        liveDomain="bayondy.com"
+      />
 
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch gap-3">
-              <Link
-                href={localizePath("/inscription", lang)}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--home-orange)] hover:brightness-110 text-[var(--home-orange-fg)] font-sans text-sm font-semibold transition-all whitespace-nowrap"
-              >
-                <span>{t("final.cta", lang)}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-              </Link>
-              <Link
-                href={faqHref}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] hover:border-[var(--home-orange)]/45 text-ice-white font-sans text-sm font-semibold transition-colors whitespace-nowrap"
-              >
-                <span>{t("catalogue.aideBouton", lang)}</span>
-              </Link>
-            </div>
-          </section>
-        ) : (
-          <CourseFilters courses={courses} />
-        )}
-
-        {/* 3. Bandeau 3 atouts */}
-        <section
-          aria-label={t("catalogue.apercuTitre", lang)}
-          className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-subtle)] overflow-hidden"
-        >
-          {[
-            {
-              num: "01",
-              title: t("catalogue.promesse1Titre", lang),
-              desc: t("catalogue.promesse1Desc", lang),
-              Icon: Languages,
-            },
-            {
-              num: "02",
-              title: t("catalogue.promesse2Titre", lang),
-              desc: t("catalogue.promesse2Desc", lang),
-              Icon: Smartphone,
-            },
-            {
-              num: "03",
-              title: t("catalogue.promesse3Titre", lang),
-              desc: t("catalogue.promesse3Desc", lang),
-              Icon: ShieldCheck,
-            },
-          ].map(({ num, title, desc, Icon }) => (
-            <div key={num} className="p-5 sm:p-6 flex items-start gap-3.5 min-w-0 h-full">
-              <span className="w-10 h-10 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] text-[var(--home-orange-light)] flex items-center justify-center shrink-0 mt-0.5">
-                <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-              </span>
-              <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] font-bold text-[var(--home-orange-light)] tabular-nums">
-                    {num}
-                  </span>
-                  <h2 className="font-display font-semibold text-sm sm:text-base text-ice-white leading-snug">
-                    {title}
-                  </h2>
-                </div>
-                <p className="font-sans text-xs sm:text-[13px] text-slate-700 dark:text-zinc-300 leading-relaxed">
-                  {desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </section>
-
-        {/* 4. Bandeau d'aide & contact */}
-        <Reveal delayMs={60}>
-          <section className="rounded-2xl surface-contrast border border-white/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative overflow-hidden">
-            <div
-              className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-50"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(255, 91, 34, 0.22) 0%, transparent 68%)",
-              }}
-              aria-hidden="true"
-            />
-            <div className="relative z-10 space-y-1.5 max-w-xl">
-              <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
-                {t("catalogue.aideTitre", lang)}
-              </h2>
-              <p className="font-sans text-sm sm:text-base text-zinc-300">
-                {t("aide.sousTitre", lang)}
-              </p>
-            </div>
-
-            <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-              <Link
-                href={contactHref}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-[#FF5B22] hover:brightness-110 text-[#07080A] text-sm font-semibold transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
-              >
-                <span>{t("catalogue.aideContactBouton", lang)}</span>
-                <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-              </Link>
-
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-sm font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
-              >
-                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>WhatsApp</span>
-              </a>
-
-              <Link
-                href={faqHref}
-                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors whitespace-nowrap"
-              >
-                <span>{t("catalogue.aideBouton", lang)}</span>
-                <ChevronRight className="w-4 h-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-        </Reveal>
-      </div>
+      {/* 3. Final Dark CTA Banner */}
+      <FinalCtaSection
+        eyebrow={isKr ? "Pare lè w pare" : "Prêt quand vous l'êtes"}
+        heading={
+          isKr
+            ? "Lanse avni w jodi a."
+            : "Lancez votre parcours aujourd'hui."
+        }
+        description={
+          isKr
+            ? "Chwazi yon fòmasyon, suiv li nan ritm pa w, epi pase nan aksyon nan kèk etap."
+            : "Choisissez une formation, apprenez à votre rythme et passez à l'action en quelques étapes simples."
+        }
+        primaryLabel={isKr ? "Dekouvri fòmasyon yo" : "Découvrir les formations"}
+        primaryHref={localizePath("/formations", lang)}
+        secondaryLabel={isKr ? "Kijan sa mache" : "Comment ça marche"}
+        secondaryHref="#how-it-works"
+        metaText={`${
+          courses.length > 0 ? `${courses.length} formations · ` : ""
+        }MonCash & NatCash · Accès immédiat`}
+      />
     </>
   );
 }
@@ -447,21 +234,11 @@ export default async function FormationsPage({ params }: PageProps) {
   const lang = resolvePageLang(rawLang);
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-ice-white selection:bg-brand/30 selection:text-brand-light overflow-x-clip">
+    <div className="min-h-screen flex flex-col text-[#141414] overflow-x-clip">
       <Navbar />
 
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="flex-1 flex flex-col home-orange selection:bg-[var(--home-orange)]/30 selection:text-[var(--home-orange-light)] focus:outline-none"
-      >
-        <Suspense
-          fallback={
-            <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-12">
-              <CatalogSkeleton />
-            </div>
-          }
-        >
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <Suspense fallback={<CatalogSkeleton />}>
           <CatalogContent lang={lang} />
         </Suspense>
       </main>

@@ -29,8 +29,8 @@ import {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A0D14" },
+    { media: "(prefers-color-scheme: light)", color: "#914bf1" },
+    { media: "(prefers-color-scheme: dark)", color: "#914bf1" },
   ],
 };
 
@@ -89,6 +89,16 @@ export async function generateMetadata({
     publisher: SITE_NAME,
     category: "education",
     manifest: "/manifest.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.ico", sizes: "any" },
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: "/favicon.ico",
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    },
     formatDetection: {
       email: false,
       address: false,
@@ -170,8 +180,8 @@ export default async function RootLangLayout({
     logo: {
       "@type": "ImageObject",
       url: `${siteUrl}${SITE_ICON_PATH}`,
-      width: 192,
-      height: 192,
+      width: 512,
+      height: 512,
     },
     description: t("seo.description", appLang),
     inLanguage: ["fr", "ht"],
@@ -194,12 +204,12 @@ export default async function RootLangLayout({
     <html
       lang={htmlLang}
       suppressHydrationWarning
-      className={`dark ${fontClassNames}`}
+      className={`light ${fontClassNames}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="min-h-screen bg-obsidian text-ice-white font-sans antialiased flex flex-col relative">
+      <body className="min-h-screen grid-bg text-ink font-sans antialiased flex flex-col relative">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

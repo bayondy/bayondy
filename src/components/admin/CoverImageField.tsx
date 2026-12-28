@@ -183,7 +183,7 @@ export function CoverImageField({
       />
 
       {trimmed ? (
-        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,320px)_1fr] gap-4 items-start p-4 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-strong)]">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,320px)_1fr] gap-4 items-start p-4 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)]">
           <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-deep-navy border border-[var(--border-subtle)]">
             {hasValidPreview ? (
               <Image
@@ -244,7 +244,7 @@ export function CoverImageField({
           }}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
-          className={`rounded-2xl border-2 border-dashed transition-colors ${
+          className={`rounded-xl border-2 border-dashed transition-colors ${
             dragging
               ? "border-brand bg-brand/10"
               : "border-[var(--border-strong)] bg-[var(--surface-well)] hover:border-brand/45"
@@ -254,9 +254,9 @@ export function CoverImageField({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="w-full min-h-[148px] px-5 py-6 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-2xl"
+            className="w-full min-h-[148px] px-5 py-6 flex flex-col items-center justify-center gap-2.5 text-center cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-xl"
           >
-            <div className="w-11 h-11 rounded-2xl bg-[var(--surface-active)] dark:bg-brand/15 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-brand-light flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[var(--surface-active)] dark:bg-brand/15 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-brand-light flex items-center justify-center">
               {uploading ? (
                 <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
               ) : (

@@ -33,7 +33,7 @@ function AccessDenied() {
           className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-ice-white hover:text-brand-light transition-colors rounded-lg py-1"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#914bf1] to-brand-dark dark:from-[#914bf1] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
             aria-hidden="true"
           >
             B
@@ -49,8 +49,8 @@ function AccessDenied() {
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center text-center py-12">
-        <div className="animate-hero-1 max-w-md w-full rounded-3xl surface-glass border border-[var(--border-subtle)] p-8 space-y-6">
-          <div className="w-14 h-14 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 flex items-center justify-center mx-auto text-red-600 dark:text-red-400">
+        <div className="animate-hero-1 max-w-md w-full rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] p-8 space-y-6">
+          <div className="w-14 h-14 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 flex items-center justify-center mx-auto text-red-600 dark:text-red-400">
             <Lock className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
           </div>
           <div className="space-y-2">
@@ -63,7 +63,7 @@ function AccessDenied() {
           </div>
           <Link
             href={localize("/")}
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] hover:brightness-105 font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 rounded-full bg-gradient-to-b from-[#914bf1] to-brand-dark dark:from-[#914bf1] dark:to-brand text-[var(--brand-fg)] hover:brightness-105 font-sans font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             {t("erreur404.retourAccueil")}
           </Link>
@@ -135,16 +135,16 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-lg flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                 active
-                  ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  ? "bg-[#141414] text-white shadow-[2px_2px_0_#914bf1] font-semibold"
+                  : "text-[#5f5b55] hover:text-[#141414] hover:bg-[#faf8f5]"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0 truncate">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    active ? "text-[#FF5B22] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
+                    active ? "text-[#914bf1] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />
@@ -166,16 +166,16 @@ function AdminSidebarLinks({ onNavigate }: { onNavigate?: () => void }) {
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-lg flex items-center justify-between gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                 active
-                  ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-zinc-200 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  ? "bg-[#141414] text-white shadow-[2px_2px_0_#914bf1] font-semibold"
+                  : "text-[#5f5b55] hover:text-[#141414] hover:bg-[#faf8f5]"
               }`}
             >
               <span className="flex items-center gap-3 min-w-0 truncate">
                 <Icon
                   className={`w-4 h-4 shrink-0 ${
-                    active ? "text-[#FF5B22] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
+                    active ? "text-[#914bf1] dark:text-[#07080A]" : "text-slate-500 dark:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />
@@ -228,16 +228,18 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <Link
           href="/admin"
           onClick={onNavigate}
-          className="inline-flex items-center gap-2 font-display font-bold text-base tracking-tight text-ice-white hover:text-brand-light transition-colors rounded-lg py-1 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="inline-flex items-center gap-2.5 font-heading font-bold text-base tracking-tight text-[#141414] hover:text-[#914bf1] transition-colors rounded-lg py-1 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] inline-flex items-center justify-center font-display font-bold text-sm shadow-sm shadow-[var(--brand-glow)] shrink-0"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#914bf1] shadow-[2px_2px_0_#141414]"
+            style={{ width: 32, height: 32 }}
             aria-hidden="true"
           >
-            B
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/knot.svg" alt="" width={18} height={18} className="h-[58%] w-auto" />
           </span>
           <span className="truncate">{t("accueil.titre")}</span>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-brand-light shrink-0">
+          <span className="font-mono text-[10px] uppercase tracking-widest text-[#914bf1] shrink-0">
             Admin
           </span>
         </Link>
@@ -253,7 +255,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <LanguageSwitcher variant="segmented" className="w-full" onAfterSelect={onNavigate} />
           </Suspense>
         </div>
-        <div className="p-2.5 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center gap-2.5">
+        <div className="p-2.5 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-full bg-[var(--surface-active)] dark:bg-brand/15 border border-[var(--home-orange-vivid)]/40 dark:border-brand/35 text-brand-light font-display font-bold text-sm flex items-center justify-center shrink-0">
             {initial}
           </div>
@@ -281,10 +283,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex bg-transparent text-ice-white overflow-x-clip">
+    <div className="min-h-screen flex grid-bg text-[#141414] overflow-x-clip">
       <meta name="robots" content="noindex" />
 
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-[var(--surface-sidebar)] backdrop-blur-xl border-r border-[var(--border-subtle)] sticky top-0 h-dvh">
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-white border-r border-[#e7e2da] sticky top-0 h-dvh">
         {renderSidebar()}
       </aside>
 
@@ -328,13 +330,13 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </AnimatePresence>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 lg:px-8 bg-[var(--surface-nav)] backdrop-blur-xl border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 lg:px-8 bg-white/85 backdrop-blur border-b border-[#e7e2da] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label={t("admin.navigation")}
-              className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--surface-glass)] text-ice-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
+              className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-white shadow-nudge)] text-ice-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -350,7 +352,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <ThemeToggle variant="segmented" />
             <Link
               href={localize("/")}
-              className="min-h-[44px] px-4 py-2 rounded-full surface-glass border border-[var(--border-strong)] hover:border-brand/50 text-ice-white font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+              className="min-h-[38px] px-4 py-1.5 rounded-lg border border-[#d5cfc5] bg-white hover:border-[#141414] hover:shadow-[3px_3px_0_rgba(145,75,241,0.55)] text-[#141414] font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 shadow-nudge-ink transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">{t("erreur404.retourAccueil")}</span>

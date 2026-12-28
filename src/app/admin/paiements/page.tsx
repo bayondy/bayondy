@@ -173,7 +173,7 @@ export default function AdminPaiementsPage() {
             setConfirmOpen(true);
           }}
           disabled={!canClearHistory}
-          className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full border border-red-300 dark:border-red-500/35 bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-500/20 font-sans font-semibold text-sm transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 shrink-0 whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2 rounded-lg border border-red-300 bg-red-50 text-red-700 hover:bg-red-100 font-sans font-medium text-sm shadow-nudge transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 shrink-0 whitespace-nowrap self-start sm:self-auto"
         >
           <Trash2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{t("admin.paiements.supprimerHistorique")}</span>
@@ -193,7 +193,7 @@ export default function AdminPaiementsPage() {
       {/* Real Payment Summary Strip */}
       {!loading && payments.length > 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 sm:p-5 rounded-2xl surface-glass border border-[var(--border-subtle)]">
+          <div className="p-4 sm:p-5 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]">
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
               {t("admin.paiements.totalHTG")}
             </span>
@@ -201,7 +201,7 @@ export default function AdminPaiementsPage() {
               {formatLocaleNumber(summary.totalHTG, lang)} HTG
             </span>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl surface-glass border border-[var(--border-subtle)]">
+          <div className="p-4 sm:p-5 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]">
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
               {t("admin.paiements.totalUSD")}
             </span>
@@ -209,7 +209,7 @@ export default function AdminPaiementsPage() {
               {formatLocaleNumber(summary.totalUSD, lang)} USD
             </span>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl surface-glass border border-[var(--border-subtle)]">
+          <div className="p-4 sm:p-5 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]">
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
               {t("admin.paiements.payes")}
             </span>
@@ -217,7 +217,7 @@ export default function AdminPaiementsPage() {
               {summary.paidCount}
             </span>
           </div>
-          <div className="p-4 sm:p-5 rounded-2xl surface-glass border border-[var(--border-subtle)]">
+          <div className="p-4 sm:p-5 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]">
             <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-slate-600 dark:text-ice-white/55 block">
               {t("admin.paiements.enAttente")}
             </span>
@@ -247,7 +247,7 @@ export default function AdminPaiementsPage() {
           </div>
 
           <div
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start lg:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start lg:self-auto"
             role="group"
             aria-label={t("admin.paiements.titre")}
           >
@@ -269,7 +269,7 @@ export default function AdminPaiementsPage() {
                   aria-pressed={active}
                   className={`min-h-[44px] px-3 py-1.5 rounded-full font-sans text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                     active
-                      ? "bg-[#12141B] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
+                      ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
                       : "text-slate-700 dark:text-ice-white/70 hover:text-slate-950 dark:hover:text-ice-white"
                   }`}
                 >
@@ -290,11 +290,11 @@ export default function AdminPaiementsPage() {
       {loading && payments.length === 0 ? (
         <div className="space-y-3 animate-pulse">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-14 rounded-2xl surface-glass border border-[var(--border-subtle)]" />
+              <div key={i} className="h-14 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]" />
             ))}
           </div>
         ) : filteredPayments.length === 0 ? (
-          <div className="p-10 text-center rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-3">
+          <div className="p-10 text-center rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] space-y-3">
             <CreditCard className="w-11 h-11 text-slate-600 dark:text-ice-white/25 mx-auto" strokeWidth={1.5} aria-hidden="true" />
             <p className="font-sans text-slate-600 dark:text-ice-white/60 text-sm">
               {t("admin.paiements.vide")}
@@ -302,7 +302,7 @@ export default function AdminPaiementsPage() {
           </div>
         ) : (
           <>
-            <div className="rounded-2xl surface-glass border border-[var(--border-subtle)] overflow-hidden">
+            <div className="rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm font-sans min-w-[700px]">
                   <thead>
@@ -369,7 +369,7 @@ export default function AdminPaiementsPage() {
                 type="button"
                 onClick={() => loadMore(nextCursor)}
                 disabled={loading}
-                className="w-full min-h-[46px] py-2.5 rounded-full bg-white dark:bg-[var(--surface-elevated)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-slate-800 dark:text-ice-white/80 hover:text-slate-950 dark:hover:text-ice-white hover:border-brand/40 font-sans font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="w-full min-h-[42px] py-2 rounded-lg bg-white border border-[#d5cfc5] shadow-nudge-ink text-[#141414] hover:border-[#141414] font-sans font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
               >
               {loading ? t("admin.chargement") : t("admin.paiements.voirPlus")}
             </button>

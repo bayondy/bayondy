@@ -20,6 +20,7 @@ import {
 import { useRequireAuth } from "@/lib/auth/useRequireAuth";
 import { StudentShell } from "@/components/student/StudentShell";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
+import { EyebrowTag } from "@/components/templyo/EyebrowTag";
 import {
   getAllCoursesForAdmin,
   getCourseByIdForStudent,
@@ -181,12 +182,12 @@ export function ProgressionClient() {
     >
       {authLoading || dataLoading ? (
         <div className="space-y-8 animate-pulse" aria-hidden="true">
-          <div className="h-60 rounded-3xl surface-contrast border border-white/12" />
+          <div className="h-60 rounded-xl bg-[#141414] border border-[#141414]" />
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="h-32 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]"
+                className="h-32 rounded-xl bg-white border border-[#e7e2da]"
               />
             ))}
           </div>
@@ -194,23 +195,23 @@ export function ProgressionClient() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-[460px] rounded-2xl bg-deep-navy border border-[var(--border-subtle)]"
+                className="h-[460px] rounded-xl bg-white border border-[#e7e2da]"
               />
             ))}
           </div>
         </div>
       ) : error ? (
-        <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-2xl bg-deep-navy border border-red-200 dark:border-red-500/20 shadow-[var(--card-shadow)] my-8 max-w-lg mx-auto">
-          <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-4">
+        <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-xl bg-white border border-red-200 shadow-nudge my-8 max-w-lg mx-auto">
+          <div className="w-12 h-12 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-red-600 mb-4">
             <AlertTriangle className="w-6 h-6" aria-hidden="true" />
           </div>
-          <p className="font-sans text-sm text-slate-700 dark:text-zinc-200 mb-6">
+          <p className="font-sans text-sm text-[#5f5b55] mb-6">
             {error}
           </p>
           <button
             type="button"
             onClick={handleRetry}
-            className="min-h-[44px] px-6 py-2.5 rounded-full bg-[var(--surface-elevated)] hover:border-brand/50 border border-[var(--border-strong)] text-ice-white font-sans text-sm inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light cursor-pointer"
+            className="min-h-[42px] px-5 py-2 rounded-lg bg-white hover:border-[#141414] border border-[#d5cfc5] text-[#141414] font-sans text-sm font-medium shadow-nudge-ink inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>{t("progressionPage.reessayer")}</span>
@@ -218,45 +219,32 @@ export function ProgressionClient() {
         </div>
       ) : (
         <div className="space-y-8 sm:space-y-10">
-          {/* Dark Obsidian Hero Banner inspired by reference */}
-          <section className="relative overflow-hidden rounded-3xl surface-contrast border border-white/12 text-white px-6 py-7 sm:px-9 sm:py-9">
-            <div
-              className="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full border border-white/[0.08]"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 opacity-85"
-              style={{
-                background:
-                  "radial-gradient(circle at 88% 18%, rgba(255,91,34,0.22) 0%, rgba(255,91,34,0.06) 36%, transparent 65%)",
-              }}
-              aria-hidden="true"
-            />
-
+          {/* Dark Grid-on-Ink Hero Banner */}
+          <section className="relative overflow-hidden rounded-xl grid-on-ink border border-[#141414] shadow-[6px_6px_0_#914bf1] text-white px-6 py-7 sm:px-9 sm:py-9">
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
               <div className="space-y-5 max-w-2xl min-w-0">
                 <div className="inline-flex items-center gap-3">
-                  <span className="w-6 h-px bg-[#FF5B22]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#FF7A47]">
+                  <span className="w-6 h-px bg-[#914bf1]" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#c4a0fa]">
                     {t("progressionPage.badge")}
                   </span>
                 </div>
 
                 <div className="space-y-2.5">
-                  <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.03em] leading-[1.06] text-white text-balance">
+                  <h1 className="font-heading font-medium text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.025em] leading-[1.06] text-white text-balance">
                     <span>{t("progressionPage.heroLigne1")} </span>
-                    <span className="text-[#FF5B22]">
+                    <span className="text-[#c4a0fa]">
                       {t("progressionPage.heroLigne2")}
                     </span>
                   </h1>
-                  <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+                  <p className="font-sans text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
                     {t("progressionPage.sousTitre")}
                   </p>
                 </div>
 
                 {breakdowns.length > 0 && (
                   <div
-                    className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white/[0.06] border border-white/10 max-w-full"
+                    className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-white/[0.06] border border-white/15 max-w-full"
                     role="group"
                     aria-label={t("progressionPage.titre")}
                   >
@@ -290,16 +278,16 @@ export function ProgressionClient() {
                           type="button"
                           onClick={() => setFilter(tab.key)}
                           aria-pressed={active}
-                          className={`min-h-[42px] px-4 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+                          className={`min-h-[38px] px-3.5 py-1.5 rounded-md font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                             active
-                              ? "bg-white text-[#0B0D12] font-semibold shadow-xs"
-                              : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
+                              ? "bg-white text-[#141414] font-semibold"
+                              : "text-white/75 hover:text-white hover:bg-white/[0.08]"
                           }`}
                         >
                           <span>{tab.label}</span>
                           <span
                             className={`font-mono text-[11px] tabular-nums ${
-                              active ? "text-[#0B0D12]/70" : "text-zinc-400"
+                              active ? "text-[#141414]/65" : "text-white/50"
                             }`}
                           >
                             {tab.count}
@@ -312,7 +300,7 @@ export function ProgressionClient() {
               </div>
 
               {breakdowns.length > 0 && (
-                <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-5 rounded-2xl bg-white/[0.05] border border-white/10 p-5 backdrop-blur-xs lg:min-w-[260px]">
+                <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-5 rounded-xl bg-white/[0.05] border border-white/15 p-5 lg:min-w-[260px]">
                   <div className="flex items-center gap-4">
                     <div className="relative w-20 h-20 shrink-0 flex items-center justify-center">
                       <svg
@@ -325,7 +313,7 @@ export function ProgressionClient() {
                           cy="40"
                           r="36"
                           fill="none"
-                          stroke="rgba(255,255,255,0.12)"
+                          stroke="rgba(255,255,255,0.14)"
                           strokeWidth="6"
                         />
                         <circle
@@ -333,7 +321,7 @@ export function ProgressionClient() {
                           cy="40"
                           r="36"
                           fill="none"
-                          stroke="#FF5B22"
+                          stroke="#914bf1"
                           strokeWidth="6"
                           strokeLinecap="round"
                           strokeDasharray={ringCircumference}
@@ -343,20 +331,20 @@ export function ProgressionClient() {
                           }
                         />
                       </svg>
-                      <span className="absolute font-display font-bold text-lg text-white tabular-nums">
+                      <span className="absolute font-heading font-semibold text-lg text-white tabular-nums">
                         {summary.globalPercent}%
                       </span>
                     </div>
 
                     <div className="space-y-0.5">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 block">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60 block">
                         {t("progressionPage.kpiProgression")}
                       </span>
                       <p className="font-mono text-sm font-semibold text-white tabular-nums">
                         {summary.totalCompletedLessons} /{" "}
                         {summary.totalCourseLessons}
                       </p>
-                      <p className="font-sans text-xs text-zinc-400">
+                      <p className="font-sans text-xs text-white/60">
                         {t("mesFormations.leconsCompletees")}
                       </p>
                     </div>
@@ -365,7 +353,7 @@ export function ProgressionClient() {
                   {summary.resumeItem && (
                     <Link
                       href={resumeHref}
-                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-lg border border-white bg-white text-[#141414] font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] whitespace-nowrap shrink-0"
                     >
                       <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{t("progressionPage.reprendreCours")}</span>
@@ -378,19 +366,19 @@ export function ProgressionClient() {
           </section>
 
           {breakdowns.length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center p-8 sm:p-14 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)]">
-              <div className="w-16 h-16 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center mb-5 text-brand-light">
+            <div className="flex flex-col items-center justify-center text-center p-8 sm:p-14 rounded-xl bg-white border border-[#e7e2da] shadow-nudge">
+              <div className="w-16 h-16 rounded-xl bg-[#f3ecfe] border border-[#914bf1]/25 flex items-center justify-center mb-5 text-[#914bf1]">
                 <PortalSymbol size={34} className="opacity-85" />
               </div>
-              <h2 className="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] text-ice-white mb-2">
+              <h2 className="font-heading font-medium text-xl sm:text-2xl tracking-[-0.02em] text-[#141414] mb-2">
                 {t("progressionPage.videTitre")}
               </h2>
-              <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-300 mb-7 max-w-md leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-[#5f5b55] mb-7 max-w-md leading-relaxed">
                 {t("progressionPage.videDescription")}
               </p>
               <Link
                 href={localize("/catalogue")}
-                className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm inline-flex items-center gap-2 transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                className="min-h-[44px] px-6 py-2.5 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center gap-2 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
               >
                 <span>{t("progressionPage.videBouton")}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -400,93 +388,85 @@ export function ProgressionClient() {
             <>
               {/* 01 — LEARNING SUMMARY */}
               <section className="space-y-5">
-                <div>
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="font-mono text-xs font-semibold text-brand tabular-nums">
-                      01
-                    </span>
-                    <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
-                      {t("progressionPage.sectionSyntheseEyebrow")}
-                    </span>
-                  </div>
-                  <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.025em] leading-[1.1] text-balance">
-                    <span className="text-ice-white">
+                <div className="space-y-2.5">
+                  <EyebrowTag label={t("progressionPage.sectionSyntheseEyebrow")} />
+                  <h2 className="font-heading font-medium text-2xl sm:text-3xl tracking-[-0.025em] leading-[1.1] text-balance">
+                    <span className="text-[#141414]">
                       {t("progressionPage.sectionSyntheseTitre")}{" "}
                     </span>
-                    <span className="text-slate-400 dark:text-zinc-500">
+                    <span className="text-[#88827a]">
                       {t("progressionPage.sectionSyntheseTitreMuted")}
                     </span>
                   </h2>
                 </div>
 
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-4">
+                  <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 flex flex-col justify-between gap-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
                         {t("progressionPage.kpiProgression")}
                       </span>
-                      <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-faint)] text-brand flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[#f3ecfe] border border-[#914bf1]/25 text-[#914bf1] flex items-center justify-center shrink-0">
                         <TrendingUp className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
                     <div className="space-y-2">
-                      <span className="font-display font-bold text-3xl text-ice-white tabular-nums block leading-none">
+                      <span className="font-heading font-semibold text-3xl text-[#141414] tabular-nums block leading-none">
                         {summary.globalPercent}%
                       </span>
-                      <div className="w-full h-1.5 rounded-full bg-[var(--surface-well)] overflow-hidden">
+                      <div className="w-full h-2 rounded-sm bg-[#ebe5da] overflow-hidden">
                         <div
-                          className="h-full bg-brand rounded-full transition-all duration-300"
+                          className="h-full bg-[#914bf1] transition-all duration-300"
                           style={{ width: `${summary.globalPercent}%` }}
                         />
                       </div>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-4">
+                  <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 flex flex-col justify-between gap-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
                         {t("progressionPage.kpiFormations")}
                       </span>
-                      <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-faint)] text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
                         <Award className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-display font-bold text-3xl text-ice-white tabular-nums leading-none">
+                        <span className="font-heading font-semibold text-3xl text-[#141414] tabular-nums leading-none">
                           {summary.completedCoursesCount}
                         </span>
-                        <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+                        <span className="font-mono text-xs text-[#88827a] tabular-nums">
                           {t("progressionPage.surTotal")} {summary.totalCourses}
                         </span>
                       </div>
-                      <span className="mt-2 font-mono text-xs text-slate-600 dark:text-zinc-300 tabular-nums block">
+                      <span className="mt-2 font-mono text-xs text-[#5f5b55] tabular-nums block">
                         {summary.activeCoursesCount}{" "}
                         {t("progressionPage.filtreEnCours").toLowerCase()}
                       </span>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-4">
+                  <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 flex flex-col justify-between gap-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
                         {t("progressionPage.kpiModules")}
                       </span>
-                      <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-faint)] text-slate-700 dark:text-zinc-200 flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[#faf8f5] border border-[#e7e2da] text-[#141414] flex items-center justify-center shrink-0">
                         <Layers className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-display font-bold text-3xl text-ice-white tabular-nums leading-none">
+                        <span className="font-heading font-semibold text-3xl text-[#141414] tabular-nums leading-none">
                           {summary.completedModulesCount}
                         </span>
-                        <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+                        <span className="font-mono text-xs text-[#88827a] tabular-nums">
                           / {summary.totalModulesCount}
                         </span>
                       </div>
-                      <span className="mt-2 font-mono text-xs text-slate-600 dark:text-zinc-300 tabular-nums block">
+                      <span className="mt-2 font-mono text-xs text-[#5f5b55] tabular-nums block">
                         {summary.totalCompletedLessons} /{" "}
                         {summary.totalCourseLessons}{" "}
                         {t("mesFormations.leconsCompletees")}
@@ -494,20 +474,20 @@ export function ProgressionClient() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 flex flex-col justify-between gap-4">
+                  <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 flex flex-col justify-between gap-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans text-xs sm:text-sm font-medium text-slate-600 dark:text-zinc-300">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
                         {t("progressionPage.kpiTemps")}
                       </span>
-                      <span className="w-9 h-9 rounded-xl bg-[var(--surface-well)] border border-[var(--border-faint)] text-brand flex items-center justify-center shrink-0">
+                      <span className="w-9 h-9 rounded-lg bg-[#f3ecfe] border border-[#914bf1]/25 text-[#914bf1] flex items-center justify-center shrink-0">
                         <Clock className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
                     <div>
-                      <span className="font-display font-bold text-2xl sm:text-3xl text-ice-white tabular-nums block leading-none">
+                      <span className="font-heading font-semibold text-2xl sm:text-3xl text-[#141414] tabular-nums block leading-none">
                         {masteredFormatted}
                       </span>
-                      <span className="mt-2 font-mono text-xs text-slate-600 dark:text-zinc-300 tabular-nums block">
+                      <span className="mt-2 font-mono text-xs text-[#5f5b55] tabular-nums block">
                         {t("progressionPage.surTotal")} {totalMinutesFormatted}
                       </span>
                     </div>
@@ -518,26 +498,18 @@ export function ProgressionClient() {
               {/* 02 — COURSE BY COURSE BREAKDOWN CARDS */}
               <section className="space-y-5">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono text-xs font-semibold text-brand tabular-nums">
-                        02
-                      </span>
-                      <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
-                        {t("progressionPage.sectionCoursEyebrow")}
-                      </span>
-                    </div>
+                  <div className="space-y-2.5">
+                    <EyebrowTag label={t("progressionPage.sectionCoursEyebrow")} />
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.025em] leading-[1.1] text-balance">
-                        <span className="text-ice-white">
+                      <h2 className="font-heading font-medium text-2xl sm:text-3xl tracking-[-0.025em] leading-[1.1] text-balance">
+                        <span className="text-[#141414]">
                           {t("progressionPage.sectionCoursTitre")}{" "}
                         </span>
-                        <span className="text-slate-400 dark:text-zinc-500">
+                        <span className="text-[#88827a]">
                           {t("progressionPage.sectionCoursTitreMuted")}
                         </span>
                       </h2>
-                      <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+                      <span className="font-mono text-xs text-[#88827a] tabular-nums">
                         {filteredBreakdowns.length}{" "}
                         {filteredBreakdowns.length === 1
                           ? t("progressionPage.formationSingulier")
@@ -548,7 +520,7 @@ export function ProgressionClient() {
 
                   <div className="relative w-full md:w-72">
                     <Search
-                      className="w-4 h-4 text-slate-600 dark:text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      className="w-4 h-4 text-[#88827a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                       aria-hidden="true"
                     />
                     <input
@@ -557,14 +529,14 @@ export function ProgressionClient() {
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder={t("progressionPage.rechercher")}
                       aria-label={t("progressionPage.rechercher")}
-                      className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-full bg-white dark:bg-deep-navy border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                      className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-lg bg-white border border-[#e7e2da] shadow-nudge text-[#141414] placeholder:text-[#88827a] font-sans text-sm focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20"
                     />
                   </div>
                 </div>
 
                 {filteredBreakdowns.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
-                    <p className="font-sans text-sm text-slate-700 dark:text-zinc-200">
+                  <div className="p-8 text-center rounded-xl bg-white border border-[#e7e2da] shadow-nudge space-y-4">
+                    <p className="font-sans text-sm text-[#5f5b55]">
                       {t("progressionPage.aucunFiltre")}
                     </p>
                     <button
@@ -573,7 +545,7 @@ export function ProgressionClient() {
                         setFilter("all");
                         setSearchQuery("");
                       }}
-                      className="min-h-[44px] px-5 py-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-well)] hover:border-brand/50 text-ice-white font-sans text-xs font-medium inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                      className="min-h-[42px] px-5 py-2 rounded-lg border border-[#d5cfc5] bg-white hover:border-[#141414] shadow-nudge-ink text-[#141414] font-sans text-xs font-medium inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{t("progressionPage.reinitialiserFiltres")}</span>
@@ -608,9 +580,18 @@ export function ProgressionClient() {
                       return (
                         <article
                           key={enrollment.id}
-                          className="group flex flex-col rounded-2xl bg-deep-navy border border-[var(--border-subtle)] hover:border-brand/45 shadow-[var(--card-shadow)] transition-all duration-300 overflow-hidden"
+                          className="group relative flex flex-col rounded-xl bg-white border border-[#e7e2da] hover:border-[#914bf1] p-2.5 shadow-nudge hover:-translate-y-0.5 hover:shadow-nudge-brand transition-[border-color,box-shadow,transform] duration-200 overflow-visible"
                         >
-                          <div className="relative aspect-video w-full overflow-hidden bg-[var(--surface-well)] border-b border-[var(--border-subtle)]">
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                          >
+                            <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ left: -5, top: -5, width: 8, height: 8 }} />
+                            <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ right: -5, top: -5, width: 8, height: 8 }} />
+                            <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ left: -5, bottom: -5, width: 8, height: 8 }} />
+                            <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ right: -5, bottom: -5, width: 8, height: 8 }} />
+                          </span>
+                          <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#ebe5da] border border-[#e7e2da]">
                             {course.coverUrl ? (
                               <>
                                 <Image
@@ -620,7 +601,7 @@ export function ProgressionClient() {
                                   referrerPolicy="no-referrer"
                                   sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                                   aria-hidden="true"
-                                  className="object-cover scale-110 blur-xl opacity-30 dark:opacity-40 pointer-events-none select-none"
+                                  className="object-cover scale-110 blur-xl opacity-30 pointer-events-none select-none"
                                 />
                                 <Image
                                   src={course.coverUrl}
@@ -632,15 +613,7 @@ export function ProgressionClient() {
                                 />
                               </>
                             ) : (
-                              <div className="absolute inset-0 flex items-center justify-center bg-[#0F1219]">
-                                <div
-                                  className="absolute inset-0 pointer-events-none opacity-80"
-                                  style={{
-                                    background:
-                                      "radial-gradient(circle at 80% 20%, rgba(255,91,34,0.28) 0%, rgba(255,91,34,0.08) 45%, transparent 72%)",
-                                  }}
-                                  aria-hidden="true"
-                                />
+                              <div className="absolute inset-0 flex items-center justify-center bg-[#141414]">
                                 <PortalSymbol
                                   size={46}
                                   className="relative z-10 opacity-90 transition-transform duration-500 group-hover:scale-110"
@@ -649,11 +622,11 @@ export function ProgressionClient() {
                             )}
                           </div>
 
-                          <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-5">
+                          <div className="flex-1 px-2 pt-4 pb-1.5 flex flex-col justify-between gap-5">
                             <div className="space-y-4">
                               <div className="space-y-2">
-                                <div className="flex items-center gap-2 font-mono text-xs text-slate-600 dark:text-zinc-300 flex-wrap">
-                                  <span className="uppercase tracking-wider text-brand font-semibold">
+                                <div className="flex items-center gap-2 font-mono text-[11px] text-[#88827a] flex-wrap">
+                                  <span className="uppercase tracking-[0.14em] text-[#914bf1] font-medium">
                                     {t(levelKey)}
                                   </span>
                                   {durationLabel && (
@@ -667,7 +640,7 @@ export function ProgressionClient() {
                                   {entry.isCompleted && (
                                     <>
                                       <span aria-hidden="true">·</span>
-                                      <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
+                                      <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold">
                                         <CheckCircle2
                                           className="w-3.5 h-3.5 shrink-0"
                                           aria-hidden="true"
@@ -678,20 +651,20 @@ export function ProgressionClient() {
                                   )}
                                 </div>
 
-                                <h3 className="font-display font-bold text-lg sm:text-xl tracking-[-0.02em] text-ice-white group-hover:text-brand transition-colors line-clamp-2 leading-snug">
+                                <h3 className="font-heading font-medium text-lg tracking-[-0.01em] text-[#141414] group-hover:text-[#914bf1] transition-colors line-clamp-2 leading-snug">
                                   {course.title}
                                 </h3>
 
                                 {course.shortDescription && (
-                                  <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-300 line-clamp-2 leading-relaxed">
+                                  <p className="font-sans text-xs sm:text-sm text-[#5f5b55] line-clamp-2 leading-relaxed">
                                     {course.shortDescription}
                                   </p>
                                 )}
                               </div>
 
                               {visibleModules.length > 0 && (
-                                <div className="space-y-2.5 pt-3 border-t border-[var(--border-subtle)]">
-                                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-zinc-400">
+                                <div className="space-y-2.5 pt-3 border-t border-[#e7e2da]">
+                                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-[#88827a]">
                                     {t("progressionPage.apercuModules")}
                                   </p>
                                   <ul className="space-y-2">
@@ -703,15 +676,15 @@ export function ProgressionClient() {
                                         <span className="inline-flex items-center gap-2 min-w-0">
                                           {mod.isCompleted ? (
                                             <CheckCircle2
-                                              className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0"
+                                              className="w-3.5 h-3.5 text-emerald-600 shrink-0"
                                               aria-hidden="true"
                                             />
                                           ) : (
                                             <Circle
                                               className={`w-3.5 h-3.5 shrink-0 ${
                                                 mod.completedLessons > 0
-                                                  ? "text-brand"
-                                                  : "text-slate-400 dark:text-zinc-600"
+                                                  ? "text-[#914bf1]"
+                                                  : "text-[#d5cfc5]"
                                               }`}
                                               aria-hidden="true"
                                             />
@@ -719,14 +692,14 @@ export function ProgressionClient() {
                                           <span
                                             className={`truncate ${
                                               mod.isCompleted
-                                                ? "text-slate-700 dark:text-zinc-200 font-medium"
-                                                : "text-slate-600 dark:text-zinc-300"
+                                                ? "text-[#141414] font-medium"
+                                                : "text-[#5f5b55]"
                                             }`}
                                           >
                                             {mod.title}
                                           </span>
                                         </span>
-                                        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums shrink-0">
+                                        <span className="font-mono text-[11px] text-[#88827a] tabular-nums shrink-0">
                                           {mod.completedLessons}/
                                           {mod.totalLessons}
                                         </span>
@@ -734,7 +707,7 @@ export function ProgressionClient() {
                                     ))}
                                   </ul>
                                   {hiddenModulesCount > 0 && (
-                                    <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
+                                    <p className="font-mono text-[11px] text-[#88827a] tabular-nums">
                                       + {hiddenModulesCount}{" "}
                                       {t("progressionPage.autresModules")}
                                     </p>
@@ -745,22 +718,22 @@ export function ProgressionClient() {
 
                             {/* Dark contrast summary card embedded inside each card */}
                             <div className="space-y-3">
-                              <div className="rounded-2xl bg-[#0B0D12] dark:bg-[var(--surface-well)] border border-white/10 dark:border-[var(--border-subtle)] p-4 text-white space-y-3">
+                              <div className="rounded-lg bg-[#141414] border border-[#141414] p-4 text-white space-y-3">
                                 <div className="flex items-baseline justify-between gap-2">
-                                  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-400">
+                                  <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-white/60">
                                     {t("progressionPage.avancementActuel")}
                                   </span>
-                                  <span className="font-display font-bold text-2xl text-white tabular-nums leading-none">
+                                  <span className="font-heading font-semibold text-2xl text-white tabular-nums leading-none">
                                     {entry.percent}%
                                   </span>
                                 </div>
 
-                                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                                <div className="w-full h-1.5 rounded-sm bg-white/15 overflow-hidden">
                                   <div
-                                    className={`h-full rounded-full transition-all duration-300 ${
+                                    className={`h-full transition-all duration-300 ${
                                       entry.isCompleted
                                         ? "bg-emerald-500"
-                                        : "bg-[#FF5B22]"
+                                        : "bg-[#914bf1]"
                                     }`}
                                     style={{ width: `${entry.percent}%` }}
                                   />
@@ -768,7 +741,7 @@ export function ProgressionClient() {
 
                                 <div className="divide-y divide-white/10 text-xs">
                                   <div className="py-2 first:pt-0 flex items-center justify-between gap-3">
-                                    <span className="text-zinc-400">
+                                    <span className="text-white/60">
                                       {t("progressionPage.leconsValidees")}
                                     </span>
                                     <span className="font-mono font-semibold text-white tabular-nums">
@@ -776,7 +749,7 @@ export function ProgressionClient() {
                                     </span>
                                   </div>
                                   <div className="py-2 flex items-center justify-between gap-3">
-                                    <span className="text-zinc-400">
+                                    <span className="text-white/60">
                                       {t("progressionPage.modulesCompletes")}
                                     </span>
                                     <span className="font-mono font-semibold text-white tabular-nums">
@@ -785,12 +758,12 @@ export function ProgressionClient() {
                                     </span>
                                   </div>
                                   <div className="pt-2 flex items-center justify-between gap-3">
-                                    <span className="text-zinc-400 shrink-0">
+                                    <span className="text-white/60 shrink-0">
                                       {entry.isCompleted
                                         ? t("progressionPage.statutLabel")
                                         : t("progressionPage.prochaineLecon")}
                                     </span>
-                                    <span className="font-sans font-medium text-zinc-100 truncate text-right">
+                                    <span className="font-sans font-medium text-white truncate text-right">
                                       {entry.isCompleted
                                         ? t("progressionPage.formationTerminee")
                                         : entry.nextLessonTitle || "—"}
@@ -801,7 +774,7 @@ export function ProgressionClient() {
 
                               <Link
                                 href={actionHref}
-                                className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+                                className="w-full min-h-[42px] px-4 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] flex items-center justify-center gap-2 transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] whitespace-nowrap"
                               >
                                 <span>{actionLabel}</span>
                                 <ArrowRight
@@ -821,51 +794,43 @@ export function ProgressionClient() {
               {/* 03 — QUICK RESUME QUEUE */}
               {summary.nextLessonsQueue.length > 0 && (
                 <section className="space-y-5">
-                  <div>
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="font-mono text-xs font-semibold text-brand tabular-nums">
-                        03
-                      </span>
-                      <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
-                        {t("progressionPage.sectionProchainesEyebrow")}
-                      </span>
-                    </div>
-                    <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.025em] leading-[1.1] text-balance">
-                      <span className="text-ice-white">
+                  <div className="space-y-2.5">
+                    <EyebrowTag label={t("progressionPage.sectionProchainesEyebrow")} />
+                    <h2 className="font-heading font-medium text-2xl sm:text-3xl tracking-[-0.025em] leading-[1.1] text-balance">
+                      <span className="text-[#141414]">
                         {t("progressionPage.sectionProchainesTitre")}{" "}
                       </span>
-                      <span className="text-slate-400 dark:text-zinc-500">
+                      <span className="text-[#88827a]">
                         {t("progressionPage.sectionProchainesTitreMuted")}
                       </span>
                     </h2>
                   </div>
 
-                  <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden">
+                  <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge overflow-hidden">
                     <div className="overflow-x-auto">
                       <table className="w-full text-sm font-sans min-w-[600px]">
                         <thead>
-                          <tr className="border-b border-[var(--border-subtle)] bg-[var(--surface-well)]">
-                            <th className="text-left px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                          <tr className="border-b border-[#e7e2da] bg-[#faf8f5]">
+                            <th className="text-left px-5 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                               {t("progressionPage.colFormation")}
                             </th>
-                            <th className="text-left px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                            <th className="text-left px-5 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                               {t("progressionPage.colModule")}
                             </th>
-                            <th className="text-left px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                            <th className="text-left px-5 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                               {t("progressionPage.colLecon")}
                             </th>
-                            <th className="text-left px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                            <th className="text-left px-5 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                               {t("progressionPage.colDuree")}
                             </th>
-                            <th className="text-right px-5 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-300">
+                            <th className="text-right px-5 py-3.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                               <span className="sr-only">
                                 {t("progressionPage.ouvrirLecon")}
                               </span>
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[var(--border-subtle)]">
+                        <tbody className="divide-y divide-[#e7e2da]">
                           {summary.nextLessonsQueue.map((entry) => {
                             const { course } = entry.item;
                             const targetHref = entry.nextLesson
@@ -882,12 +847,12 @@ export function ProgressionClient() {
                             return (
                               <tr
                                 key={`queue-${course.id}`}
-                                className="hover:bg-[var(--surface-subtle)] transition-colors"
+                                className="hover:bg-[#faf8f5] transition-colors"
                               >
-                                <td className="px-5 py-3.5 font-display font-semibold text-ice-white max-w-[220px] truncate">
+                                <td className="px-5 py-3.5 font-heading font-medium text-[#141414] max-w-[220px] truncate">
                                   <span className="inline-flex items-center gap-2 min-w-0">
                                     <BookOpen
-                                      className="w-4 h-4 text-brand shrink-0"
+                                      className="w-4 h-4 text-[#914bf1] shrink-0"
                                       aria-hidden="true"
                                     />
                                     <span className="truncate">
@@ -895,19 +860,19 @@ export function ProgressionClient() {
                                     </span>
                                   </span>
                                 </td>
-                                <td className="px-5 py-3.5 text-slate-600 dark:text-zinc-300 max-w-[180px] truncate">
+                                <td className="px-5 py-3.5 text-[#5f5b55] max-w-[180px] truncate">
                                   {entry.nextLesson?.moduleTitle || "—"}
                                 </td>
-                                <td className="px-5 py-3.5 font-medium text-ice-white max-w-[260px] truncate">
+                                <td className="px-5 py-3.5 font-medium text-[#141414] max-w-[260px] truncate">
                                   {entry.nextLessonTitle || "—"}
                                 </td>
-                                <td className="px-5 py-3.5 font-mono text-xs text-slate-600 dark:text-zinc-300 tabular-nums whitespace-nowrap">
+                                <td className="px-5 py-3.5 font-mono text-xs text-[#88827a] tabular-nums whitespace-nowrap">
                                   {lessonDur || "—"}
                                 </td>
                                 <td className="px-5 py-3.5 text-right">
                                   <Link
                                     href={targetHref}
-                                    className="min-h-[38px] px-4 py-1.5 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                                    className="min-h-[36px] px-4 py-1.5 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans text-xs font-medium shadow-[2px_2px_0_#914bf1] inline-flex items-center gap-1.5 transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[3px_3px_0_#914bf1] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                                   >
                                     <span>
                                       {t("progressionPage.ouvrirLecon")}

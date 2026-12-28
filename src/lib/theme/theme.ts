@@ -2,8 +2,8 @@ export type ThemeMode = "light" | "dark";
 export type ThemePreference = ThemeMode | "system";
 
 export const THEME_STORAGE_KEY = "bayondy-theme";
-export const DEFAULT_THEME: ThemeMode = "dark";
-export const DEFAULT_THEME_PREFERENCE: ThemePreference = "system";
+export const DEFAULT_THEME: ThemeMode = "light";
+export const DEFAULT_THEME_PREFERENCE: ThemePreference = "light";
 
 export function normalizeTheme(value: unknown): ThemeMode | null {
   if (value === "light" || value === "dark") {

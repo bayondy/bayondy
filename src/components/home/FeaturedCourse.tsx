@@ -102,7 +102,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "radial-gradient(ellipse 65% 55% at 88% 14%, rgba(255,91,34,0.16) 0%, transparent 70%)",
+                      "radial-gradient(ellipse 65% 55% at 88% 14%, rgba(145, 75, 241,0.16) 0%, transparent 70%)",
                   }}
                   aria-hidden="true"
                 />
@@ -111,7 +111,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
                   href={courseHref}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="relative z-10 block rounded-xl sm:rounded-2xl overflow-hidden border border-white/12 hover:border-[#FF5B22]/60 bg-[#0A0D14] transition-colors"
+                  className="relative z-10 block rounded-xl sm:rounded-2xl overflow-hidden border border-white/12 hover:border-[#914bf1]/60 bg-[#0A0D14] transition-colors"
                 >
                   <CoverImage
                     src={course.coverUrl}
@@ -262,7 +262,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
 
                   <Link
                     href={courseHref}
-                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
+                    className="group/btn shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(145, 75, 241,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap w-full sm:w-auto"
                   >
                     <span>{t("catalogue.gadeFormasyon", lang)}</span>
                     <ArrowRight
@@ -316,7 +316,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 55% 60% at 88% 18%, rgba(255,91,34,0.16) 0%, rgba(255,91,34,0.04) 44%, transparent 72%)",
+                  "radial-gradient(ellipse 55% 60% at 88% 18%, rgba(145, 75, 241,0.16) 0%, rgba(145, 75, 241,0.04) 44%, transparent 72%)",
               }}
               aria-hidden="true"
             />
@@ -333,7 +333,7 @@ export async function FeaturedCourse({ lang = DEFAULT_APP_LANG }: { lang?: AppLa
               <div className="pt-1">
                 <Link
                   href={localizePath("/formations", lang)}
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] w-full sm:w-auto px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(255,91,34,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] w-full sm:w-auto px-6 py-3 rounded-xl bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-10px_rgba(145, 75, 241,0.45)] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
                 >
                   <span>{t("une.cta", lang)}</span>
                   <ArrowRight

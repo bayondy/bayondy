@@ -21,6 +21,7 @@ import { VideoPlayer } from "@/components/player/VideoPlayer";
 import { LessonList } from "@/components/player/LessonList";
 import { LessonComments } from "@/components/player/LessonComments";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
+import { EyebrowTag } from "@/components/templyo/EyebrowTag";
 import { formatDuration } from "@/lib/courses/format";
 import { hasCourseAccess } from "@/lib/learning/access";
 import {
@@ -399,43 +400,43 @@ export function PlayerView({ slug }: PlayerViewProps) {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-9">
         {authLoading || dataLoading ? (
           <div className="space-y-6" aria-busy="true">
-            <div className="h-5 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] w-48 studio-shimmer" />
+            <div className="h-5 rounded-lg bg-[#ebe5da] border border-[#e7e2da] w-48 studio-shimmer" />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-8 space-y-5">
-                <div className="aspect-video w-full rounded-2xl bg-[#0B0E17] border border-[var(--border-subtle)] studio-shimmer" />
-                <div className="h-36 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+                <div className="aspect-video w-full rounded-xl bg-[#141414] border-2 border-[#141414] shadow-[6px_6px_0_#914bf1] studio-shimmer" />
+                <div className="h-36 rounded-xl bg-white border border-[#e7e2da] studio-shimmer" />
               </div>
-              <div className="lg:col-span-4 rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] overflow-hidden">
-                <div className="h-28 surface-contrast studio-shimmer" />
+              <div className="lg:col-span-4 rounded-xl bg-white border border-[#e7e2da] shadow-nudge overflow-hidden">
+                <div className="h-28 grid-on-ink studio-shimmer" />
                 <div className="p-4 space-y-3">
-                  <div className="h-10 rounded-xl bg-[var(--surface-well)] studio-shimmer" />
-                  <div className="h-64 rounded-xl bg-[var(--surface-well)] studio-shimmer" />
+                  <div className="h-10 rounded-lg bg-[#faf8f5] studio-shimmer" />
+                  <div className="h-64 rounded-lg bg-[#faf8f5] studio-shimmer" />
                 </div>
               </div>
             </div>
           </div>
         ) : notEnrolled ? (
-          <div className="flex flex-col items-center justify-center text-center p-8 sm:p-14 rounded-2xl surface-glass border border-[var(--border-subtle)] my-10 max-w-xl mx-auto">
-            <div className="w-16 h-16 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center mb-6 text-brand-light shadow-lg shadow-[var(--brand-glow-soft)]">
+          <div className="flex flex-col items-center justify-center text-center p-8 sm:p-14 rounded-xl bg-white border border-[#e7e2da] shadow-nudge my-10 max-w-xl mx-auto">
+            <div className="w-16 h-16 rounded-xl bg-[#f3ecfe] border border-[#914bf1]/25 flex items-center justify-center mb-6 text-[#914bf1]">
               <PortalSymbol size={36} className="opacity-85" />
             </div>
-            <h1 className="font-display font-bold text-2xl sm:text-3xl text-ice-white mb-3">
+            <h1 className="font-heading font-medium text-2xl sm:text-3xl text-[#141414] mb-3">
               {t("lecteur.nonInscrit")}
             </h1>
-            <p className="font-sans text-sm sm:text-base text-slate-700 dark:text-zinc-200 mb-8 max-w-md leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-[#5f5b55] mb-8 max-w-md leading-relaxed">
               {t("lecteur.nonInscritDescription")}
             </p>
             <Link
               href={localize(`/catalogue/${slug}`)}
-              className="min-h-[48px] px-6 py-3 rounded-full bg-brand hover:bg-brand-dark dark:hover:bg-brand-light text-[var(--brand-fg)] font-sans font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="min-h-[44px] px-6 py-2.5 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm sm:text-base shadow-[3px_3px_0_#914bf1] inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
             >
               <span>{t("lecteur.boutonVoirFormation")}</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </Link>
           </div>
         ) : loadError ? (
-          <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-2xl surface-glass border border-[var(--border-subtle)] my-10 max-w-lg mx-auto space-y-5">
-            <p className="font-sans text-sm sm:text-base text-red-700 dark:text-red-300">
+          <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-xl bg-white border border-[#e7e2da] shadow-nudge my-10 max-w-lg mx-auto space-y-5">
+            <p className="font-sans text-sm sm:text-base text-red-700">
               {loadError}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -447,14 +448,14 @@ export function PlayerView({ slug }: PlayerViewProps) {
                   setNotEnrolled(false);
                   setReloadNonce((n) => n + 1);
                 }}
-                className="min-h-[44px] px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center gap-2 cursor-pointer"
+                className="min-h-[42px] px-5 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t("progression.reessayer")}</span>
               </button>
               <Link
                 href={localize("/mes-formations")}
-                className="min-h-[44px] px-5 py-2.5 rounded-full bg-[var(--surface-well)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-sm font-sans font-medium text-ice-white inline-flex items-center gap-2"
+                className="min-h-[42px] px-5 py-2 rounded-lg bg-white hover:border-[#141414] border border-[#d5cfc5] shadow-nudge-ink text-sm font-sans font-medium text-[#141414] inline-flex items-center gap-2"
               >
                 <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t("lecteur.retourMesFormations")}</span>
@@ -462,13 +463,13 @@ export function PlayerView({ slug }: PlayerViewProps) {
             </div>
           </div>
         ) : !currentLesson || !course ? (
-          <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-2xl surface-glass border border-[var(--border-subtle)] my-10 max-w-lg mx-auto space-y-5">
-            <p className="font-sans text-sm sm:text-base text-slate-600 dark:text-zinc-300">
+          <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-xl bg-white border border-[#e7e2da] shadow-nudge my-10 max-w-lg mx-auto space-y-5">
+            <p className="font-sans text-sm sm:text-base text-[#5f5b55]">
               {t("lecteur.aucuneLeconTrouvee")}
             </p>
             <Link
               href={localize("/mes-formations")}
-              className="min-h-[44px] px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center gap-2"
+              className="min-h-[42px] px-5 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center gap-2"
             >
               <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t("lecteur.retourMesFormations")}</span>
@@ -478,29 +479,29 @@ export function PlayerView({ slug }: PlayerViewProps) {
           <div className="space-y-5 sm:space-y-6">
             {/* Fil d'Ariane + progression rapide + Mode Cinéma */}
             <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-zinc-200 min-w-0 flex-1">
+              <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-mono text-[#5f5b55] min-w-0 flex-1">
                 <Link
                   href={localize("/mes-formations")}
-                  className="hover:text-brand-light transition-colors inline-flex items-center gap-1.5 min-h-[40px] py-1 px-2 -ml-2 rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="hover:text-[#914bf1] transition-colors inline-flex items-center gap-1.5 min-h-[40px] py-1 px-2 -ml-2 rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                 >
                   <ChevronLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("lecteur.retourMesFormations")}</span>
                 </Link>
-                <span className="text-slate-600 dark:text-zinc-400 shrink-0" aria-hidden="true">
+                <span className="text-[#88827a] shrink-0" aria-hidden="true">
                   /
                 </span>
-                <span className="text-ice-white font-medium truncate">
+                <span className="text-[#141414] font-medium truncate">
                   {course.title}
                 </span>
               </div>
 
               <div className="flex items-center gap-3 shrink-0">
-                <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-slate-600 dark:text-zinc-300">
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-[#914bf1]/25 bg-[#f3ecfe] px-2.5 py-1 font-mono text-[11px] tabular-nums text-[#141414]">
                   <span>
                     {validCompletedCount}/{lessons.length}
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-semibold text-brand-light">
+                  <span className="font-semibold text-[#914bf1]">
                     {completionPct}%
                   </span>
                 </span>
@@ -509,16 +510,16 @@ export function PlayerView({ slug }: PlayerViewProps) {
                   type="button"
                   onClick={() => setTheaterMode((prev) => !prev)}
                   aria-pressed={theaterMode}
-                  className="hidden lg:inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs font-sans font-medium text-slate-700 dark:text-zinc-100 whitespace-nowrap shrink-0 transition-all active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="hidden lg:inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white hover:border-[#141414] border border-[#d5cfc5] shadow-nudge-ink text-xs font-sans font-medium text-[#141414] whitespace-nowrap shrink-0 transition-[border-color,box-shadow] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                 >
                   {theaterMode ? (
                     <>
-                      <Minimize2 className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
+                      <Minimize2 className="w-3.5 h-3.5 text-[#914bf1] shrink-0" aria-hidden="true" />
                       <span>{t("lecteur.quitterModeCinema")}</span>
                     </>
                   ) : (
                     <>
-                      <Maximize2 className="w-3.5 h-3.5 text-brand-light shrink-0" aria-hidden="true" />
+                      <Maximize2 className="w-3.5 h-3.5 text-[#914bf1] shrink-0" aria-hidden="true" />
                       <span>{t("lecteur.modeCinema")}</span>
                     </>
                   )}
@@ -555,34 +556,29 @@ export function PlayerView({ slug }: PlayerViewProps) {
                 />
 
                 {/* Carte d'information et barre d'actions de la leçon */}
-                <div className="p-4 sm:p-7 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-5">
+                <div className="p-5 sm:p-7 rounded-xl bg-white border border-[#e7e2da] shadow-nudge space-y-5">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-brand-light">
+                    <div className="space-y-2.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
                         {currentLesson.moduleTitle && (
-                          <span className="font-medium">{currentLesson.moduleTitle}</span>
+                          <EyebrowTag label={currentLesson.moduleTitle} />
                         )}
-                        {currentLesson.moduleTitle && (
-                          <span className="text-slate-600 dark:text-zinc-400" aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                        <span className="tabular-nums text-slate-700 dark:text-zinc-200">
+                        <span className="font-mono text-xs tabular-nums text-[#88827a]">
                           {currentLessonIndex + 1} / {lessons.length}
                         </span>
                         {currentLessonDuration && (
                           <>
-                            <span className="text-slate-600 dark:text-zinc-400" aria-hidden="true">
+                            <span className="text-[#d5cfc5]" aria-hidden="true">
                               ·
                             </span>
-                            <span className="tabular-nums text-slate-700 dark:text-zinc-200">
+                            <span className="font-mono text-xs tabular-nums text-[#88827a]">
                               {currentLessonDuration}
                             </span>
                           </>
                         )}
                       </div>
 
-                      <h1 className="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-ice-white leading-tight">
+                      <h1 className="font-heading font-medium text-xl sm:text-2xl lg:text-3xl tracking-[-0.02em] text-[#141414] leading-tight">
                         {currentLesson.title}
                       </h1>
                     </div>
@@ -595,10 +591,10 @@ export function PlayerView({ slug }: PlayerViewProps) {
                         disabled={savingProgress}
                         aria-pressed={isCurrentCompleted}
                         aria-disabled={savingProgress}
-                        className={`w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-full font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${
+                        className={`w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-lg border font-sans font-medium text-sm flex items-center justify-center gap-2 transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] select-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap ${
                           isCurrentCompleted
-                            ? "bg-[var(--surface-active)] border border-[var(--home-orange-vivid)]/50 text-brand-light hover:brightness-95"
-                            : "bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-[#FF5B22] hover:brightness-105 text-[var(--brand-fg)] shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_10px_24px_var(--brand-glow-soft)]"
+                            ? "bg-[#f3ecfe] border-[#914bf1] text-[#914bf1] shadow-tag"
+                            : "bg-[#141414] border-[#141414] text-white shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1]"
                         }`}
                       >
                         {savingProgress ? (
@@ -618,21 +614,21 @@ export function PlayerView({ slug }: PlayerViewProps) {
 
                   {/* Navigation leçon précédente / suivante avec aperçu du titre */}
                   {(previousLesson || nextLesson) && (
-                    <div className="pt-4 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div className="pt-4 border-t border-[#e7e2da] grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                       {previousLesson ? (
                         <button
                           type="button"
                           onClick={() => handleSelectLesson(previousLesson.id)}
-                          className={`min-h-[52px] px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-left inline-flex items-center gap-3 transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light min-w-0 ${
+                          className={`min-h-[54px] px-4 py-2.5 rounded-lg bg-[#faf8f5] hover:bg-white border border-[#e7e2da] hover:border-[#141414] text-left inline-flex items-center gap-3 transition-[border-color,box-shadow,background-color] hover:shadow-nudge-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] min-w-0 ${
                             nextLesson ? "sm:col-span-5" : "sm:col-span-6"
                           }`}
                         >
-                          <ChevronLeft className="w-4 h-4 text-brand-light shrink-0" aria-hidden="true" />
+                          <ChevronLeft className="w-4 h-4 text-[#914bf1] shrink-0" aria-hidden="true" />
                           <span className="min-w-0 flex-1">
-                            <span className="block font-mono text-[11px] text-slate-600 dark:text-zinc-400">
+                            <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
                               {t("lecteur.precedent")}
                             </span>
-                            <span className="block font-sans text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-100 truncate">
+                            <span className="block font-sans text-xs sm:text-sm font-medium text-[#141414] truncate">
                               {previousLesson.title}
                             </span>
                           </span>
@@ -645,18 +641,18 @@ export function PlayerView({ slug }: PlayerViewProps) {
                         <button
                           type="button"
                           onClick={() => handleSelectLesson(nextLesson.id)}
-                          className={`min-h-[52px] px-4 py-2.5 rounded-xl border text-left inline-flex items-center justify-between gap-3 transition-all active:scale-[0.99] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light min-w-0 sm:col-span-7 ${
+                          className={`min-h-[54px] px-4 py-2.5 rounded-lg border text-left inline-flex items-center justify-between gap-3 transition-[border-color,box-shadow,transform,background-color] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] min-w-0 sm:col-span-7 ${
                             isCurrentCompleted
-                              ? "bg-brand hover:bg-brand-dark border-transparent text-[var(--brand-fg)] shadow-md shadow-[var(--brand-glow-soft)]"
-                              : "bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-slate-800 dark:text-zinc-100"
+                              ? "bg-[#141414] border-[#141414] text-white shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1]"
+                              : "bg-[#faf8f5] hover:bg-white border-[#e7e2da] hover:border-[#141414] hover:shadow-nudge-ink text-[#141414]"
                           }`}
                         >
                           <span className="min-w-0 flex-1">
                             <span
-                              className={`block font-mono text-[11px] ${
+                              className={`block font-mono text-[10px] uppercase tracking-[0.14em] ${
                                 isCurrentCompleted
-                                  ? "text-current opacity-85"
-                                  : "text-slate-600 dark:text-zinc-400"
+                                  ? "text-white/65"
+                                  : "text-[#88827a]"
                               }`}
                             >
                               {t("lecteur.suivant")}
@@ -667,7 +663,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                           </span>
                           <ChevronRight
                             className={`w-4 h-4 shrink-0 ${
-                              isCurrentCompleted ? "text-current" : "text-brand-light"
+                              isCurrentCompleted ? "text-[#c4a0fa]" : "text-[#914bf1]"
                             }`}
                             aria-hidden="true"
                           />
@@ -679,7 +675,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                   {saveError && (
                     <div
                       role="alert"
-                      className="p-3.5 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-red-700 dark:text-red-300 text-xs sm:text-sm"
+                      className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs sm:text-sm"
                     >
                       {saveError}
                     </div>
@@ -689,9 +685,9 @@ export function PlayerView({ slug }: PlayerViewProps) {
                     currentLesson.resources.some((res) =>
                       /^https?:\/\//i.test((res.url || "").trim())
                     ) && (
-                      <div className="pt-4 border-t border-[var(--border-subtle)] space-y-2">
-                        <span className="font-mono text-xs font-medium text-slate-600 dark:text-zinc-200 block">
-                          {t("lecteur.ressources")} :
+                      <div className="pt-4 border-t border-[#e7e2da] space-y-2.5">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a] block">
+                          {t("lecteur.ressources")}
                         </span>
                         <div className="flex flex-wrap gap-2">
                           {currentLesson.resources
@@ -704,7 +700,7 @@ export function PlayerView({ slug }: PlayerViewProps) {
                                 href={res.url.trim()}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-xs font-medium text-brand-light hover:underline min-h-[44px]"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white border border-[#d5cfc5] shadow-nudge-ink hover:border-[#141414] text-xs font-medium text-[#141414] hover:text-[#914bf1] min-h-[40px] transition-colors"
                               >
                                 <span>{res.label}</span>
                                 <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

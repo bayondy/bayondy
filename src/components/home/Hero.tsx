@@ -20,7 +20,7 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 56% 72% at 84% 24%, rgba(255,91,34,0.16) 0%, rgba(255,91,34,0.035) 48%, transparent 74%)",
+            "radial-gradient(ellipse 56% 72% at 84% 24%, rgba(145, 75, 241,0.16) 0%, rgba(145, 75, 241,0.035) 48%, transparent 74%)",
         }}
         aria-hidden="true"
       />
@@ -34,7 +34,7 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
           {/* Colonne éditoriale gauche */}
           <div className="lg:col-span-7 text-left space-y-6 sm:space-y-7">
             <div className="animate-hero-1 inline-flex items-center gap-3">
-              <span className="w-7 h-px bg-[#FF5B22] shrink-0" aria-hidden="true" />
+              <span className="w-7 h-px bg-[#914bf1] shrink-0" aria-hidden="true" />
               <span className="font-sans text-[13px] sm:text-sm font-medium tracking-[0.01em] text-[#FF9A73]">
                 {t("seo.nom", lang)} · {t("hero.badge", lang)}
               </span>
@@ -45,7 +45,7 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
                 <span className="block">{t("hero.titreLigne1", lang)}</span>
                 <span className="block mt-1">
                   {t("hero.titreLigne2Prefix", lang)}
-                  <span className="text-[#FF6B36]">
+                  <span className="text-[#914bf1]">
                     {t("hero.titreLigne2Gradient", lang)}
                   </span>
                 </span>
@@ -59,7 +59,7 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
             <div className="animate-hero-3 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
               <Link
                 href={localizePath("/formations", lang)}
-                className="group inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_12px_28px_-10px_rgba(255,91,34,0.52)] active:scale-[0.99] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center gap-2.5 min-h-[50px] px-7 py-3.5 rounded-xl bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans text-[15px] sm:text-base font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_12px_28px_-10px_rgba(145, 75, 241,0.52)] active:scale-[0.99] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap shrink-0"
               >
                 <span>{t("hero.cta", lang)}</span>
                 <ArrowRight
@@ -71,11 +71,11 @@ export function Hero({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) {
 
               <Link
                 href="#kijan"
-                className="group inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[50px] px-5 py-2.5 sm:py-3 rounded-xl border border-transparent sm:border-white/14 bg-transparent sm:bg-white/[0.04] hover:bg-white/[0.09] font-sans text-[15px] sm:text-base font-semibold text-zinc-200 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[50px] px-5 py-2.5 sm:py-3 rounded-xl border border-transparent sm:border-white/14 bg-transparent sm:bg-white/[0.04] hover:bg-white/[0.09] font-sans text-[15px] sm:text-base font-semibold text-zinc-200 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] whitespace-nowrap shrink-0"
               >
                 <span>{t("hero.ctaSecondaire", lang)}</span>
                 <ArrowRight
-                  className="w-4 h-4 text-[#FF8A60] sm:text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
+                  className="w-4 h-4 text-[#a870f6] sm:text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 transition-all shrink-0"
                   strokeWidth={2.2}
                   aria-hidden="true"
                 />

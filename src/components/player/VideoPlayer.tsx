@@ -291,7 +291,7 @@ function StudioPlayButton({ onClick, ariaLabel }: StudioPlayButtonProps) {
   return (
     <div className="relative z-10 flex items-center justify-center my-1">
       <span
-        className="absolute w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] rounded-full border border-[#FF5B22]/35 pointer-events-none transition-transform duration-300 group-hover/video:scale-105"
+        className="absolute w-[76px] h-[76px] sm:w-[92px] sm:h-[92px] rounded-full border border-[#914bf1]/35 pointer-events-none transition-transform duration-300 group-hover/video:scale-105"
         aria-hidden="true"
       />
       <span
@@ -305,7 +305,7 @@ function StudioPlayButton({ onClick, ariaLabel }: StudioPlayButtonProps) {
           onClick();
         }}
         aria-label={ariaLabel}
-        className="relative group flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 min-h-[48px] min-w-[48px] rounded-full bg-gradient-to-b from-[#FF7847] to-[#FF5B22] hover:from-[#FF8559] hover:to-[#E54813] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_30px_rgba(255,91,34,0.52)] transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FF885C]/60 cursor-pointer"
+        className="relative group flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 min-h-[48px] min-w-[48px] rounded-full bg-gradient-to-b from-[#914bf1] to-[#914bf1] hover:from-[#FF8559] hover:to-[#E54813] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_12px_30px_rgba(145, 75, 241,0.52)] transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#a870f6]/60 cursor-pointer"
       >
         <Play
           className="w-5 h-5 sm:w-6 sm:h-6 translate-x-0.5 fill-current transition-transform group-hover:scale-110"
@@ -1378,7 +1378,7 @@ export function VideoPlayer({
         className="absolute inset-0 pointer-events-none opacity-80"
         style={{
           background:
-            "radial-gradient(circle at 50% 48%, rgba(255, 91, 34, 0.22) 0%, rgba(255, 91, 34, 0.06) 38%, transparent 68%)",
+            "radial-gradient(circle at 50% 48%, rgba(145, 75, 241, 0.22) 0%, rgba(145, 75, 241, 0.06) 38%, transparent 68%)",
         }}
         aria-hidden="true"
       />
@@ -1396,7 +1396,7 @@ export function VideoPlayer({
         aria-hidden="true"
       />
       <div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] sm:w-[250px] h-[200px] sm:h-[250px] rounded-full border border-[#FF5B22]/12 pointer-events-none"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] sm:w-[250px] h-[200px] sm:h-[250px] rounded-full border border-[#914bf1]/12 pointer-events-none"
         aria-hidden="true"
       />
     </>
@@ -1431,7 +1431,7 @@ export function VideoPlayer({
               cy="50"
               r="45"
               fill="none"
-              stroke="#FF5B22"
+              stroke="#914bf1"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeDasharray="68 216"
@@ -1457,7 +1457,7 @@ export function VideoPlayer({
           </svg>
 
           {/* Coeur studio */}
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 flex items-center justify-center shadow-[0_10px_28px_rgba(255,91,34,0.22)]">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 flex items-center justify-center shadow-[0_10px_28px_rgba(145, 75, 241,0.22)]">
             <PortalSymbol size={24} />
           </div>
         </div>
@@ -1475,16 +1475,16 @@ export function VideoPlayer({
               <span
                 key={idx}
                 style={{ animationDelay: bar.delay }}
-                className={`w-1 ${bar.h} rounded-full bg-gradient-to-t from-[#FF5B22] to-[#FF9269] animate-player-eq`}
+                className={`w-1 ${bar.h} rounded-sm bg-gradient-to-t from-[#7432d4] to-[#c4a0fa] animate-player-eq`}
               />
             ))}
           </div>
 
           <div
-            className="relative w-36 sm:w-44 h-[3px] rounded-full bg-white/10 overflow-hidden"
+            className="relative w-36 sm:w-44 h-[3px] rounded-sm bg-white/15 overflow-hidden"
             aria-hidden="true"
           >
-            <div className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#FF6A38] to-transparent animate-player-beam" />
+            <div className="absolute inset-y-0 left-0 w-1/2 rounded-sm bg-gradient-to-r from-transparent via-[#a870f6] to-transparent animate-player-beam" />
           </div>
 
           <p className="font-display font-medium text-xs sm:text-sm text-slate-200/85 line-clamp-1 text-balance mt-0.5">
@@ -1508,12 +1508,12 @@ export function VideoPlayer({
             setControlsVisible(false);
           }
         }}
-        className={`overflow-hidden bg-[#05070B] border border-[var(--border-subtle)] ring-1 ring-white/5 shadow-[var(--card-shadow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light group/video ${
+        className={`overflow-hidden bg-[#141414] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] group/video ${
           isCssFullscreen
             ? "fixed inset-0 z-[9999] w-screen h-dvh flex items-center justify-center rounded-none border-0"
             : isFullscreen
             ? "relative w-full h-full flex items-center justify-center rounded-none border-0"
-            : "relative aspect-video w-full rounded-2xl"
+            : "relative aspect-video w-full rounded-xl border-2 border-[#141414] shadow-[6px_6px_0_#914bf1]"
         }`}
       >
         <div
@@ -1529,7 +1529,7 @@ export function VideoPlayer({
         >
           {!playback.provider ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#121622] via-[#0B0E17] to-[#121622]">
-              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#FF885C] mb-3">
+              <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-[#a870f6] mb-3">
                 <PortalSymbol size={32} className="opacity-60" />
               </div>
               <p className="font-sans text-sm sm:text-base text-slate-200/80">
@@ -1540,7 +1540,7 @@ export function VideoPlayer({
             !playback.playableInIframe && playback.externalUrl ? (
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#0B0E17]">
                 {renderPosterBackdrop()}
-                <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-[#FF885C] mb-3">
+                <div className="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-[#a870f6] mb-3">
                   <Video className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true" />
                 </div>
                 <h2 className="relative z-10 font-display font-semibold text-base sm:text-2xl text-slate-100 max-w-lg line-clamp-2 mb-2">
@@ -1581,14 +1581,14 @@ export function VideoPlayer({
               >
                 {renderPosterBackdrop()}
                 <div className="relative z-10 w-full flex items-center justify-between gap-3 text-left">
-                  <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-medium text-[#FF885C] min-w-0">
+                  <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-medium text-[#a870f6] min-w-0">
                     <PortalSymbol size={16} className="shrink-0 opacity-90" />
                     <span className="truncate">{badgeLabel || "TikTok"}</span>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {formattedDuration && (
                       <span className="inline-flex items-center gap-1 font-mono text-xs text-slate-200/85 tabular-nums shrink-0">
-                        <Clock className="w-3.5 h-3.5 text-[#FF885C]" aria-hidden="true" />
+                        <Clock className="w-3.5 h-3.5 text-[#a870f6]" aria-hidden="true" />
                         {formattedDuration}
                       </span>
                     )}
@@ -1603,7 +1603,7 @@ export function VideoPlayer({
                           ? t("lecteur.quitterPleinEcran")
                           : t("lecteur.pleinEcran")
                       }
-                      className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 inline-flex items-center justify-center text-zinc-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                      className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 inline-flex items-center justify-center text-zinc-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
                     >
                       {isAnyFullscreen ? (
                         <Minimize className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1642,14 +1642,14 @@ export function VideoPlayer({
 
               {/* Barre supérieure discrète Bayondy Studio */}
               <div className="relative z-10 w-full flex items-center justify-between gap-3 text-left">
-                <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-medium text-[#FF885C] min-w-0">
+                <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-medium text-[#a870f6] min-w-0">
                   <PortalSymbol size={16} className="shrink-0 opacity-90" />
                   <span className="truncate">{badgeLabel || t("hero.apercu.badge")}</span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {formattedDuration && (
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs text-slate-200/85 tabular-nums shrink-0">
-                      <Clock className="w-3.5 h-3.5 text-[#FF885C]" aria-hidden="true" />
+                      <Clock className="w-3.5 h-3.5 text-[#a870f6]" aria-hidden="true" />
                       {formattedDuration}
                     </span>
                   )}
@@ -1664,7 +1664,7 @@ export function VideoPlayer({
                         ? t("lecteur.quitterPleinEcran")
                         : t("lecteur.pleinEcran")
                     }
-                    className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 inline-flex items-center justify-center text-zinc-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                    className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 inline-flex items-center justify-center text-zinc-200 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
                   >
                     {isAnyFullscreen ? (
                       <Minimize className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1711,9 +1711,9 @@ export function VideoPlayer({
                   <button
                     type="button"
                     onClick={returnToBayondyPlayer}
-                    className="min-h-[34px] px-3 py-1 rounded-lg bg-black/80 hover:bg-black/95 border border-white/20 text-xs font-sans font-medium text-white inline-flex items-center gap-1.5 backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                    className="min-h-[34px] px-3 py-1 rounded-lg bg-black/80 hover:bg-black/95 border border-white/20 text-xs font-sans font-medium text-white inline-flex items-center gap-1.5 backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
                   >
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF885C]" aria-hidden="true" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#a870f6]" aria-hidden="true" />
                     <span>{t("lecteur.retourLecteurBayondy")}</span>
                   </button>
                 )}
@@ -1725,7 +1725,7 @@ export function VideoPlayer({
                       ? t("lecteur.quitterPleinEcran")
                       : t("lecteur.pleinEcran")
                   }
-                  className="w-8 h-8 rounded-lg bg-black/80 hover:bg-black/95 border border-white/20 inline-flex items-center justify-center text-white backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                  className="w-8 h-8 rounded-lg bg-black/80 hover:bg-black/95 border border-white/20 inline-flex items-center justify-center text-white backdrop-blur-md transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
                 >
                   {isAnyFullscreen ? (
                     <Minimize className="w-4 h-4" aria-hidden="true" />
@@ -1797,7 +1797,7 @@ export function VideoPlayer({
                     </span>
                   </div>
                   {badgeLabel && (
-                    <span className="font-mono text-[11px] font-medium text-[#FF885C] shrink-0">
+                    <span className="font-mono text-[11px] font-medium text-[#a870f6] shrink-0">
                       {badgeLabel}
                     </span>
                   )}
@@ -1829,10 +1829,10 @@ export function VideoPlayer({
               {/* Écran de fin Bayondy : masque totalement les recommandations YouTube de fin */}
               {phase === "ended" && (
                 <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-[#07090F]/94 backdrop-blur-sm">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[var(--surface-active)] border border-[#FF5B22]/45 flex items-center justify-center text-[#FF885C] mb-2.5">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[var(--surface-active)] border border-[#914bf1]/45 flex items-center justify-center text-[#a870f6] mb-2.5">
                     <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#FF885C] mb-1">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#a870f6] mb-1">
                     {t("lecteur.leconTermineeOverlay")}
                   </span>
                   <h3 className="font-display font-semibold text-base sm:text-xl text-slate-100 max-w-md line-clamp-2 mb-4 sm:mb-5">
@@ -1927,7 +1927,7 @@ export function VideoPlayer({
                         seekBy(durationSec);
                       }
                     }}
-                    className="group/scrub relative py-2 touch-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] rounded"
+                    className="group/scrub relative py-2 touch-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] rounded"
                   >
                     {hoverScrub && durationSec > 0 && (
                       <span
@@ -1946,11 +1946,11 @@ export function VideoPlayer({
                         style={{ width: `${bufferedPct}%` }}
                       />
                       <div
-                        className="relative h-full bg-gradient-to-r from-[#E54813] via-[#FF5B22] to-[#FF9269] rounded-full transition-[width] duration-75"
+                        className="relative h-full bg-gradient-to-r from-[#7432d4] via-[#914bf1] to-[#c4a0fa] rounded-full transition-[width] duration-75"
                         style={{ width: `${progressPct}%` }}
                       >
                         <span
-                          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-white ring-2 ring-[#FF5B22] shadow-[0_0_8px_rgba(255,91,34,0.9)] opacity-95 group-hover/scrub:scale-125 transition-transform"
+                          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-white ring-2 ring-[#914bf1] shadow-[0_0_8px_rgba(145,75,241,0.9)] opacity-95 group-hover/scrub:scale-125 transition-transform"
                           aria-hidden="true"
                         />
                       </div>
@@ -1966,7 +1966,7 @@ export function VideoPlayer({
                         aria-label={
                           phase === "playing" ? t("lecteur.pause") : t("lecteur.lecture")
                         }
-                        className="w-8 h-9 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-white hover:bg-white/12 hover:text-[#FF885C] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="w-8 h-9 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-white hover:bg-white/12 hover:text-[#a870f6] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] shrink-0"
                       >
                         {phase === "playing" ? (
                           <Pause className="w-4 h-4 fill-current" aria-hidden="true" />
@@ -1979,7 +1979,7 @@ export function VideoPlayer({
                         type="button"
                         onClick={() => seekBy(-10)}
                         aria-label={t("lecteur.reculer10s")}
-                        className="inline-flex w-7 h-9 sm:w-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="inline-flex w-7 h-9 sm:w-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] shrink-0"
                       >
                         <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -1988,7 +1988,7 @@ export function VideoPlayer({
                         type="button"
                         onClick={() => seekBy(10)}
                         aria-label={t("lecteur.avancer10s")}
-                        className="inline-flex w-7 h-9 sm:w-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="inline-flex w-7 h-9 sm:w-9 rounded-lg items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] shrink-0"
                       >
                         <RotateCw className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -1997,10 +1997,10 @@ export function VideoPlayer({
                         type="button"
                         onClick={toggleMute}
                         aria-label={t("lecteur.volume")}
-                        className="w-8 h-9 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="w-8 h-9 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] shrink-0"
                       >
                         {isMuted || volume === 0 ? (
-                          <VolumeX className="w-4 h-4 text-[#FF885C]" aria-hidden="true" />
+                          <VolumeX className="w-4 h-4 text-[#a870f6]" aria-hidden="true" />
                         ) : (
                           <Volume2 className="w-4 h-4" aria-hidden="true" />
                         )}
@@ -2013,7 +2013,7 @@ export function VideoPlayer({
                         value={isMuted ? 0 : volume}
                         onChange={(e) => handleVolumeChange(Number(e.target.value))}
                         aria-label={t("lecteur.volume")}
-                        className="hidden md:block w-16 accent-[#FF5B22] cursor-pointer h-1 mr-1"
+                        className="hidden md:block w-16 accent-[#914bf1] cursor-pointer h-1 mr-1"
                       />
 
                       <span className="font-mono text-[10px] sm:text-xs text-zinc-200 tabular-nums ml-0.5 truncate">
@@ -2048,20 +2048,20 @@ export function VideoPlayer({
                           aria-label={`${t("lecteur.qualiteVideo")} : ${qualityBadgeLabel}`}
                           aria-haspopup="menu"
                           aria-expanded={isQualityMenuOpen}
-                          className={`min-h-[34px] sm:min-h-[36px] px-1.5 sm:px-2.5 py-1 rounded-lg border font-mono text-[10px] sm:text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] ${
+                          className={`min-h-[34px] sm:min-h-[36px] px-1.5 sm:px-2.5 py-1 rounded-lg border font-mono text-[10px] sm:text-[11px] font-medium transition-colors cursor-pointer inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] ${
                             isQualityMenuOpen
-                              ? "bg-white/20 border-[#FF885C]/60 text-white"
+                              ? "bg-white/20 border-[#a870f6]/60 text-white"
                               : "bg-white/10 hover:bg-white/18 border-white/15 text-zinc-100"
                           }`}
                         >
                           <SlidersHorizontal
-                            className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#FF885C] shrink-0"
+                            className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#a870f6] shrink-0"
                             aria-hidden="true"
                           />
                           <span className="tabular-nums">{qualityBadgeLabel}</span>
                           {isHdVideoQuality(effectiveQualityForHd) && (
                             <span
-                              className="hidden sm:inline-block text-[9px] font-bold tracking-wider px-1 py-px rounded bg-[#FF5B22]/25 text-[#FF885C] leading-none"
+                              className="hidden sm:inline-block text-[9px] font-bold tracking-wider px-1 py-px rounded bg-[#914bf1]/25 text-[#a870f6] leading-none"
                               aria-hidden="true"
                             >
                               HD
@@ -2080,7 +2080,7 @@ export function VideoPlayer({
                                 {t("lecteur.qualiteBadge")}
                               </span>
                               {activeQualityLabel && (
-                                <span className="font-mono text-[10px] text-[#FF885C] tabular-nums">
+                                <span className="font-mono text-[10px] text-[#a870f6] tabular-nums">
                                   {activeQualityLabel}
                                 </span>
                               )}
@@ -2099,9 +2099,9 @@ export function VideoPlayer({
                                   role="menuitemradio"
                                   aria-checked={isSelected}
                                   onClick={() => handleSelectQuality(level)}
-                                  className={`w-full min-h-[32px] sm:min-h-[34px] px-2.5 py-1 sm:py-1.5 rounded-lg flex items-center justify-between gap-2 text-left font-sans text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] ${
+                                  className={`w-full min-h-[32px] sm:min-h-[34px] px-2.5 py-1 sm:py-1.5 rounded-lg flex items-center justify-between gap-2 text-left font-sans text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] ${
                                     isSelected
-                                      ? "bg-[#FF5B22]/18 text-white font-semibold"
+                                      ? "bg-[#914bf1]/18 text-white font-semibold"
                                       : "text-zinc-200 hover:bg-white/10 hover:text-white"
                                   }`}
                                 >
@@ -2113,14 +2113,14 @@ export function VideoPlayer({
                                       </span>
                                     )}
                                     {level !== "auto" && isHdVideoQuality(level) && (
-                                      <span className="font-mono text-[9px] font-semibold text-[#FF885C] tracking-wider">
+                                      <span className="font-mono text-[9px] font-semibold text-[#a870f6] tracking-wider">
                                         HD
                                       </span>
                                     )}
                                   </span>
                                   {isSelected && (
                                     <Check
-                                      className="w-3.5 h-3.5 text-[#FF885C] shrink-0"
+                                      className="w-3.5 h-3.5 text-[#a870f6] shrink-0"
                                       aria-hidden="true"
                                     />
                                   )}
@@ -2133,9 +2133,9 @@ export function VideoPlayer({
                                 type="button"
                                 role="menuitem"
                                 onClick={openNativeQualityMode}
-                                className="w-full min-h-[32px] sm:min-h-[34px] px-2.5 py-1.5 rounded-lg flex items-center gap-2 text-left font-sans text-[11px] text-zinc-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                                className="w-full min-h-[32px] sm:min-h-[34px] px-2.5 py-1.5 rounded-lg flex items-center gap-2 text-left font-sans text-[11px] text-zinc-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
                               >
-                                <Settings2 className="w-3.5 h-3.5 text-[#FF885C] shrink-0" aria-hidden="true" />
+                                <Settings2 className="w-3.5 h-3.5 text-[#a870f6] shrink-0" aria-hidden="true" />
                                 <span className="truncate">
                                   {t("lecteur.qualiteYouTubeNatif")}
                                 </span>
@@ -2149,7 +2149,7 @@ export function VideoPlayer({
                         type="button"
                         onClick={cyclePlaybackSpeed}
                         aria-label={`${t("lecteur.vitesseLecture")} ${playbackSpeed}x`}
-                        className="min-h-[34px] sm:min-h-[36px] px-2 sm:px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 font-mono text-[10px] sm:text-[11px] font-medium text-zinc-100 transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C]"
+                        className="min-h-[34px] sm:min-h-[36px] px-2 sm:px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 font-mono text-[10px] sm:text-[11px] font-medium text-zinc-100 transition-colors cursor-pointer tabular-nums whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6]"
                       >
                         {playbackSpeed}x
                       </button>
@@ -2162,7 +2162,7 @@ export function VideoPlayer({
                             ? t("lecteur.quitterPleinEcran")
                             : t("lecteur.pleinEcran")
                         }
-                        className="w-8 h-9 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] shrink-0"
+                        className="w-8 h-9 sm:w-9 sm:h-9 rounded-lg inline-flex items-center justify-center text-zinc-200 hover:bg-white/12 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] shrink-0"
                       >
                         {isAnyFullscreen ? (
                           <Minimize className="w-4 h-4" aria-hidden="true" />

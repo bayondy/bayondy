@@ -63,6 +63,10 @@ function buildReportOnlyCsp(): string {
 
 const nextConfig: NextConfig = {
   /* config options here */
+  allowedDevOrigins: [
+    "**.run.app",
+    ...(configuredHostname ? [configuredHostname] : []),
+  ],
   output: process.env.VERCEL ? undefined : "standalone",
   serverExternalPackages: ["firebase-admin"],
   images: {

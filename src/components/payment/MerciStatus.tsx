@@ -403,7 +403,7 @@ export function MerciStatus() {
       title: t("merci.titreVerification"),
       subtitle: t("merci.sousTitreVerification"),
       note: t("merci.noteVerification"),
-      accentGlow: "rgba(255, 91, 34, 0.08)",
+      accentGlow: "rgba(145, 75, 241, 0.08)",
     },
     verifying: {
       iconBox: "bg-brand/12 border-brand/25 text-brand-light",
@@ -412,7 +412,7 @@ export function MerciStatus() {
       title: t("merci.titreVerification"),
       subtitle: t("merci.sousTitreVerification"),
       note: t("merci.noteVerification"),
-      accentGlow: "rgba(255, 91, 34, 0.08)",
+      accentGlow: "rgba(145, 75, 241, 0.08)",
     },
     authRequired: {
       iconBox: "bg-amber-500/12 border-amber-600/30 text-amber-800 dark:text-amber-400",

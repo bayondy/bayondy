@@ -145,10 +145,10 @@ export function LanguageSwitcher({
               lang={option.htmlLang}
               onClick={() => handleSelectLanguage(option.lang)}
               aria-current={isCurrent ? "true" : undefined}
-              className={`min-h-[36px] px-3.5 py-1.5 rounded-lg font-sans text-xs sm:text-sm inline-flex items-center justify-center transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[36px] px-3.5 py-1.5 rounded-lg font-sans text-xs sm:text-sm inline-flex items-center justify-center transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                 isCurrent
-                  ? "bg-[#0B0D12] text-white dark:bg-[var(--surface-subtle)] dark:text-ice-white border border-transparent dark:border-white/15 shadow-xs font-semibold"
-                  : "text-slate-600 dark:text-zinc-400 hover:text-ice-white font-medium"
+                  ? "bg-[#141414] text-white border border-transparent shadow-xs font-semibold"
+                  : "text-[#5f5b55] hover:text-[#141414] font-medium"
               }`}
             >
               {option.label}
@@ -178,9 +178,9 @@ export function LanguageSwitcher({
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={t("langue.choisir")}
-        className="h-9 px-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 dark:bg-white/[0.04] hover:border-[var(--border-strong)] text-ice-white font-sans text-xs font-semibold inline-flex items-center gap-1.5 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+        className="h-9 px-3 rounded-lg border border-[#e7e2da] bg-white hover:border-[#914bf1] text-[#141414] font-sans text-xs font-medium inline-flex items-center gap-1.5 shadow-nudge transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
       >
-        <Globe className="w-3.5 h-3.5 text-[var(--home-orange-light)] shrink-0" strokeWidth={2} aria-hidden="true" />
+        <Globe className="w-3.5 h-3.5 text-[#914bf1] shrink-0" strokeWidth={2} aria-hidden="true" />
         <span>{activeCode}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-slate-600 dark:text-zinc-400 transition-transform duration-150 ${

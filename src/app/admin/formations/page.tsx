@@ -112,56 +112,43 @@ export default function AdminFormationsPage() {
   return (
     <div className="space-y-7">
       {/* Studio Catalog Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#0B0D12] border border-white/10 text-white px-6 py-7 sm:px-8 sm:py-8 shadow-[0_24px_60px_-24px_rgba(7,8,10,0.4)]">
-        <div
-          className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full border border-white/[0.07]"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-85"
-          style={{
-            background:
-              "radial-gradient(circle at 90% 15%, rgba(255,91,34,0.22) 0%, rgba(255,91,34,0.05) 38%, transparent 65%)",
-          }}
-          aria-hidden="true"
-        />
-
+      <section className="relative overflow-hidden rounded-xl grid-on-ink border border-[#141414] text-white px-6 py-7 sm:px-8 sm:py-8 shadow-[6px_6px_0_#914bf1]">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-4 max-w-2xl min-w-0">
             <div className="inline-flex items-center gap-3">
-              <span className="w-6 h-px bg-[#FF5B22]" aria-hidden="true" />
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#FF7A47]">
+              <span className="w-6 h-px bg-[#914bf1]" aria-hidden="true" />
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#c4a0fa]">
                 {t("admin.formations.heroListeBadge")}
               </span>
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.03em] leading-[1.06] text-white text-balance">
+              <h1 className="font-heading font-medium text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.06] text-white text-balance">
                 {t("admin.formations.titre")}
               </h1>
-              <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-white/75 leading-relaxed">
                 {t("admin.formations.sousTitre")}
               </p>
             </div>
 
             {!loading && !error && courses.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-zinc-300 tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-white/70 tabular-nums">
                 <span>
                   <strong className="text-white font-semibold">{counts.published}</strong>{" "}
                   {t("admin.statut.publie").toLowerCase()}
                 </span>
-                <span className="text-zinc-600" aria-hidden="true">
+                <span className="text-white/30" aria-hidden="true">
                   ·
                 </span>
                 <span>
                   <strong className="text-white font-semibold">{counts.draft}</strong>{" "}
                   {t("admin.statut.brouillon").toLowerCase()}
                 </span>
-                <span className="text-zinc-600" aria-hidden="true">
+                <span className="text-white/30" aria-hidden="true">
                   ·
                 </span>
                 <span>
-                  <strong className="text-[#FF7A47] font-semibold">{counts.totalLessons}</strong>{" "}
+                  <strong className="text-[#c4a0fa] font-semibold">{counts.totalLessons}</strong>{" "}
                   {t("admin.formations.totalLeconsLabel")}
                 </span>
               </div>
@@ -171,7 +158,7 @@ export default function AdminFormationsPage() {
           <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
             <Link
               href="/admin/formations/new"
-              className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white shrink-0 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-lg border border-white bg-white text-[#141414] font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4a0fa] shrink-0 whitespace-nowrap"
             >
               <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t("admin.formations.nouvelle")}</span>
@@ -199,7 +186,7 @@ export default function AdminFormationsPage() {
           </div>
 
           <div
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start md:self-auto"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start md:self-auto"
             role="group"
             aria-label={t("admin.formations.titre")}
           >
@@ -217,10 +204,10 @@ export default function AdminFormationsPage() {
                   type="button"
                   onClick={() => setStatusFilter(tab.key)}
                   aria-pressed={active}
-                  className={`min-h-[42px] px-3.5 py-1.5 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-md font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                     active
-                      ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
-                      : "text-slate-700 dark:text-ice-white/70 hover:text-slate-950 dark:hover:text-ice-white"
+                      ? "bg-[#141414] text-white font-semibold"
+                      : "text-[#5f5b55] hover:text-[#141414]"
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -239,7 +226,7 @@ export default function AdminFormationsPage() {
           {[...Array(3)].map((_, i) => (
             <div
               key={i}
-              className="h-20 rounded-2xl surface-glass border border-[var(--border-subtle)]"
+              className="h-20 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]"
             />
           ))}
         </div>
@@ -248,8 +235,8 @@ export default function AdminFormationsPage() {
           {error}
         </div>
       ) : courses.length === 0 ? (
-        <div className="p-10 sm:p-12 text-center rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center">
+        <div className="p-10 sm:p-12 text-center rounded-xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
+          <div className="w-14 h-14 mx-auto rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center">
             <PortalSymbol accent="brand" size={28} />
           </div>
           <p className="font-sans text-slate-600 dark:text-ice-white/70 text-sm">
@@ -257,18 +244,18 @@ export default function AdminFormationsPage() {
           </p>
           <Link
             href="/admin/formations/new"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-full bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans font-semibold text-sm transition-colors whitespace-nowrap"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t("admin.formations.nouvelle")}</span>
           </Link>
         </div>
       ) : filteredCourses.length === 0 ? (
-        <div className="p-10 text-center rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] text-slate-600 dark:text-ice-white/60 text-sm">
+        <div className="p-10 text-center rounded-xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] text-slate-600 dark:text-ice-white/60 text-sm">
           {t("admin.formations.aucunResultat")}
         </div>
       ) : (
-        <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+        <div className="rounded-xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
           {filteredCourses.map((c) => {
             const hasCover = isValidCoverUrl(c.coverUrl);
             const durationText = formatDuration(c.durationMinutes ?? 0);
@@ -375,7 +362,7 @@ export default function AdminFormationsPage() {
 
                   <Link
                     href={`/admin/formations/${c.id}`}
-                    className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#0B0D12] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans text-xs font-medium shadow-[2px_2px_0_#914bf1] hover:-translate-y-px hover:shadow-[3px_3px_0_#914bf1] inline-flex items-center gap-1.5 transition-[transform,box-shadow] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                   >
                     <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{t("admin.formations.gererProgramme")}</span>

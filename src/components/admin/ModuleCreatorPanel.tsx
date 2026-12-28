@@ -38,7 +38,7 @@ interface ModuleCreatorPanelProps {
 function fieldClass(hasError?: boolean) {
   return `w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none border ${
     hasError ? "border-red-500 dark:border-red-400" : "border-[var(--border-strong)]"
-  } text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-500 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-[#FF5B22] focus:border-transparent transition-colors min-h-[44px]`;
+  } text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-500 text-base sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-[#914bf1] focus:border-transparent transition-colors min-h-[44px]`;
 }
 
 function createEmptyRow(index: number, defaultFreePreview = false): ModuleDraftLessonInput {
@@ -248,11 +248,11 @@ export function ModuleCreatorPanel({
   };
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-[#FF5B22]/45 bg-[var(--deep-navy)] shadow-[0_18px_40px_-24px_rgba(11,13,18,0.45)]">
+    <div className="rounded-xl overflow-hidden border border-[#914bf1]/45 bg-[var(--deep-navy)] shadow-[0_18px_40px_-24px_rgba(11,13,18,0.45)]">
       {/* En-tête studio sombre */}
-      <div className="bg-[#0B0D12] dark:bg-[#0D111A] text-white px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10">
+      <div className="bg-[#141414] dark:bg-[#0D111A] text-white px-5 py-4 sm:px-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10">
         <div className="space-y-1 min-w-0">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FF5B22]">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#914bf1]">
             <FolderPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{t("admin.lecons.studioModuleBadge")}</span>
           </div>
@@ -324,7 +324,7 @@ export function ModuleCreatorPanel({
 
         {/* Titre du module + modèles de structure rapide */}
         {!isPreset && (
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-4">
+          <div className="p-4 rounded-xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-4 items-end">
               <div className="space-y-1.5">
                 <label className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
@@ -364,7 +364,7 @@ export function ModuleCreatorPanel({
                   key={tpl.count}
                   type="button"
                   onClick={() => applyTemplate(tpl.count)}
-                  className="min-h-[34px] px-3 py-1 rounded-lg bg-[var(--surface-well)] hover:bg-[#FF5B22]/10 border border-[var(--border-subtle)] hover:border-[#FF5B22]/45 font-sans text-xs font-medium text-slate-800 dark:text-zinc-200 hover:text-[#FF5B22] transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[34px] px-3 py-1 rounded-lg bg-[var(--surface-well)] hover:bg-[#914bf1]/10 border border-[var(--border-subtle)] hover:border-[#914bf1]/45 font-sans text-xs font-medium text-slate-800 dark:text-zinc-200 hover:text-[#914bf1] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {tpl.label}
                 </button>
@@ -375,7 +375,7 @@ export function ModuleCreatorPanel({
 
         {/* Mode Import rapide par texte */}
         {mode === "bulk" ? (
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-3">
+          <div className="p-4 rounded-xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-3">
             <label className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-300 block">
               {t("admin.lecons.modeImportRapide")}
             </label>
@@ -384,7 +384,7 @@ export function ModuleCreatorPanel({
               value={bulkText}
               onChange={(e) => setBulkText(e.target.value)}
               placeholder={t("admin.lecons.importRapidePlaceholder")}
-              className="w-full px-3.5 py-3 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-500 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#FF5B22]"
+              className="w-full px-3.5 py-3 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-500 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#914bf1]"
             />
             <p className="font-sans text-xs text-slate-600 dark:text-zinc-400">
               {t("admin.lecons.importRapideHint")}
@@ -394,7 +394,7 @@ export function ModuleCreatorPanel({
                 type="button"
                 onClick={handleBulkLoad}
                 disabled={!bulkText.trim()}
-                className="min-h-[40px] px-4 py-2 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-45 cursor-pointer transition-colors whitespace-nowrap"
+                className="min-h-[40px] px-4 py-2 rounded-full bg-[#914bf1] hover:bg-[#e64d17] text-white font-sans text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-45 cursor-pointer transition-colors whitespace-nowrap"
               >
                 <ListPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t("admin.lecons.genererLecons")}</span>
@@ -421,11 +421,11 @@ export function ModuleCreatorPanel({
               return (
                 <div
                   key={row.id}
-                  className="p-4 rounded-2xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-3"
+                  className="p-4 rounded-xl bg-white dark:bg-[#171D2B] border border-[var(--border-subtle)] space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-lg bg-[#0B0D12] text-white font-mono text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
+                      <span className="w-7 h-7 rounded-lg bg-[#141414] text-white font-mono text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="font-sans text-xs font-semibold text-slate-700 dark:text-zinc-200">
@@ -498,7 +498,7 @@ export function ModuleCreatorPanel({
                           {parsed.ok && preview ? (
                             <div className="flex items-center gap-2 min-w-0">
                               {preview.thumbnailUrl ? (
-                                <div className="relative w-10 h-6 rounded overflow-hidden bg-[#0B0D12] shrink-0">
+                                <div className="relative w-10 h-6 rounded overflow-hidden bg-[#141414] shrink-0">
                                   <Image
                                     src={preview.thumbnailUrl}
                                     alt={row.title || t("admin.lecon.apercuVideo")}
@@ -552,7 +552,7 @@ export function ModuleCreatorPanel({
                       onChange={(e) =>
                         updateRow(row.id, { isFreePreview: e.target.checked })
                       }
-                      className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer"
+                      className="w-4 h-4 accent-[#914bf1] rounded cursor-pointer"
                     />
                     <span>{t("admin.lecon.champApercu")}</span>
                   </label>
@@ -564,7 +564,7 @@ export function ModuleCreatorPanel({
               <button
                 type="button"
                 onClick={addRow}
-                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-dashed border-[var(--border-strong)] bg-white/70 dark:bg-transparent hover:border-[#FF5B22]/60 text-slate-800 dark:text-zinc-200 hover:text-[#FF5B22] font-sans text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-dashed border-[var(--border-strong)] bg-white/70 dark:bg-transparent hover:border-[#914bf1]/60 text-slate-800 dark:text-zinc-200 hover:text-[#914bf1] font-sans text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t("admin.lecons.ajouterLigneLecon")}</span>
@@ -585,7 +585,7 @@ export function ModuleCreatorPanel({
               type="button"
               onClick={onCancel}
               disabled={saving}
-              className="min-h-[44px] px-5 py-2.5 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-slate-800 dark:text-zinc-200 font-sans font-medium text-sm hover:border-[#FF5B22]/45 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-5 py-2.5 rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-slate-800 dark:text-zinc-200 font-sans font-medium text-sm hover:border-[#914bf1]/45 disabled:opacity-50 transition-colors cursor-pointer whitespace-nowrap"
             >
               {t("admin.annuler")}
             </button>
@@ -594,7 +594,7 @@ export function ModuleCreatorPanel({
               type="button"
               onClick={() => void handleSaveBatch()}
               disabled={saving}
-              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-bold text-sm inline-flex items-center gap-2 shadow-[0_12px_24px_-10px_rgba(255,91,34,0.6)] disabled:opacity-50 cursor-pointer transition-all whitespace-nowrap"
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#914bf1] hover:bg-[#e64d17] text-white font-sans font-bold text-sm inline-flex items-center gap-2 shadow-[0_12px_24px_-10px_rgba(145, 75, 241,0.6)] disabled:opacity-50 cursor-pointer transition-all whitespace-nowrap"
             >
               <span>
                 {saving && saveProgress

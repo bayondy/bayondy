@@ -102,16 +102,16 @@ function StudentSidebarLinks({
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-[15px] font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-lg flex items-center gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                 active
-                  ? "bg-[#0B0D12] text-white dark:bg-white dark:text-[#0B0D12] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-zinc-300 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  ? "bg-[#141414] text-white shadow-[2px_2px_0_#914bf1] font-semibold"
+                  : "text-[#5f5b55] hover:text-[#141414] hover:bg-[#faf8f5]"
               }`}
             >
               <Icon
                 className={`w-[18px] h-[18px] shrink-0 ${
                   active
-                    ? "text-[#FF5B22] dark:text-[#C93004]"
+                    ? "text-[#914bf1] dark:text-[#914bf1]"
                     : "text-slate-500 dark:text-zinc-400"
                 }`}
                 strokeWidth={active ? 2.2 : 1.9}
@@ -136,16 +136,16 @@ function StudentSidebarLinks({
               href={href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={`min-h-[44px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 font-sans text-[15px] font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+              className={`min-h-[44px] px-3.5 py-2.5 rounded-lg flex items-center gap-3 font-sans text-sm font-medium transition-all duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                 active
-                  ? "bg-[#0B0D12] text-white dark:bg-white dark:text-[#0B0D12] shadow-xs font-semibold"
-                  : "text-slate-700 dark:text-zinc-300 hover:text-ice-white hover:bg-[var(--surface-subtle)]"
+                  ? "bg-[#141414] text-white shadow-[2px_2px_0_#914bf1] font-semibold"
+                  : "text-[#5f5b55] hover:text-[#141414] hover:bg-[#faf8f5]"
               }`}
             >
               <Icon
                 className={`w-[18px] h-[18px] shrink-0 ${
                   active
-                    ? "text-[#FF5B22] dark:text-[#C93004]"
+                    ? "text-[#914bf1] dark:text-[#914bf1]"
                     : "text-slate-500 dark:text-zinc-400"
                 }`}
                 strokeWidth={active ? 2.2 : 1.9}
@@ -193,13 +193,15 @@ export function StudentShell({
         <Link
           href={localize("/")}
           onClick={onNavigate}
-          className="inline-flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-tight text-ice-white hover:text-brand-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light rounded-lg py-1 min-w-0"
+          className="inline-flex items-center gap-2.5 font-heading font-bold text-base sm:text-lg tracking-tight text-[#141414] hover:text-[#914bf1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] rounded-lg py-1 min-w-0"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-[#FF5B22] text-white inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] shrink-0"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#914bf1] shadow-[2px_2px_0_#141414]"
+            style={{ width: 32, height: 32 }}
             aria-hidden="true"
           >
-            B
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/knot.svg" alt="" width={18} height={18} className="h-[58%] w-auto" />
           </span>
           <span className="truncate">{t("accueil.titre")}</span>
         </Link>
@@ -268,8 +270,8 @@ export function StudentShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-transparent text-ice-white overflow-x-clip">
-      <aside className="hidden lg:flex w-[272px] shrink-0 flex-col bg-[var(--surface-sidebar)] backdrop-blur-xl border-r border-[var(--border-subtle)] sticky top-0 h-dvh">
+    <div className="min-h-screen flex grid-bg text-[#141414] overflow-x-clip">
+      <aside className="hidden lg:flex w-[272px] shrink-0 flex-col bg-white border-r border-[#e7e2da] sticky top-0 h-dvh">
         {sidebarContent()}
       </aside>
 
@@ -313,13 +315,13 @@ export function StudentShell({
       </AnimatePresence>
 
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 lg:px-8 bg-[var(--surface-nav)] backdrop-blur-xl border-b border-[var(--border-subtle)] flex items-center justify-between gap-2 sm:gap-3 min-w-0">
+        <header className="sticky top-0 z-30 h-16 px-3 sm:px-6 lg:px-8 bg-white/85 backdrop-blur border-b border-[#e7e2da] flex items-center justify-between gap-2 sm:gap-3 min-w-0">
           <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label={t("nav.menu")}
-              className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--surface-glass)] text-ice-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
+              className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-white shadow-nudge)] text-ice-white flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shrink-0"
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -341,7 +343,7 @@ export function StudentShell({
             <ThemeToggle variant="segmented" className="hidden sm:inline-flex" />
             <Link
               href={localize(inStudentCatalog ? "/mes-formations" : "/catalogue")}
-              className="min-h-[44px] px-3 sm:px-4 py-2 rounded-full surface-glass border border-[var(--border-strong)] hover:border-brand/50 text-ice-white font-sans font-medium text-xs sm:text-sm inline-flex items-center gap-1.5 sm:gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0"
+              className="min-h-[38px] px-3 sm:px-4 py-1.5 rounded-lg border border-[#d5cfc5] bg-white hover:border-[#141414] hover:shadow-[3px_3px_0_rgba(145,75,241,0.55)] text-[#141414] font-sans font-medium text-xs sm:text-sm inline-flex items-center gap-1.5 sm:gap-2 shadow-nudge-ink transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] whitespace-nowrap shrink-0"
             >
               {inStudentCatalog ? (
                 <>

@@ -39,12 +39,12 @@ export default async function StudentPlayerPage({ params }: PageProps) {
             <div className="h-5 w-44 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] studio-shimmer" />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-8 space-y-5">
-                <div className="aspect-video w-full rounded-2xl bg-[#0B0E17] border border-[var(--border-subtle)] studio-shimmer" />
-                <div className="h-36 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+                <div className="aspect-video w-full rounded-xl bg-[#141414] border border-[#141414] studio-shimmer" />
+                <div className="h-36 rounded-xl bg-white border border-[#e7e2da] studio-shimmer" />
               </div>
               <div className="lg:col-span-4 space-y-5">
-                <div className="h-24 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
-                <div className="h-80 rounded-2xl bg-[var(--surface-glass)] border border-[var(--border-subtle)] studio-shimmer" />
+                <div className="h-24 rounded-xl bg-white border border-[#e7e2da] studio-shimmer" />
+                <div className="h-80 rounded-xl bg-white border border-[#e7e2da] studio-shimmer" />
               </div>
             </div>
           </div>

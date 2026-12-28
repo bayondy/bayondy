@@ -28,7 +28,7 @@ export function ContactChatPreview() {
         className="pointer-events-none absolute -top-24 -right-20 w-64 h-64 rounded-full opacity-55"
         style={{
           background:
-            "radial-gradient(circle, rgba(255, 91, 34, 0.24) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(145, 75, 241, 0.24) 0%, transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -49,7 +49,7 @@ export function ContactChatPreview() {
           </div>
         </div>
 
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FF885C] font-semibold shrink-0">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#a870f6] font-semibold shrink-0">
           {t("contact.apercuBadge")}
         </span>
       </div>
@@ -73,7 +73,7 @@ export function ContactChatPreview() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setScenario(id)}
-              className={`relative min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-sans font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF885C] ${
+              className={`relative min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-sans font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a870f6] ${
                 isActive ? "text-[#07080A]" : "text-zinc-300 hover:text-white"
               }`}
             >
@@ -85,7 +85,7 @@ export function ContactChatPreview() {
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 420, damping: 32 }
                   }
-                  className="absolute inset-0 rounded-lg bg-[#FF5B22]"
+                  className="absolute inset-0 rounded-lg bg-[#914bf1]"
                   aria-hidden="true"
                 />
               )}
@@ -114,9 +114,9 @@ export function ContactChatPreview() {
             </div>
 
             {/* Réponse Bayondy Akademi */}
-            <div className="mr-auto max-w-[92%] rounded-2xl rounded-tl-sm bg-[#161922] border border-[#FF5B22]/30 px-4 py-3 space-y-1.5">
+            <div className="mr-auto max-w-[92%] rounded-2xl rounded-tl-sm bg-[#161922] border border-[#914bf1]/30 px-4 py-3 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#FF885C]">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-[#a870f6]">
                   Bayondy Akademi
                 </span>
                 <CheckCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function ContactChatPreview() {
           <span>MonCash · {t("tarifs.statutDisponible")}</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Smartphone className="w-3.5 h-3.5 text-[#FF885C] shrink-0" aria-hidden="true" />
+          <Smartphone className="w-3.5 h-3.5 text-[#a870f6] shrink-0" aria-hidden="true" />
           <span>{t("bento.badgeMobile")}</span>
         </span>
       </div>

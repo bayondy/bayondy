@@ -35,6 +35,7 @@ import { StudentShell } from "@/components/student/StudentShell";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
+import { EyebrowTag } from "@/components/templyo/EyebrowTag";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 
 export function ProfilClient() {
@@ -198,20 +199,20 @@ export function ProfilClient() {
     <StudentShell pageTitle={t("profil.titre")} pageSubtitle={t("profil.badge")}>
       {loading || !user ? (
         <div className="space-y-8 animate-pulse" aria-hidden="true">
-          <div className="h-52 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+          <div className="h-52 rounded-xl bg-[#141414] border border-[#141414]" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 h-80 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+            <div className="lg:col-span-7 h-80 rounded-xl bg-white border border-[#e7e2da]" />
             <div className="lg:col-span-5 space-y-6">
-              <div className="h-44 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
-              <div className="h-44 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+              <div className="h-44 rounded-xl bg-white border border-[#e7e2da]" />
+              <div className="h-44 rounded-xl bg-white border border-[#e7e2da]" />
             </div>
           </div>
         </div>
       ) : (
         <div className="space-y-8 sm:space-y-10">
-          {/* Architectural Account Overview Frame: Single Elevation + Integrated Metadata Strip */}
-          <section className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden">
-            <div className="p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          {/* Account Overview Card: Dark Grid-on-Ink Hero + Crisp White Metadata Strip */}
+          <section className="rounded-xl border border-[#141414] shadow-[6px_6px_0_#914bf1] overflow-hidden bg-white">
+            <div className="grid-on-ink p-5 sm:p-7 lg:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 text-white">
               <div className="flex items-center gap-4 sm:gap-5 min-w-0">
                 <input
                   ref={fileInputRef}
@@ -231,17 +232,18 @@ export function ProfilClient() {
                   title={
                     currentAvatarUrl ? t("profil.changerPhoto") : t("profil.ajouterPhoto")
                   }
-                  className="group relative rounded-2xl shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="group relative rounded-xl shrink-0 cursor-pointer disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4a0fa]"
                 >
                   <UserAvatar
                     src={currentAvatarUrl}
                     name={user.displayName}
                     email={user.email}
-                    size="lg"
+                    size="xl"
                     shape="rounded"
                     highlight={isAdmin}
+                    className="ring-2 ring-white/20"
                   />
-                  <span className="absolute inset-0 rounded-2xl bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                  <span className="absolute inset-0 rounded-xl bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
                     {avatarSaving ? (
                       <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
                     ) : (
@@ -249,7 +251,7 @@ export function ProfilClient() {
                     )}
                   </span>
                   <span
-                    className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-brand text-[var(--brand-fg)] border-2 border-deep-navy shadow-sm flex items-center justify-center"
+                    className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-lg bg-[#914bf1] text-white border-2 border-[#141414] flex items-center justify-center"
                     aria-hidden="true"
                   >
                     {avatarSaving ? (
@@ -261,41 +263,35 @@ export function ProfilClient() {
                 </button>
 
                 <div className="min-w-0 space-y-1.5">
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-brand-light">
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#c4a0fa]">
                     <span>{t("profil.badge")}</span>
                     {isAdmin && (
                       <>
-                        <span
-                          className="text-slate-500 dark:text-zinc-400"
-                          aria-hidden="true"
-                        >
+                        <span className="text-white/35" aria-hidden="true">
                           ·
                         </span>
-                        <span className="text-amber-700 dark:text-amber-300 font-semibold">
+                        <span className="rounded bg-[#914bf1]/25 border border-[#c4a0fa]/30 px-1.5 py-0.5 text-[10px] text-white font-semibold">
                           Admin
                         </span>
                       </>
                     )}
                   </div>
 
-                  <h1 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ice-white truncate">
+                  <h1 className="font-heading font-medium text-2xl sm:text-3xl lg:text-[2.2rem] tracking-[-0.025em] leading-[1.08] text-white truncate">
                     {resolvedName}
                   </h1>
 
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-sans text-slate-700 dark:text-zinc-200">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-sans text-white/75">
                     <span className="truncate">
                       {user.email || t("profil.nonDefini")}
                     </span>
                     {user.email && (
                       <>
-                        <span
-                          className="text-slate-500 dark:text-zinc-400"
-                          aria-hidden="true"
-                        >
+                        <span className="text-white/30" aria-hidden="true">
                           ·
                         </span>
                         {user.emailVerified ? (
-                          <span className="inline-flex items-center gap-1 font-mono text-xs text-emerald-700 dark:text-emerald-300 font-medium whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-300 font-medium whitespace-nowrap">
                             <CheckCircle2
                               className="w-3.5 h-3.5 shrink-0"
                               aria-hidden="true"
@@ -303,7 +299,7 @@ export function ProfilClient() {
                             <span>{t("profil.emailVerifie")}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 font-mono text-xs text-amber-700 dark:text-amber-300 font-medium whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-300 font-medium whitespace-nowrap">
                             <Clock
                               className="w-3.5 h-3.5 shrink-0"
                               aria-hidden="true"
@@ -320,7 +316,7 @@ export function ProfilClient() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href={localize("/mes-formations")}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark dark:hover:bg-brand-light text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md shadow-[var(--brand-glow)] transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0"
+                  className="min-h-[42px] px-5 py-2 rounded-lg border border-white bg-white text-[#141414] font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c4a0fa] whitespace-nowrap shrink-0"
                 >
                   <LayoutDashboard
                     className="w-4 h-4 shrink-0"
@@ -333,50 +329,47 @@ export function ProfilClient() {
             </div>
 
             {/* Integrated Bottom 3-Column Account Metadata Strip */}
-            <dl className="border-t border-[var(--border-subtle)] bg-[var(--surface-well)] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
+            <dl className="border-t border-[#e7e2da] bg-white grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#e7e2da]">
               <div className="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300">
+                  <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                     {t("profil.compteCree")}
                   </dt>
-                  <dd className="font-mono text-base sm:text-lg font-semibold text-ice-white mt-1 tabular-nums">
+                  <dd className="font-mono text-sm sm:text-base font-semibold text-[#141414] mt-1 tabular-nums">
                     {createdAtLabel}
                   </dd>
                 </div>
-                <Calendar
-                  className="w-5 h-5 text-slate-600 dark:text-zinc-300 shrink-0"
-                  aria-hidden="true"
-                />
+                <span className="w-9 h-9 rounded-lg border border-[#e7e2da] bg-[#faf8f5] text-[#141414] flex items-center justify-center shrink-0">
+                  <Calendar className="w-4 h-4" aria-hidden="true" />
+                </span>
               </div>
 
               <div className="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300">
+                  <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                     {t("profil.dernierAcces")}
                   </dt>
-                  <dd className="font-mono text-base sm:text-lg font-semibold text-ice-white mt-1 tabular-nums">
+                  <dd className="font-mono text-sm sm:text-base font-semibold text-[#141414] mt-1 tabular-nums">
                     {lastSignInLabel}
                   </dd>
                 </div>
-                <Clock
-                  className="w-5 h-5 text-slate-600 dark:text-zinc-300 shrink-0"
-                  aria-hidden="true"
-                />
+                <span className="w-9 h-9 rounded-lg border border-[#e7e2da] bg-[#faf8f5] text-[#141414] flex items-center justify-center shrink-0">
+                  <Clock className="w-4 h-4" aria-hidden="true" />
+                </span>
               </div>
 
               <div className="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <dt className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-slate-600 dark:text-zinc-300">
+                  <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a]">
                     {t("profil.methodeConnexion")}
                   </dt>
-                  <dd className="font-mono text-base sm:text-lg font-semibold text-ice-white mt-1 truncate">
+                  <dd className="font-mono text-sm sm:text-base font-semibold text-[#141414] mt-1 truncate">
                     {providerLabel}
                   </dd>
                 </div>
-                <Mail
-                  className="w-5 h-5 text-brand-light shrink-0"
-                  aria-hidden="true"
-                />
+                <span className="w-9 h-9 rounded-lg border border-[#914bf1]/25 bg-[#f3ecfe] text-[#914bf1] flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                </span>
               </div>
             </dl>
           </section>
@@ -385,38 +378,30 @@ export function ProfilClient() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* 01 — Personal Information (7 cols) */}
             <section className="lg:col-span-7 space-y-5">
-              <div>
-                <div className="flex items-center gap-3 mb-1.5">
-                  <span className="font-mono text-xs font-semibold text-brand tabular-nums">
-                    01
-                  </span>
-                  <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
-                    {t("profil.badge")}
-                  </span>
-                </div>
-                <h2 className="font-display font-bold text-2xl tracking-tight text-ice-white">
+              <div className="space-y-2.5">
+                <EyebrowTag label={t("profil.badge")} />
+                <h2 className="font-heading font-medium text-2xl tracking-[-0.02em] text-[#141414]">
                   {t("profil.infoPersonnelles")}
                 </h2>
               </div>
 
-              <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-6">
-                <div className="pb-5 border-b border-[var(--border-faint)] space-y-3">
+              <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 sm:p-6 space-y-6">
+                <div className="rounded-lg grid-bg-sm border border-[#e7e2da] p-4 space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div className="flex items-center gap-4 min-w-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <UserAvatar
                         src={currentAvatarUrl}
                         name={user.displayName}
                         email={user.email}
-                        size="lg"
+                        size="md"
                         shape="rounded"
                         highlight={isAdmin}
                       />
-                      <div className="min-w-0 space-y-1">
-                        <p className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#141414]">
                           {t("profil.photoProfil")}
                         </p>
-                        <p className="font-sans text-xs text-slate-600 dark:text-zinc-300">
+                        <p className="font-sans text-xs text-[#5f5b55]">
                           {t("profil.photoFormatInfo")}
                         </p>
                       </div>
@@ -427,16 +412,16 @@ export function ProfilClient() {
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={avatarSaving}
-                        className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 text-ice-white font-sans font-medium text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                        className="min-h-[38px] px-3.5 py-1.5 rounded-lg bg-white border border-[#d5cfc5] shadow-nudge-ink hover:border-[#141414] text-[#141414] font-sans font-medium text-xs sm:text-sm inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                       >
                         {avatarSaving ? (
                           <>
-                            <Loader2 className="w-4 h-4 animate-spin text-brand-light shrink-0" aria-hidden="true" />
+                            <Loader2 className="w-4 h-4 animate-spin text-[#914bf1] shrink-0" aria-hidden="true" />
                             <span>{t("profil.photoEnvoi")}</span>
                           </>
                         ) : (
                           <>
-                            <Upload className="w-4 h-4 text-brand-light shrink-0" aria-hidden="true" />
+                            <Upload className="w-4 h-4 text-[#914bf1] shrink-0" aria-hidden="true" />
                             <span>
                               {currentAvatarUrl
                                 ? t("profil.changerPhoto")
@@ -452,7 +437,7 @@ export function ProfilClient() {
                           onClick={handleRemoveAvatar}
                           disabled={avatarSaving}
                           aria-label={t("profil.supprimerPhoto")}
-                          className="min-h-[44px] px-3.5 py-2 rounded-full border border-red-300/80 dark:border-red-500/35 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/10 font-sans font-medium text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                          className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-red-300 bg-white text-red-700 hover:bg-red-50 font-sans font-medium text-xs sm:text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                         >
                           <Trash2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           <span>{t("profil.supprimerPhoto")}</span>
@@ -464,10 +449,10 @@ export function ProfilClient() {
                   {avatarFeedback && (
                     <div
                       role="status"
-                      className={`p-3 rounded-xl border text-xs sm:text-sm flex items-center gap-2 ${
+                      className={`p-3 rounded-lg border text-xs sm:text-sm flex items-center gap-2 ${
                         avatarFeedback.ok
-                          ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300"
-                          : "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-300"
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                          : "bg-red-50 border-red-200 text-red-700"
                       }`}
                     >
                       {avatarFeedback.ok ? (
@@ -484,10 +469,10 @@ export function ProfilClient() {
                   <div className="space-y-2">
                     <label
                       htmlFor="profil-display-name"
-                      className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200 flex items-center gap-2"
+                      className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a] flex items-center gap-2"
                     >
                       <UserIcon
-                        className="w-3.5 h-3.5 text-brand-light"
+                        className="w-3.5 h-3.5 text-[#914bf1]"
                         aria-hidden="true"
                       />
                       <span>{t("profil.nom")}</span>
@@ -502,17 +487,17 @@ export function ProfilClient() {
                         if (nameFeedback) setNameFeedback(null);
                       }}
                       placeholder={t("auth.nomPlaceholder")}
-                      className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                      className="w-full min-h-[44px] px-4 py-2 rounded-lg bg-[#faf8f5] border border-[#e7e2da] text-[#141414] placeholder:text-[#88827a] text-sm focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20"
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label
                       htmlFor="profil-email"
-                      className="font-mono text-xs font-medium uppercase tracking-wider text-slate-700 dark:text-zinc-200 flex items-center gap-2"
+                      className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#88827a] flex items-center gap-2"
                     >
                       <Mail
-                        className="w-3.5 h-3.5 text-slate-600 dark:text-zinc-300"
+                        className="w-3.5 h-3.5 text-[#88827a]"
                         aria-hidden="true"
                       />
                       <span>{t("profil.email")}</span>
@@ -523,7 +508,7 @@ export function ProfilClient() {
                         type="email"
                         readOnly
                         value={user.email || t("profil.nonDefini")}
-                        className="flex-1 min-w-0 min-h-[46px] px-4 py-2.5 rounded-xl bg-[var(--surface-well)] dark:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-slate-700 dark:text-zinc-200 text-base sm:text-sm cursor-default focus:outline-none"
+                        className="flex-1 min-w-0 min-h-[44px] px-4 py-2 rounded-lg bg-[#f4f1ec] border border-[#e7e2da] text-[#5f5b55] text-sm cursor-default focus:outline-none"
                       />
                       {user.email && (
                         <button
@@ -531,12 +516,12 @@ export function ProfilClient() {
                           onClick={handleCopyEmail}
                           aria-label={t("profil.copierEmail")}
                           title={t("profil.copierEmail")}
-                          className="min-h-[46px] px-3.5 rounded-xl border border-[var(--border-strong)] dark:border-[var(--border-subtle)] bg-white dark:bg-[var(--surface-well)] shadow-2xs dark:shadow-none hover:border-brand/55 text-slate-800 dark:text-zinc-100 hover:text-ice-white font-mono text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                          className="min-h-[44px] px-3.5 rounded-lg border border-[#d5cfc5] bg-white shadow-nudge-ink hover:border-[#141414] text-[#141414] font-mono text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                         >
                           {emailCopied ? (
                             <>
                               <Check
-                                className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0"
+                                className="w-3.5 h-3.5 text-emerald-700 shrink-0"
                                 aria-hidden="true"
                               />
                               <span>{t("profil.emailCopie")}</span>
@@ -557,10 +542,10 @@ export function ProfilClient() {
                   {nameFeedback && (
                     <div
                       role="status"
-                      className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-center gap-2.5 ${
+                      className={`p-3.5 rounded-lg border text-xs sm:text-sm flex items-center gap-2.5 ${
                         nameFeedback.ok
-                          ? "bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-300"
-                          : "bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-300"
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                          : "bg-red-50 border-red-200 text-red-700"
                       }`}
                     >
                       {nameFeedback.ok ? (
@@ -572,11 +557,11 @@ export function ProfilClient() {
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-[var(--border-faint)] flex items-center justify-end">
+                  <div className="pt-2 border-t border-[#e7e2da] flex items-center justify-end">
                     <button
                       type="submit"
                       disabled={nameSaving || !isDirty}
-                      className="min-h-[44px] px-6 py-2.5 rounded-full bg-brand hover:bg-brand-dark dark:hover:bg-brand-light text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center gap-2 shadow-md shadow-[var(--brand-glow)] disabled:opacity-45 disabled:shadow-none transition-all cursor-pointer disabled:cursor-not-allowed whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                      className="min-h-[42px] px-6 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm inline-flex items-center gap-2 shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] disabled:opacity-45 disabled:shadow-none disabled:hover:translate-y-0 transition-[transform,box-shadow] cursor-pointer disabled:cursor-not-allowed whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                     >
                       <span>
                         {nameSaving
@@ -594,22 +579,14 @@ export function ProfilClient() {
             <div className="lg:col-span-5 space-y-6">
               {/* 02 — Security & Session */}
               <section className="space-y-5">
-                <div>
-                  <div className="flex items-center gap-3 mb-1.5">
-                    <span className="font-mono text-xs font-semibold text-brand tabular-nums">
-                      02
-                    </span>
-                    <span className="w-6 h-px bg-brand/50" aria-hidden="true" />
-                    <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-300">
-                      {t("profil.methodeConnexion")} · {providerLabel}
-                    </span>
-                  </div>
-                  <h2 className="font-display font-bold text-2xl tracking-tight text-ice-white">
+                <div className="space-y-2.5">
+                  <EyebrowTag label={providerLabel} />
+                  <h2 className="font-heading font-medium text-2xl tracking-[-0.02em] text-[#141414]">
                     {t("profil.securite")}
                   </h2>
                 </div>
 
-                <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-5 sm:p-6 space-y-5">
+                <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 sm:p-6 space-y-5">
                   <div className="flex items-start gap-3">
                     <Lock
                       className="w-4 h-4 text-brand-light mt-1 shrink-0"
@@ -644,7 +621,7 @@ export function ProfilClient() {
                         type="button"
                         onClick={handleResetPassword}
                         disabled={resetSending}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-full bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none hover:border-brand/55 text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                        className="w-full min-h-[42px] px-4 py-2 rounded-lg bg-white border border-[#d5cfc5] shadow-nudge-ink hover:border-[#141414] text-[#141414] font-sans font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                       >
                         <KeyRound
                           className="w-4 h-4 text-brand-light shrink-0"
@@ -662,7 +639,7 @@ export function ProfilClient() {
                       type="button"
                       onClick={handleSignOut}
                       disabled={signingOut}
-                      className="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-red-300 dark:border-red-500/40 text-red-700 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-500/10 font-sans font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                      className="w-full min-h-[42px] px-4 py-2 rounded-lg border border-red-300 text-red-700 hover:bg-red-50 font-sans font-medium text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
                     >
                       <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>
@@ -677,20 +654,20 @@ export function ProfilClient() {
 
               {/* 03 — Preferences & Quick Access */}
               <section className="space-y-4">
-                <h2 className="font-display font-bold text-lg tracking-tight text-ice-white">
+                <h2 className="font-heading font-medium text-xl tracking-[-0.015em] text-[#141414]">
                   {t("profil.preferences")}
                 </h2>
 
-                <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+                <div className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge divide-y divide-[#e7e2da] overflow-hidden">
                   <div className="px-5 py-3.5 flex items-center justify-between gap-4">
-                    <span className="font-sans text-sm font-medium text-slate-800 dark:text-zinc-100">
+                    <span className="font-sans text-sm font-medium text-[#141414]">
                       {t("profil.themeActuel")}
                     </span>
                     <ThemeToggle variant="segmented" />
                   </div>
 
                   <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-sans text-sm font-medium text-slate-800 dark:text-zinc-100">
+                    <span className="font-sans text-sm font-medium text-[#141414]">
                       {t("profil.langueActuelle")}
                     </span>
                     <LanguageSwitcher variant="segmented" />
@@ -698,17 +675,17 @@ export function ProfilClient() {
 
                   <Link
                     href={localize("/mes-formations")}
-                    className="px-5 py-3.5 min-h-[48px] flex items-center justify-between gap-3 hover:bg-[var(--surface-subtle)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                    className="px-5 py-3.5 min-h-[48px] flex items-center justify-between gap-3 hover:bg-[#faf8f5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                   >
-                    <span className="flex items-center gap-3 font-sans text-sm font-medium text-ice-white min-w-0">
+                    <span className="flex items-center gap-3 font-sans text-sm font-medium text-[#141414] min-w-0">
                       <LayoutDashboard
-                        className="w-4 h-4 text-brand-light shrink-0"
+                        className="w-4 h-4 text-[#914bf1] shrink-0"
                         aria-hidden="true"
                       />
                       <span className="truncate">{t("profil.mesFormations")}</span>
                     </span>
                     <ArrowRight
-                      className="w-4 h-4 text-slate-700 dark:text-zinc-300 shrink-0"
+                      className="w-4 h-4 text-[#88827a] shrink-0"
                       aria-hidden="true"
                     />
                   </Link>
@@ -716,9 +693,9 @@ export function ProfilClient() {
                   {isAdmin && (
                     <Link
                       href="/admin"
-                      className="px-5 py-3.5 min-h-[48px] flex items-center justify-between gap-3 hover:bg-[var(--surface-subtle)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                      className="px-5 py-3.5 min-h-[48px] flex items-center justify-between gap-3 hover:bg-[#faf8f5] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                     >
-                      <span className="flex items-center gap-3 font-sans text-sm font-semibold text-brand-light min-w-0">
+                      <span className="flex items-center gap-3 font-sans text-sm font-semibold text-[#914bf1] min-w-0">
                         <ShieldCheck
                           className="w-4 h-4 shrink-0"
                           aria-hidden="true"
@@ -728,7 +705,7 @@ export function ProfilClient() {
                         </span>
                       </span>
                       <ArrowRight
-                        className="w-4 h-4 text-brand-light/70 shrink-0"
+                        className="w-4 h-4 text-[#914bf1] shrink-0"
                         aria-hidden="true"
                       />
                     </Link>

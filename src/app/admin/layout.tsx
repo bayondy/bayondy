@@ -62,7 +62,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       fallback={
                         <div className="space-y-6 animate-pulse">
                           <div className="h-8 bg-[var(--surface-subtle)] rounded-xl w-64" />
-                          <div className="h-48 bg-deep-navy rounded-2xl border border-[var(--border-subtle)]" />
+                          <div className="h-48 bg-deep-navy rounded-xl border border-[var(--border-subtle)]" />
                         </div>
                       }
                     >

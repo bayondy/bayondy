@@ -53,7 +53,7 @@ export function CourseCardPreview({
         {t("admin.formations.apercuCarte")}
       </p>
 
-      <div className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden">
+      <div className="rounded-xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden">
         <div className="border-b border-[var(--border-subtle)]">
           <CoverImage
             src={coverUrl.trim() || null}
@@ -131,7 +131,7 @@ export function CourseCardPreview({
               size="sm"
               lang={lang}
             />
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF5E24] dark:to-brand text-[var(--brand-fg)] text-xs font-semibold whitespace-nowrap shrink-0">
+            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-b from-[#914bf1] to-brand-dark dark:from-[#914bf1] dark:to-brand text-[var(--brand-fg)] text-xs font-semibold whitespace-nowrap shrink-0">
               <span>{t("catalogue.gadeFormasyon")}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </span>

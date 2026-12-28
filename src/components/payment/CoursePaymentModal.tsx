@@ -76,7 +76,7 @@ export function CoursePaymentModal({
             className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full opacity-40"
             style={{
               background:
-                "radial-gradient(circle, rgba(255,91,34,0.45) 0%, transparent 70%)",
+                "radial-gradient(circle, rgba(145, 75, 241,0.45) 0%, transparent 70%)",
             }}
             aria-hidden="true"
           />
@@ -100,7 +100,7 @@ export function CoursePaymentModal({
 
               <div className="min-w-0 space-y-1">
                 {levelLabel && (
-                  <p className="font-sans text-[11px] font-semibold text-[#FF885C]">
+                  <p className="font-sans text-[11px] font-semibold text-[#a870f6]">
                     {levelLabel}
                   </p>
                 )}
@@ -114,7 +114,7 @@ export function CoursePaymentModal({
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-zinc-400 tabular-nums pt-0.5">
                     {modulesCount > 0 && (
                       <span className="inline-flex items-center gap-1">
-                        <BookOpen className="w-3 h-3 text-[#FF5B22]" aria-hidden="true" />
+                        <BookOpen className="w-3 h-3 text-[#914bf1]" aria-hidden="true" />
                         <span>
                           {modulesCount}{" "}
                           {modulesCount > 1
@@ -125,7 +125,7 @@ export function CoursePaymentModal({
                     )}
                     {course.lessonsCount > 0 && (
                       <span className="inline-flex items-center gap-1">
-                        <PlayCircle className="w-3 h-3 text-[#FF5B22]" aria-hidden="true" />
+                        <PlayCircle className="w-3 h-3 text-[#914bf1]" aria-hidden="true" />
                         <span>
                           {course.lessonsCount}{" "}
                           {course.lessonsCount > 1
@@ -136,7 +136,7 @@ export function CoursePaymentModal({
                     )}
                     {durationText && (
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3 h-3 text-[#FF5B22]" aria-hidden="true" />
+                        <Clock className="w-3 h-3 text-[#914bf1]" aria-hidden="true" />
                         <span>{durationText}</span>
                       </span>
                     )}
@@ -149,7 +149,7 @@ export function CoursePaymentModal({
               type="button"
               onClick={onClose}
               aria-label={t("paiement.fermerModal")}
-              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+              className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -190,7 +190,7 @@ export function CoursePaymentModal({
           <Link
             href={localize(`/catalogue/${course.slug}`)}
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 py-1 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#FF5B22] dark:hover:text-[#FF5B22] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 py-1 font-sans text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:text-[#914bf1] dark:hover:text-[#914bf1] transition-colors whitespace-nowrap"
           >
             <span>{t("paiement.voirProgrammeComplet")}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

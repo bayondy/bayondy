@@ -28,8 +28,8 @@ export function PriceTag({
   if (!hasPrice) {
     return (
       <span
-        className={`inline-flex items-center font-sans font-semibold rounded-lg border text-brand-light bg-[var(--surface-active)] border-[var(--home-orange-vivid)]/40 ${
-          size === "lg" ? "text-sm sm:text-base px-3.5 py-1.5" : "text-xs px-2.5 py-1"
+        className={`inline-flex items-center font-mono uppercase tracking-[0.12em] font-medium rounded-md border text-[#914bf1] bg-[#f3ecfe] border-[#914bf1]/25 ${
+          size === "lg" ? "text-xs px-3 py-1.5" : "text-[11px] px-2.5 py-1"
         } ${className}`}
       >
         {t("catalogue.prixBientot", lang)}
@@ -46,8 +46,8 @@ export function PriceTag({
     <div className={`flex flex-wrap items-baseline gap-x-2.5 gap-y-1 tabular-nums ${className}`}>
       {formattedHTG && (
         <span
-          className={`font-display font-extrabold tracking-[-0.025em] text-ice-white leading-none ${
-            size === "lg" ? "text-2xl sm:text-[1.85rem]" : "text-lg sm:text-xl"
+          className={`font-heading font-semibold tracking-[-0.025em] text-[#141414] leading-none ${
+            size === "lg" ? "text-3xl sm:text-[2.1rem]" : "text-lg sm:text-xl"
           }`}
         >
           {formattedHTG}
@@ -55,8 +55,8 @@ export function PriceTag({
       )}
       {formattedUSD && (
         <span
-          className={`font-sans font-medium text-slate-500 dark:text-zinc-400 ${
-            size === "lg" ? "text-[15px] sm:text-base" : "text-sm"
+          className={`font-mono font-medium text-[#88827a] ${
+            size === "lg" ? "text-sm" : "text-xs"
           }`}
         >
           {formattedHTG ? `≈ ${roundedUSD ?? formattedUSD}` : formattedUSD}

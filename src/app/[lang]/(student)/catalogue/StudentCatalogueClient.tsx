@@ -21,6 +21,7 @@ import { CoursePaymentModal } from "@/components/payment/CoursePaymentModal";
 import { PaymentBrandLogo } from "@/components/payment/MonCashPayButton";
 import { CoverImage } from "@/components/ui/CoverImage";
 import { PortalSymbol } from "@/components/ui/PortalSymbol";
+import { EyebrowTag } from "@/components/templyo/EyebrowTag";
 import {
   extractCatalogFilterOptions,
   type CatalogSortOption,
@@ -209,29 +210,29 @@ export function StudentCatalogueClient({
     >
       {authLoading || dataLoading ? (
         <div className="space-y-6 animate-pulse" aria-hidden="true">
-          <div className="h-52 rounded-3xl surface-contrast border border-white/12" />
-          <div className="h-16 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+          <div className="h-52 rounded-xl bg-[#141414] border border-[#141414]" />
+          <div className="h-16 rounded-xl bg-white border border-[#e7e2da]" />
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-96 rounded-3xl bg-deep-navy border border-[var(--border-subtle)]"
+                className="h-96 rounded-xl bg-white border border-[#e7e2da]"
               />
             ))}
           </div>
         </div>
       ) : error ? (
-        <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-2xl bg-deep-navy border border-red-200 dark:border-red-500/20 shadow-[var(--card-shadow)] my-8 max-w-lg mx-auto">
-          <div className="w-12 h-12 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 mb-4">
+        <div className="flex flex-col items-center justify-center text-center p-8 sm:p-12 rounded-xl bg-white border border-red-200 shadow-nudge my-8 max-w-lg mx-auto">
+          <div className="w-12 h-12 rounded-lg bg-red-50 border border-red-200 flex items-center justify-center text-red-600 mb-4">
             <AlertTriangle className="w-6 h-6" aria-hidden="true" />
           </div>
-          <p className="font-sans text-sm text-slate-700 dark:text-ice-white/80 mb-6">
+          <p className="font-sans text-sm text-[#5f5b55] mb-6">
             {error}
           </p>
           <button
             type="button"
             onClick={handleRetry}
-            className="min-h-[44px] px-6 py-2.5 rounded-full bg-[var(--surface-elevated)] hover:border-brand/50 border border-[var(--border-strong)] text-ice-white font-sans text-sm inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light cursor-pointer"
+            className="min-h-[42px] px-5 py-2 rounded-lg bg-white hover:border-[#141414] border border-[#d5cfc5] shadow-nudge-ink text-[#141414] font-sans font-medium text-sm inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>{t("catalogueClient.reessayer")}</span>
@@ -239,40 +240,27 @@ export function StudentCatalogueClient({
         </div>
       ) : (
         <div className="space-y-6 sm:space-y-8">
-          {/* Bannière studio sombre inspirée MAE School */}
-          <section className="relative overflow-hidden rounded-3xl surface-contrast border border-white/12 p-6 sm:p-8 lg:p-9 text-white">
-            <div
-              className="pointer-events-none absolute -top-28 -right-20 w-80 h-80 rounded-full opacity-45"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(255,91,34,0.36) 0%, rgba(255,91,34,0.08) 45%, transparent 72%)",
-              }}
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none hidden sm:block absolute -bottom-24 right-10 w-64 h-64 rounded-full border border-white/[0.06]"
-              aria-hidden="true"
-            />
-
+          {/* Dark Grid-on-Ink Hero Banner */}
+          <section className="relative overflow-hidden rounded-xl grid-on-ink border border-[#141414] shadow-[6px_6px_0_#914bf1] p-6 sm:p-8 lg:p-9 text-white">
             <div className="relative z-10 space-y-6">
               <div className="space-y-2.5 max-w-2xl">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF5B22]">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#c4a0fa]">
                   {t("catalogueClient.heroKicker")}
                 </p>
-                <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-[-0.03em] leading-[1.06] text-white text-balance">
+                <h1 className="font-heading font-medium text-3xl sm:text-4xl lg:text-[2.65rem] tracking-[-0.025em] leading-[1.06] text-white text-balance">
                   {t("catalogueClient.heroTitrePrefix")}
-                  <span className="text-[#FF5B22]">
+                  <span className="text-[#c4a0fa]">
                     {t("catalogueClient.heroTitreAccent")}
                   </span>
                 </h1>
-                <p className="font-sans text-sm sm:text-base text-zinc-300 leading-relaxed max-w-xl">
+                <p className="font-sans text-sm sm:text-base text-white/75 leading-relaxed max-w-xl">
                   {t("catalogueClient.sousTitre")}
                 </p>
               </div>
 
               {courses.length > 0 && (
                 <div
-                  className="inline-grid grid-cols-3 sm:inline-flex items-center gap-1 p-1.5 rounded-2xl sm:rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-xs w-full sm:w-auto"
+                  className="inline-grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-lg bg-white/[0.06] border border-white/15 w-full sm:w-auto"
                   role="group"
                   aria-label={t("catalogueClient.titre")}
                 >
@@ -306,17 +294,17 @@ export function StudentCatalogueClient({
                         type="button"
                         onClick={() => setAvailability(tab.key)}
                         aria-pressed={active}
-                        className={`min-h-[42px] px-3 sm:px-4 py-2 rounded-xl sm:rounded-full font-sans text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+                        className={`min-h-[38px] px-3 sm:px-4 py-1.5 rounded-md font-sans text-xs sm:text-sm font-medium inline-flex items-center justify-center gap-2 transition-all cursor-pointer min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                           active
-                            ? "bg-white text-[#0B0D12] shadow-sm"
-                            : "text-zinc-300 hover:text-white"
+                            ? "bg-white text-[#141414] font-semibold"
+                            : "text-white/75 hover:text-white hover:bg-white/[0.08]"
                         }`}
                       >
                         <span
-                          className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-full tabular-nums shrink-0 ${
+                          className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-sm tabular-nums shrink-0 ${
                             active
-                              ? "bg-[#FF5B22] text-white"
-                              : "bg-white/10 text-zinc-200"
+                              ? "bg-[#914bf1] text-white"
+                              : "bg-white/10 text-white/80"
                           }`}
                         >
                           {tab.count}
@@ -330,28 +318,20 @@ export function StudentCatalogueClient({
             </div>
           </section>
 
-          {/* En-tête éditorial numéroté 01 + compteur */}
+          {/* Section header + counter */}
           {courses.length > 0 && (
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em]">
-                  <span className="font-bold text-[#FF5B22] tabular-nums">
-                    01
-                  </span>
-                  <span className="w-6 h-px bg-[var(--border-strong)]" aria-hidden="true" />
-                  <span className="text-slate-600 dark:text-zinc-400">
-                    {t("catalogueClient.sectionListeEyebrow")}
-                  </span>
-                </div>
-                <h2 className="font-display font-bold text-xl sm:text-2xl tracking-[-0.02em] text-ice-white">
+              <div className="space-y-2.5">
+                <EyebrowTag label={t("catalogueClient.sectionListeEyebrow")} />
+                <h2 className="font-heading font-medium text-xl sm:text-2xl tracking-[-0.02em] text-[#141414]">
                   {t("catalogueClient.sectionListeTitre")}
                 </h2>
-                <p className="font-sans text-xs sm:text-sm text-slate-600 dark:text-zinc-300">
+                <p className="font-sans text-xs sm:text-sm text-[#5f5b55]">
                   {t("catalogueClient.paiementDirectInfo")}
                 </p>
               </div>
 
-              <span className="font-mono text-xs font-semibold text-slate-700 dark:text-zinc-200 tabular-nums shrink-0">
+              <span className="font-mono text-xs font-medium text-[#88827a] tabular-nums shrink-0">
                 {filteredCourses.length}{" "}
                 {filteredCourses.length <= 1
                   ? t("catalogueClient.formationSingulier")
@@ -360,15 +340,15 @@ export function StudentCatalogueClient({
             </div>
           )}
 
-          {/* Barre de recherche & filtres secondaires */}
+          {/* Search & secondary filters */}
           {courses.length > 0 && (
             <section
               aria-label={t("catalogueClient.titre")}
-              className="rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 min-w-0"
+              className="rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-3.5 sm:p-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-2.5 min-w-0"
             >
               <div className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-sm">
                 <Search
-                  className="w-4 h-4 text-slate-600 dark:text-zinc-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-[#88827a] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -377,7 +357,7 @@ export function StudentCatalogueClient({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t("mesFormations.rechercher")}
                   aria-label={t("mesFormations.rechercher")}
-                  className="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 font-sans text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-light"
+                  className="w-full min-h-[42px] pl-10 pr-4 py-2 rounded-lg bg-[#faf8f5] border border-[#e7e2da] text-[#141414] placeholder:text-[#88827a] font-sans text-sm focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20"
                 />
               </div>
 
@@ -389,7 +369,7 @@ export function StudentCatalogueClient({
                       setSelectedLevel(e.target.value as CourseLevel | "all")
                     }
                     aria-label={t("catalogue.filtreNiveau")}
-                    className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans text-sm focus:outline-none focus:ring-2 focus:ring-brand-light cursor-pointer"
+                    className="w-full sm:w-auto min-h-[42px] px-3.5 py-2 rounded-lg bg-[#faf8f5] border border-[#e7e2da] text-[#141414] font-sans text-sm focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20 cursor-pointer"
                   >
                     <option value="all">{t("catalogueClient.tousNiveaux")}</option>
                     {levels.map((level) => (
@@ -407,7 +387,7 @@ export function StudentCatalogueClient({
                       setSelectedLanguage(e.target.value as CourseLanguage | "all")
                     }
                     aria-label={t("catalogue.filtreLangue")}
-                    className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans text-sm focus:outline-none focus:ring-2 focus:ring-brand-light cursor-pointer"
+                    className="w-full sm:w-auto min-h-[42px] px-3.5 py-2 rounded-lg bg-[#faf8f5] border border-[#e7e2da] text-[#141414] font-sans text-sm focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20 cursor-pointer"
                   >
                     <option value="all">{t("catalogueClient.toutesLangues")}</option>
                     {languages.map((language) => (
@@ -424,7 +404,7 @@ export function StudentCatalogueClient({
                     setSortOption(e.target.value as CatalogSortOption)
                   }
                   aria-label={t("catalogue.triLabel")}
-                  className="w-full sm:w-auto min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-ice-white font-sans text-sm focus:outline-none focus:ring-2 focus:ring-brand-light cursor-pointer"
+                  className="w-full sm:w-auto min-h-[42px] px-3.5 py-2 rounded-lg bg-[#faf8f5] border border-[#e7e2da] text-[#141414] font-sans text-sm focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20 cursor-pointer"
                 >
                   <option value="default">{t("catalogue.triDefaut")}</option>
                   <option value="price-asc">{t("catalogue.triPrixCroissant")}</option>
@@ -433,7 +413,7 @@ export function StudentCatalogueClient({
                 </select>
 
                 <div
-                  className="inline-flex items-center p-1 rounded-xl bg-[var(--surface-well)] border border-[var(--border-subtle)] self-start sm:self-auto shrink-0"
+                  className="inline-flex items-center p-1 rounded-lg bg-[#faf8f5] border border-[#e7e2da] self-start sm:self-auto shrink-0"
                   role="group"
                   aria-label={`${t("catalogue.vueGrille")} / ${t("catalogue.vueListe")}`}
                 >
@@ -443,10 +423,10 @@ export function StudentCatalogueClient({
                     aria-pressed={viewMode === "grid"}
                     aria-label={t("catalogue.vueGrille")}
                     title={t("catalogue.vueGrille")}
-                    className={`min-h-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                    className={`min-h-[34px] px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                       viewMode === "grid"
-                        ? "bg-[#0B0D12] text-white dark:bg-[#FF5B22]"
-                        : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
+                        ? "bg-[#141414] text-white"
+                        : "text-[#5f5b55] hover:text-[#141414]"
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -458,10 +438,10 @@ export function StudentCatalogueClient({
                     aria-pressed={viewMode === "list"}
                     aria-label={t("catalogue.vueListe")}
                     title={t("catalogue.vueListe")}
-                    className={`min-h-[36px] px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+                    className={`min-h-[34px] px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                       viewMode === "list"
-                        ? "bg-[#0B0D12] text-white dark:bg-[#FF5B22]"
-                        : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
+                        ? "bg-[#141414] text-white"
+                        : "text-[#5f5b55] hover:text-[#141414]"
                     }`}
                   >
                     <List className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -474,30 +454,30 @@ export function StudentCatalogueClient({
 
           {/* Grille des formations */}
           {courses.length === 0 ? (
-            <div className="flex flex-col items-center justify-center text-center p-10 sm:p-14 rounded-3xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)]">
-              <div className="w-14 h-14 rounded-2xl bg-[var(--surface-well)] border border-[var(--border-subtle)] flex items-center justify-center mb-5 text-brand-light">
+            <div className="flex flex-col items-center justify-center text-center p-10 sm:p-14 rounded-xl bg-white border border-[#e7e2da] shadow-nudge">
+              <div className="w-14 h-14 rounded-xl bg-[#f3ecfe] border border-[#914bf1]/25 flex items-center justify-center mb-5 text-[#914bf1]">
                 <PortalSymbol size={32} className="opacity-85" />
               </div>
-              <h2 className="font-display font-semibold text-lg sm:text-xl text-ice-white mb-2">
+              <h2 className="font-heading font-medium text-lg sm:text-xl text-[#141414] mb-2">
                 {t("catalogue.vide")}
               </h2>
-              <p className="font-sans text-sm text-slate-700 dark:text-zinc-300 max-w-md leading-relaxed">
+              <p className="font-sans text-sm text-[#5f5b55] max-w-md leading-relaxed">
                 {t("catalogue.videDescription")}
               </p>
             </div>
           ) : filteredCourses.length === 0 ? (
-            <div className="p-8 sm:p-10 text-center rounded-3xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-4">
-              <p className="font-display font-semibold text-lg text-ice-white">
+            <div className="p-8 sm:p-10 text-center rounded-xl bg-white border border-[#e7e2da] shadow-nudge space-y-4">
+              <p className="font-heading font-medium text-lg text-[#141414]">
                 {t("catalogue.aucunResultat")}
               </p>
-              <p className="font-sans text-sm text-slate-700 dark:text-zinc-300 max-w-md mx-auto">
+              <p className="font-sans text-sm text-[#5f5b55] max-w-md mx-auto">
                 {t("catalogue.aucunResultatDescription")}
               </p>
               {hasActiveFilter && (
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans text-sm font-semibold inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                  className="min-h-[42px] px-5 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans text-sm font-medium shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
                   <span>{t("catalogue.reinitialiserFiltres")}</span>
@@ -550,18 +530,27 @@ export function StudentCatalogueClient({
                 return (
                   <article
                     key={course.id}
-                    className={`group min-w-0 flex flex-col ${
+                    className={`group relative min-w-0 flex flex-col ${
                       isList ? "md:flex-row md:items-stretch" : "h-full"
-                    } rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] hover:border-[#FF5B22]/55 shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)] hover:-translate-y-0.5 transition-all duration-200 overflow-hidden`}
+                    } rounded-xl bg-white border border-[#e7e2da] hover:border-[#914bf1] p-2.5 shadow-nudge hover:shadow-nudge-brand hover:-translate-y-0.5 transition-[border-color,box-shadow,transform] duration-200 overflow-visible`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                    >
+                      <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ left: -5, top: -5, width: 8, height: 8 }} />
+                      <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ right: -5, top: -5, width: 8, height: 8 }} />
+                      <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ left: -5, bottom: -5, width: 8, height: 8 }} />
+                      <span className="absolute z-10 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white" style={{ right: -5, bottom: -5, width: 8, height: 8 }} />
+                    </span>
                     <Link
                       href={detailHref}
                       tabIndex={-1}
                       aria-hidden="true"
-                      className={`relative block overflow-hidden bg-[var(--surface-well)] shrink-0 ${
+                      className={`relative block overflow-hidden rounded-lg bg-[#ebe5da] border border-[#e7e2da] shrink-0 ${
                         isList
-                          ? "w-full md:w-72 lg:w-80 md:flex md:items-center border-b md:border-b-0 md:border-r border-[var(--border-subtle)]"
-                          : "w-full border-b border-[var(--border-subtle)]"
+                          ? "w-full md:w-72 lg:w-80 md:flex md:items-center"
+                          : "w-full"
                       }`}
                     >
                       <CoverImage
@@ -592,7 +581,7 @@ export function StudentCatalogueClient({
                           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 font-sans text-xs font-medium text-slate-600 dark:text-zinc-400">
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
                               {levelLabel && (
-                                <span className="text-[#FF5B22] font-semibold">
+                                <span className="text-[#914bf1] font-semibold">
                                   {levelLabel}
                                 </span>
                               )}
@@ -623,10 +612,10 @@ export function StudentCatalogueClient({
                             )}
                           </div>
 
-                          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[#FF5B22] transition-colors line-clamp-2 leading-snug break-words">
+                          <h3 className="font-display font-bold text-lg sm:text-[1.2rem] text-ice-white group-hover:text-[#914bf1] transition-colors line-clamp-2 leading-snug break-words">
                             <Link
                               href={detailHref}
-                              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] rounded"
+                              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] rounded"
                             >
                               {course.title}
                             </Link>
@@ -702,7 +691,7 @@ export function StudentCatalogueClient({
                           >
                             <Link
                               href={playerHref}
-                              className="flex-1 min-w-0 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B0D12] hover:bg-[#1a1e29] dark:bg-[#FF5B22] dark:hover:bg-[#e64d17] text-white font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                              className="flex-1 min-w-0 min-h-[42px] px-4 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                             >
                               <PlayCircle
                                 className="w-4 h-4 shrink-0"
@@ -714,7 +703,7 @@ export function StudentCatalogueClient({
                             </Link>
                             <Link
                               href={detailHref}
-                              className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] shrink-0"
+                              className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] shrink-0"
                             >
                               {t("catalogueClient.boutonProgramme")}
                             </Link>
@@ -750,7 +739,7 @@ export function StudentCatalogueClient({
                                 <button
                                   type="button"
                                   onClick={() => setPaymentModalCourse(course)}
-                                  className="group/cta flex-1 min-w-0 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#e64d17] text-white font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-[0_6px_18px_-6px_rgba(255,91,34,0.55)] transition-all duration-200 active:scale-[0.985] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                                  className="group/cta flex-1 min-w-0 min-h-[42px] px-4 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                                 >
                                   <span className="truncate">
                                     {t("paiement.choisirPaiement")}
@@ -763,7 +752,7 @@ export function StudentCatalogueClient({
                                 </button>
                                 <Link
                                   href={detailHref}
-                                  className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                                  className="min-h-[44px] px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-[var(--surface-well)] dark:hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-ice-white font-sans font-medium text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                                 >
                                   {t("catalogueClient.boutonProgramme")}
                                 </Link>
@@ -771,7 +760,7 @@ export function StudentCatalogueClient({
                             ) : (
                               <Link
                                 href={detailHref}
-                                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0B0D12] hover:bg-[#1a1e29] dark:bg-white/10 dark:hover:bg-white/15 text-white font-sans font-semibold text-sm inline-flex items-center justify-between gap-2 whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                                className="w-full min-h-[42px] px-4 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center justify-between gap-2 whitespace-nowrap transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                               >
                                 <span>{t("catalogueClient.boutonProgramme")}</span>
                                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

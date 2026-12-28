@@ -124,7 +124,7 @@ export function HeroPreview() {
                 type="button"
                 onClick={() => setActiveIdx(idx)}
                 aria-pressed={isActive}
-                className={`min-h-[40px] px-2 sm:px-3 py-1.5 rounded-lg font-sans text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22] ${
+                className={`min-h-[40px] px-2 sm:px-3 py-1.5 rounded-lg font-sans text-xs sm:text-[13px] font-medium inline-flex items-center justify-center gap-1.5 transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
                   isActive
                     ? "bg-white text-[#0B0D12] font-semibold"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.06]"
@@ -132,7 +132,7 @@ export function HeroPreview() {
               >
                 <span
                   className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                    isActive ? "text-[#C93004] font-bold" : "text-zinc-400"
+                    isActive ? "text-[#914bf1] font-bold" : "text-zinc-400"
                   }`}
                 >
                   {stage.num}

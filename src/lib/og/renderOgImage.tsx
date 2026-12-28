@@ -132,8 +132,8 @@ function PortalMarkSvg({
           gradientUnits="userSpaceOnUse"
         >
           <stop offset="0%" stopColor="#FF9F7A" />
-          <stop offset="35%" stopColor="#FF5B22" />
-          <stop offset="76%" stopColor="#E04814" />
+          <stop offset="35%" stopColor="#914bf1" />
+          <stop offset="76%" stopColor="#7432d4" />
           <stop offset="100%" stopColor="#B82C02" />
         </linearGradient>
         <linearGradient
@@ -195,7 +195,7 @@ function ArchitecturalBackdrop({ idSuffix }: { idSuffix: string }) {
             strokeOpacity="0.045"
             strokeWidth="1"
           />
-          <circle cx="0" cy="0" r="1.2" fill="#FF5B22" fillOpacity="0.22" />
+          <circle cx="0" cy="0" r="1.2" fill="#914bf1" fillOpacity="0.22" />
         </pattern>
       </defs>
       <rect
@@ -223,7 +223,7 @@ function BrandTile({
         borderRadius: `${Math.round(size * 0.25)}px`,
         backgroundColor: "#111520",
         backgroundImage:
-          "radial-gradient(circle at 78% 22%, rgba(255, 91, 34, 0.26) 0%, rgba(201, 48, 4, 0.12) 48%, rgba(10, 13, 20, 1) 86%)",
+          "radial-gradient(circle at 78% 22%, rgba(145, 75, 241, 0.26) 0%, rgba(145, 75, 241, 0.12) 48%, rgba(10, 13, 20, 1) 86%)",
         border: "1px solid rgba(255, 138, 96, 0.28)",
         display: "flex",
         alignItems: "center",
@@ -262,7 +262,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
           padding: "58px 60px",
           backgroundColor: "#0A0D14",
           backgroundImage:
-            "radial-gradient(circle at 84% 26%, rgba(255, 91, 34, 0.22) 0%, rgba(201, 48, 4, 0.10) 34%, transparent 64%), radial-gradient(circle at 12% 94%, rgba(255, 91, 34, 0.10) 0%, rgba(18, 23, 34, 0.60) 44%, transparent 72%)",
+            "radial-gradient(circle at 84% 26%, rgba(145, 75, 241, 0.22) 0%, rgba(145, 75, 241, 0.10) 34%, transparent 64%), radial-gradient(circle at 12% 94%, rgba(145, 75, 241, 0.10) 0%, rgba(18, 23, 34, 0.60) 44%, transparent 72%)",
           fontFamily: "BAYONDY Sans",
           color: "#F4F6FA",
           position: "relative",
@@ -315,7 +315,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                   fontWeight: 500,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
-                  color: "#FF8A60",
+                  color: "#a870f6",
                 }}
               >
                 {badge}
@@ -348,7 +348,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                   fontFamily: "BAYONDY Serif",
                   fontStyle: "italic",
                   fontWeight: 400,
-                  color: "#FF8A60",
+                  color: "#a870f6",
                   fontSize: "72px",
                   lineHeight: 1.06,
                 }}
@@ -386,7 +386,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                 height: "4px",
                 borderRadius: "999px",
                 backgroundImage:
-                  "linear-gradient(90deg, #FF5B22 0%, #FF9F7A 100%)",
+                  "linear-gradient(90deg, #914bf1 0%, #FF9F7A 100%)",
               }}
             />
             <div
@@ -401,9 +401,9 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
               }}
             >
               <span>{creoleBadge}</span>
-              <span style={{ color: "#FF8A60" }}>·</span>
+              <span style={{ color: "#a870f6" }}>·</span>
               <span>{mobileBadge}</span>
-              <span style={{ color: "#FF8A60" }}>·</span>
+              <span style={{ color: "#a870f6" }}>·</span>
               <span>{paymentBadge}</span>
             </div>
           </div>
@@ -454,7 +454,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                   fontWeight: 500,
                   letterSpacing: "0.10em",
                   textTransform: "uppercase",
-                  color: "#FF8A60",
+                  color: "#a870f6",
                 }}
               >
                 {playerLabel}
@@ -483,7 +483,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                 borderRadius: "20px",
                 backgroundColor: "rgba(10, 13, 20, 0.65)",
                 backgroundImage:
-                  "radial-gradient(circle at 50% 45%, rgba(255, 91, 34, 0.18) 0%, rgba(255, 91, 34, 0.04) 48%, transparent 74%)",
+                  "radial-gradient(circle at 50% 45%, rgba(145, 75, 241, 0.18) 0%, rgba(145, 75, 241, 0.04) 48%, transparent 74%)",
                 border: "1px solid rgba(255, 255, 255, 0.08)",
               }}
             >
@@ -535,7 +535,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                       width: "26px",
                       height: "26px",
                       borderRadius: "999px",
-                      backgroundColor: "#FF5B22",
+                      backgroundColor: "#914bf1",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -561,7 +561,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                   style={{
                     fontFamily: "BAYONDY Mono",
                     fontSize: "12px",
-                    color: "#FF8A60",
+                    color: "#a870f6",
                   }}
                 >
                   {lessonDuration}
@@ -584,7 +584,7 @@ export function renderDefaultOgImage(lang: AppLang = "fr"): ImageResponse {
                     height: "100%",
                     borderRadius: "999px",
                     backgroundImage:
-                      "linear-gradient(90deg, #FF5B22 0%, #FF9F7A 100%)",
+                      "linear-gradient(90deg, #914bf1 0%, #FF9F7A 100%)",
                   }}
                 />
               </div>
@@ -644,7 +644,7 @@ export async function renderCourseOgImage(options: {
           padding: "56px 60px",
           backgroundColor: "#0A0D14",
           backgroundImage:
-            "radial-gradient(circle at 86% 22%, rgba(255, 91, 34, 0.22) 0%, rgba(201, 48, 4, 0.08) 38%, transparent 66%), radial-gradient(circle at 12% 92%, rgba(18, 23, 34, 0.85) 0%, transparent 64%)",
+            "radial-gradient(circle at 86% 22%, rgba(145, 75, 241, 0.22) 0%, rgba(145, 75, 241, 0.08) 38%, transparent 66%), radial-gradient(circle at 12% 92%, rgba(18, 23, 34, 0.85) 0%, transparent 64%)",
           fontFamily: "BAYONDY Sans",
           color: "#F4F6FA",
           position: "relative",
@@ -689,7 +689,7 @@ export async function renderCourseOgImage(options: {
                   fontWeight: 500,
                   letterSpacing: "0.10em",
                   textTransform: "uppercase",
-                  color: "#FF8A60",
+                  color: "#a870f6",
                 }}
               >
                 {badge}
@@ -704,7 +704,7 @@ export async function renderCourseOgImage(options: {
                 alignItems: "center",
                 padding: "10px 20px",
                 borderRadius: "12px",
-                backgroundColor: "rgba(255, 91, 34, 0.14)",
+                backgroundColor: "rgba(145, 75, 241, 0.14)",
                 border: "1px solid rgba(255, 138, 96, 0.36)",
                 color: "#FF9F7A",
                 fontFamily: "BAYONDY Mono",
@@ -766,7 +766,7 @@ export async function renderCourseOgImage(options: {
                 {specParts.map((part, idx) => (
                   <React.Fragment key={part}>
                     {idx > 0 ? (
-                      <span style={{ color: "#FF8A60" }}>·</span>
+                      <span style={{ color: "#a870f6" }}>·</span>
                     ) : null}
                     <span>{part}</span>
                   </React.Fragment>
@@ -780,7 +780,7 @@ export async function renderCourseOgImage(options: {
                 height: "4px",
                 borderRadius: "999px",
                 backgroundImage:
-                  "linear-gradient(90deg, #FF5B22 0%, #FF9F7A 100%)",
+                  "linear-gradient(90deg, #914bf1 0%, #FF9F7A 100%)",
               }}
             />
           </div>
@@ -840,7 +840,7 @@ export async function renderCourseOgImage(options: {
                 fontFamily: "BAYONDY Serif",
                 fontStyle: "italic",
                 fontWeight: 400,
-                color: "#FF8A60",
+                color: "#a870f6",
                 fontSize: "26px",
               }}
             >

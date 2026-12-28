@@ -201,7 +201,7 @@ export function ContactPageClient({
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
+                  className="group inline-flex items-center justify-center gap-2.5 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#914bf1] to-brand-dark dark:from-[#914bf1] dark:to-[var(--home-orange)] hover:brightness-105 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t("contact.ctaWhatsapp")}</span>
@@ -622,7 +622,7 @@ export function ContactPageClient({
                     <button
                       type="submit"
                       disabled={submitState === "submitting"}
-                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF6B36] dark:to-[var(--home-orange)] hover:brightness-105 disabled:opacity-60 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+                      className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-xl bg-gradient-to-b from-[#914bf1] to-brand-dark dark:from-[#914bf1] dark:to-[var(--home-orange)] hover:brightness-105 disabled:opacity-60 text-[var(--home-orange-fg)] font-sans text-sm font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.24),0_10px_24px_-8px_var(--home-orange-glow)] transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
                     >
                       {submitState === "submitting" ? (
                         <>
@@ -688,7 +688,7 @@ export function ContactPageClient({
               {/* Carte Réseaux sociaux (surface-contrast) */}
               <div className="rounded-2xl surface-contrast border border-white/10 p-6 space-y-4">
                 <div className="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#FF885C]">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#a870f6]">
                     {t("footer.reseauxTitre")}
                   </p>
                   <span className="font-mono text-xs text-zinc-400 tabular-nums">
@@ -704,11 +704,11 @@ export function ContactPageClient({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t(`footer.reseauxAria.${item.id}`)}
-                        className="group py-3 flex items-center justify-between gap-3 text-sm font-medium text-zinc-200 hover:text-[#FF885C] transition-colors min-h-[44px]"
+                        className="group py-3 flex items-center justify-between gap-3 text-sm font-medium text-zinc-200 hover:text-[#a870f6] transition-colors min-h-[44px]"
                       >
                         <span>{t(`footer.reseaux.${item.id}`)}</span>
                         <ArrowUpRight
-                          className="w-4 h-4 text-zinc-400 group-hover:text-[#FF885C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                          className="w-4 h-4 text-zinc-400 group-hover:text-[#a870f6] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
                           aria-hidden="true"
                         />
                       </a>
@@ -729,12 +729,12 @@ export function ContactPageClient({
               className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full opacity-50"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255, 91, 34, 0.24) 0%, transparent 68%)",
+                  "radial-gradient(circle, rgba(145, 75, 241, 0.24) 0%, transparent 68%)",
               }}
               aria-hidden="true"
             />
             <div className="relative z-10 space-y-2 max-w-xl">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF885C]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#a870f6]">
                 {t("contact.finalBadge")}
               </p>
               <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight text-balance">
@@ -750,7 +750,7 @@ export function ContactPageClient({
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-[#FF5B22] hover:brightness-110 text-[#07080A] font-sans text-sm font-semibold transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-xl bg-[#914bf1] hover:brightness-110 text-[#07080A] font-sans text-sm font-semibold transition-all whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{t("contact.ctaWhatsapp")}</span>

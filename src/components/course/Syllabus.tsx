@@ -51,10 +51,10 @@ export function Syllabus({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1">
-          <h2 className="font-display font-bold text-2xl sm:text-[1.75rem] text-ice-white tracking-[-0.02em] leading-tight">
+          <h2 className="font-heading font-medium text-2xl sm:text-3xl text-[#141414] tracking-[-0.025em] leading-tight">
             {t("catalogue.programme", lang)}
           </h2>
-          <p className="font-sans text-sm text-slate-600 dark:text-zinc-400 tabular-nums">
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#88827a] tabular-nums">
             {syllabus.length}{" "}
             {syllabus.length > 1
               ? t("catalogue.modules", lang)
@@ -71,7 +71,7 @@ export function Syllabus({
           <button
             type="button"
             onClick={toggleAll}
-            className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--surface-well)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-xs font-sans font-semibold text-slate-800 dark:text-zinc-200 hover:text-[var(--home-orange-light)] hover:border-[var(--home-orange)]/45 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)]"
+            className="min-h-[38px] px-4 py-1.5 rounded-lg bg-white border border-[#d5cfc5] shadow-nudge-ink text-xs font-sans font-medium text-[#141414] hover:border-[#141414] hover:shadow-[3px_3px_0_rgba(145,75,241,0.55)] transition-[border-color,box-shadow] cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
           >
             {allOpen
               ? t("catalogue.toutReplier", lang)
@@ -80,7 +80,7 @@ export function Syllabus({
         )}
       </div>
 
-      <div className="rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+      <div className="space-y-3">
         {syllabus.map((mod, modIdx) => {
           const lessonCount = mod.lessons?.length || 0;
           const isOpen = openIndices.has(modIdx);
@@ -90,50 +90,59 @@ export function Syllabus({
               : t("catalogue.leconSingulier", lang);
 
           return (
-            <div key={`mod-${modIdx}`}>
+            <div
+              key={`mod-${modIdx}`}
+              className={`rounded-xl border bg-white transition-all duration-200 overflow-hidden ${
+                isOpen
+                  ? "border-[#914bf1] shadow-nudge-brand"
+                  : "border-[#e7e2da] hover:border-[#d5cfc5] hover:shadow-nudge"
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => toggleModule(modIdx)}
                 aria-expanded={isOpen}
-                className={`w-full flex items-center justify-between gap-3 sm:gap-4 px-4 py-3.5 sm:px-6 sm:py-[18px] text-left cursor-pointer min-h-[54px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--home-orange-light)] ${
-                  isOpen
-                    ? "bg-[var(--surface-well)]/65"
-                    : "hover:bg-[var(--surface-well)]/45"
-                }`}
+                className="w-full flex items-center justify-between gap-3 sm:gap-4 px-4 py-4 sm:px-5 text-left cursor-pointer min-h-[54px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#914bf1]"
               >
-                <div className="flex items-baseline gap-3 sm:gap-4 min-w-0">
+                <div className="flex items-center gap-3 sm:gap-3.5 min-w-0">
                   <span
-                    className={`w-5 sm:w-6 shrink-0 font-mono text-xs font-semibold tabular-nums transition-colors ${
+                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-medium tabular-nums transition-colors ${
                       isOpen
-                        ? "text-[var(--home-orange-light)]"
-                        : "text-slate-500 dark:text-zinc-500"
+                        ? "border-[#914bf1]/35 bg-[#f3ecfe] text-[#914bf1] shadow-tag"
+                        : "border-[#e7e2da] bg-[#faf8f5] text-[#5f5b55]"
                     }`}
                   >
                     {String(modIdx + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0 space-y-0.5">
-                    <span className="font-display font-semibold text-[15px] sm:text-[17px] tracking-[-0.01em] text-ice-white block leading-snug break-words">
+                    <span className="font-heading font-medium text-[15px] sm:text-lg tracking-[-0.01em] text-[#141414] block leading-snug break-words">
                       {mod.title}
                     </span>
-                    <span className="font-sans text-xs text-slate-600 dark:text-zinc-400 sm:hidden tabular-nums block">
+                    <span className="font-mono text-[11px] text-[#88827a] sm:hidden tabular-nums block">
                       {lessonCount} {lessonsLabel}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 sm:gap-3.5 shrink-0">
-                  <span className="font-sans text-[13px] font-medium text-slate-600 dark:text-zinc-400 hidden sm:inline tabular-nums whitespace-nowrap">
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-mono text-xs text-[#88827a] hidden sm:inline tabular-nums whitespace-nowrap">
                     {lessonCount} {lessonsLabel}
                   </span>
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
+                  <span
+                    className={`flex h-7 w-7 items-center justify-center rounded-md border transition-colors ${
                       isOpen
-                        ? "rotate-180 text-[var(--home-orange-light)]"
-                        : "text-slate-500 dark:text-zinc-400"
+                        ? "border-[#914bf1]/40 bg-white text-[#914bf1]"
+                        : "border-[#e7e2da] bg-[#faf8f5] text-[#5f5b55]"
                     }`}
-                    strokeWidth={2}
                     aria-hidden="true"
-                  />
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      strokeWidth={2}
+                    />
+                  </span>
                 </div>
               </button>
 
@@ -146,8 +155,8 @@ export function Syllabus({
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 sm:px-6 py-1.5 border-t border-[var(--border-faint)] bg-[var(--surface-well)]/35">
-                      <ul className="pl-5 sm:pl-10 divide-y divide-[var(--border-faint)]">
+                    <div className="px-4 sm:px-5 py-1.5 border-t border-[#e7e2da] bg-[#faf8f5]">
+                      <ul className="pl-2 sm:pl-11 divide-y divide-[#e7e2da]">
                         {mod.lessons?.map((lesson, lessonIdx) => {
                           const normalizedTitle = (lesson.title || "").trim().toLowerCase();
                           const isPreview =

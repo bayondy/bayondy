@@ -37,7 +37,7 @@ export function FounderSection({ lang = DEFAULT_APP_LANG }: { lang?: AppLang }) 
                       {t("apropos.titreNom", lang)}
                     </p>
                     <p className="mt-1 inline-flex items-center gap-1.5 font-sans text-xs text-zinc-200">
-                      <MapPin className="w-3.5 h-3.5 text-[#FF8A60] shrink-0" aria-hidden="true" />
+                      <MapPin className="w-3.5 h-3.5 text-[#a870f6] shrink-0" aria-hidden="true" />
                       <span>{t("apropos.carteBaseValeur", lang)}</span>
                     </p>
                   </div>

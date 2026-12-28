@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { SITE_NAME, SITE_SOCIAL_LINKS } from "@/lib/site";
@@ -12,119 +11,142 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="w-full bg-deep-navy border-t border-[var(--border-subtle)] transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-16 sm:pb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-[var(--border-subtle)]">
-          {/* Colonne 1 : Marque, mission, sélecteur de langue */}
-          <div className="sm:col-span-2 lg:col-span-5 space-y-5">
+    <footer className="border-t border-[#e7e2da] bg-white">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+          <div>
             <Link
               href={localize("/")}
               aria-label={SITE_NAME}
-              className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-md py-1"
+              className="flex items-center gap-2.5 w-fit"
             >
               <span
-                className="w-7 h-7 rounded-lg bg-[#FF5B22] text-white inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] shrink-0"
                 aria-hidden="true"
+                className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#914bf1] shadow-[2px_2px_0_#141414]"
+                style={{ width: 34, height: 34 }}
               >
-                B
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/brand/knot.svg"
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="h-[58%] w-auto"
+                />
               </span>
-              <span>{t("accueil.titre")}</span>
+              <span className="font-heading text-lg font-bold tracking-tight text-[#141414]">
+                {t("accueil.titre")}
+              </span>
             </Link>
 
-            <p className="text-sm sm:text-[15px] text-slate-600 dark:text-zinc-300 max-w-sm font-sans leading-relaxed">
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5f5b55]">
               {t("footer.description")}
             </p>
 
-            <div className="pt-1">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link
+                href={localize("/formations")}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#141414] bg-[#141414] px-4 h-9 text-sm font-medium text-white shadow-[3px_3px_0_#914bf1] transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1]"
+              >
+                {t("footer.liens.formations")}
+              </Link>
               <LanguageSwitcher variant="segmented" />
             </div>
           </div>
 
-          {/* Colonne 2 : Navigation */}
-          <div className="lg:col-span-2">
-            <p className="font-sans text-[13px] font-semibold text-ice-white mb-4">
-              {t("footer.navigationTitre")}
-            </p>
-            <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#88827a]">
+              {t("accueil.titre")}
+            </span>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <Link
+                  href={localize("/")}
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
+                >
+                  Accueil
+                </Link>
+              </li>
               <li>
                 <Link
                   href={localize("/formations")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                 >
                   {t("footer.liens.formations")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={localize("/#kijan")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
+                  href={localize("/#how-it-works")}
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                 >
                   {t("nav.kijan")}
                 </Link>
               </li>
               <li>
                 <Link
-                  href={localize("/a-propos")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
+                  href={localize("/#showcase")}
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                 >
-                  {t("footer.liens.apropos")}
+                  Aperçu
                 </Link>
               </li>
               <li>
                 <Link
-                  href={localize("/contact")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
-                >
-                  {t("footer.liens.contact")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={localize("/faq")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
+                  href={localize("/#faq")}
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                 >
                   {t("footer.liens.faq")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={localize("/a-propos")}
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
+                >
+                  {t("footer.liens.apropos")}
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Colonne 3 : Réseaux sociaux */}
-          <div className="lg:col-span-3">
-            <p className="font-sans text-[13px] font-semibold text-ice-white mb-4">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#88827a]">
               {t("footer.reseauxTitre")}
-            </p>
-            <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+            </span>
+            <ul className="mt-5 space-y-3">
               {SITE_SOCIAL_LINKS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={t(`footer.reseauxAria.${item.id}`)}
-                    className="group min-h-[36px] inline-flex items-center gap-1.5 hover:text-ice-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded whitespace-nowrap"
+                    className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                   >
-                    <span>{t(`footer.reseaux.${item.id}`)}</span>
-                    <ArrowUpRight
-                      className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                      aria-hidden="true"
-                    />
+                    {t(`footer.reseaux.${item.id}`)}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Colonne 4 : Légal */}
-          <div className="lg:col-span-2">
-            <p className="font-sans text-[13px] font-semibold text-ice-white mb-4">
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#88827a]">
               {t("footer.legalTitre")}
-            </p>
-            <ul className="space-y-1.5 text-sm sm:text-[15px] font-medium text-slate-700 dark:text-zinc-300">
+            </span>
+            <ul className="mt-5 space-y-3">
+              <li>
+                <Link
+                  href={localize("/contact")}
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
+                >
+                  {t("footer.liens.contact")}
+                </Link>
+              </li>
               <li>
                 <Link
                   href={localize("/conditions")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                 >
                   {t("footer.liens.conditions")}
                 </Link>
@@ -132,7 +154,7 @@ export function Footer() {
               <li>
                 <Link
                   href={localize("/confidentialite")}
-                  className="hover:text-ice-white transition-colors min-h-[36px] inline-flex items-center whitespace-nowrap"
+                  className="text-sm text-[#141414] transition-colors hover:text-[#914bf1]"
                 >
                   {t("footer.liens.confidentialite")}
                 </Link>
@@ -141,15 +163,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bas de page */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-600 dark:text-zinc-400">
-          <span className="font-sans">
-            © {currentYear} {t("seo.nom")}. {t("footer.droits")}
-          </span>
-          <span className="font-serif italic text-sm text-[var(--home-orange-light)] sm:pr-28">
-            {t("accueil.slogan")}
-          </span>
-        </div>
+        <p className="mt-14 border-t border-[#e7e2da] pt-6 text-xs text-[#88827a]">
+          © {currentYear} {t("seo.nom")}. {t("footer.droits")}
+        </p>
       </div>
     </footer>
   );

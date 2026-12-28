@@ -121,19 +121,10 @@ export function LessonList({
 
   return (
     <div
-      className={`rounded-2xl bg-[var(--deep-navy)] border border-[var(--border-subtle)] shadow-[var(--card-shadow)] overflow-hidden flex flex-col min-h-0 ${className}`}
+      className={`rounded-xl bg-white border border-[#e7e2da] shadow-nudge overflow-hidden flex flex-col min-h-0 ${className}`}
     >
-      {/* En-tête contrasté unifié : Progression globale + Liste des leçons */}
-      <div className="surface-contrast relative px-4 py-4 sm:px-5 sm:py-5 overflow-hidden shrink-0">
-        <div
-          className="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full opacity-45"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,91,34,0.28) 0%, transparent 72%)",
-          }}
-          aria-hidden="true"
-        />
-
+      {/* En-tête sombre quadrillé : Progression globale + Liste des leçons */}
+      <div className="grid-on-ink relative px-4 py-4 sm:px-5 sm:py-5 overflow-hidden shrink-0 border-b border-[#141414]">
         <div
           className={`relative z-10 ${
             theaterMode
@@ -143,26 +134,26 @@ export function LessonList({
         >
           <div className="flex items-start justify-between gap-3 min-w-0 flex-1">
             <div className="min-w-0 space-y-1">
-              <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#FF8A60]">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#c4a0fa]">
                 {t("lecteur.progressionGlobale")}
               </p>
-              <h3 className="font-display font-bold text-lg sm:text-xl text-[#F4F6FA] leading-tight">
+              <h3 className="font-heading font-medium text-lg sm:text-xl text-white leading-tight">
                 {t("lecteur.listeLecons")}
               </h3>
             </div>
 
             <div className="text-right shrink-0 tabular-nums">
-              <span className="font-display font-extrabold text-2xl sm:text-[1.65rem] leading-none text-[#F4F6FA] block">
+              <span className="font-heading font-semibold text-2xl sm:text-[1.65rem] leading-none text-white block">
                 {percentage}%
               </span>
-              <span className="font-mono text-[11px] text-zinc-400 mt-1 block">
+              <span className="font-mono text-[11px] text-white/60 mt-1 block">
                 {resolvedCompletedCount}/{totalLessons} {lessonsUnitLabel}
               </span>
             </div>
           </div>
 
           <div
-            className={`w-full h-1.5 rounded-full bg-white/10 overflow-hidden ${
+            className={`w-full h-2 rounded-sm bg-white/15 overflow-hidden ${
               theaterMode ? "lg:max-w-xs shrink-0" : ""
             }`}
             role="progressbar"
@@ -172,7 +163,7 @@ export function LessonList({
             aria-label={`${t("mesFormations.progression")}: ${percentage}%`}
           >
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#E04814] via-[#FF5B22] to-[#FF8A60] transition-[width] duration-300 ease-out"
+              className="h-full bg-[#914bf1] transition-[width] duration-300 ease-out"
               style={{ width: `${percentage}%` }}
             />
           </div>
@@ -181,10 +172,10 @@ export function LessonList({
 
       {/* Barre de recherche intégrée */}
       {totalLessons > 4 && (
-        <div className="shrink-0 px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-[var(--border-subtle)] bg-[var(--surface-well)]/55">
+        <div className="shrink-0 px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-[#e7e2da] bg-[#faf8f5]">
           <div className="relative">
             <Search
-              className="w-4 h-4 text-slate-500 dark:text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-[#88827a] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -193,14 +184,14 @@ export function LessonList({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t("lecteur.rechercherLecon")}
               aria-label={t("lecteur.rechercherLecon")}
-              className="w-full min-h-[40px] pl-9 pr-9 py-1.5 rounded-xl text-base sm:text-sm bg-[var(--deep-navy)] text-ice-white placeholder:text-slate-500 dark:placeholder:text-zinc-400 border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light focus:border-transparent transition-shadow"
+              className="w-full min-h-[38px] pl-9 pr-9 py-1.5 rounded-lg text-sm bg-white text-[#141414] placeholder:text-[#88827a] border border-[#e7e2da] focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20 transition-shadow"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label={t("lecteur.commentaireAnnuler")}
-                className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 dark:text-zinc-300 hover:text-ice-white cursor-pointer"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-md text-[#88827a] hover:text-[#141414] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -283,7 +274,7 @@ export function LessonList({
                 {/* Groupe architectural de leçons avec séparateurs fins */}
                 {isModuleOpen && (
                   <ul
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/40 dark:bg-[var(--surface-well)]/65 divide-y divide-[var(--border-faint)] overflow-hidden"
+                    className="rounded-lg border border-[#e7e2da] bg-[#faf8f5] divide-y divide-[#e7e2da] overflow-hidden"
                     role="list"
                   >
                     {mod.lessons.map((lesson, lessonIdx) => {
@@ -299,16 +290,16 @@ export function LessonList({
                             type="button"
                             onClick={() => onSelectLesson(lesson.id)}
                             aria-current={isCurrent ? "true" : undefined}
-                            className={`relative w-full min-h-[46px] px-3.5 py-2.5 flex items-start justify-between gap-2.5 text-left transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-light cursor-pointer ${
+                            className={`relative w-full min-h-[46px] px-3.5 py-2.5 flex items-start justify-between gap-2.5 text-left transition-colors duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#914bf1] cursor-pointer ${
                               isCurrent
-                                ? "bg-[var(--surface-active)] text-ice-white before:content-[''] before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-r-full before:bg-[var(--brand)]"
-                                : "hover:bg-[var(--deep-navy)]/80 dark:hover:bg-[var(--surface-subtle)]/70 text-slate-800 dark:text-zinc-100"
+                                ? "bg-[#f3ecfe] text-[#141414] before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-[3px] before:bg-[#914bf1]"
+                                : "hover:bg-white text-[#5f5b55]"
                             }`}
                           >
                             <div className="flex items-start gap-2.5 min-w-0 flex-1">
                               <span className="w-5 h-5 mt-0.5 flex items-center justify-center shrink-0">
                                 {isCurrent ? (
-                                  <span className="w-5 h-5 rounded-full bg-brand text-[var(--brand-fg)] flex items-center justify-center shadow-xs shadow-[var(--brand-glow)]">
+                                  <span className="w-5 h-5 rounded-md bg-[#914bf1] text-white flex items-center justify-center">
                                     <Play
                                       className="w-2.5 h-2.5 fill-current translate-x-[0.5px]"
                                       aria-hidden="true"
@@ -316,12 +307,12 @@ export function LessonList({
                                   </span>
                                 ) : isCompleted ? (
                                   <Check
-                                    className="w-4 h-4 text-emerald-600 dark:text-emerald-400"
+                                    className="w-4 h-4 text-emerald-600"
                                     strokeWidth={2.5}
                                     aria-hidden="true"
                                   />
                                 ) : (
-                                  <span className="font-mono text-[11px] font-medium tabular-nums text-slate-500 dark:text-zinc-400">
+                                  <span className="font-mono text-[11px] font-medium tabular-nums text-[#88827a]">
                                     {displayNumber}
                                   </span>
                                 )}
@@ -330,10 +321,10 @@ export function LessonList({
                               <span
                                 className={`font-sans text-[13px] sm:text-sm leading-snug line-clamp-2 break-words ${
                                   isCurrent
-                                    ? "font-semibold text-ice-white"
+                                    ? "font-semibold text-[#141414]"
                                     : isCompleted
-                                    ? "font-medium text-slate-800 dark:text-zinc-100"
-                                    : "font-normal text-slate-700 dark:text-zinc-200"
+                                    ? "font-medium text-[#141414]"
+                                    : "font-normal text-[#5f5b55]"
                                 }`}
                               >
                                 {lesson.title}

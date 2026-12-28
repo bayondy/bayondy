@@ -312,19 +312,21 @@ export function LessonComments({
   return (
     <section
       aria-labelledby="lesson-comments-heading"
-      className="p-4 sm:p-7 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-6"
+      className="p-5 sm:p-7 rounded-xl bg-white border border-[#e7e2da] shadow-nudge space-y-6"
     >
-      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border-subtle)]">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#e7e2da]">
         <div className="flex items-center gap-2.5 min-w-0">
-          <MessageSquare className="w-5 h-5 text-brand-light shrink-0" aria-hidden="true" />
+          <span className="w-8 h-8 rounded-lg bg-[#f3ecfe] border border-[#914bf1]/25 text-[#914bf1] flex items-center justify-center shrink-0">
+            <MessageSquare className="w-4 h-4" aria-hidden="true" />
+          </span>
           <h2
             id="lesson-comments-heading"
-            className="font-display font-bold text-lg sm:text-xl text-ice-white truncate"
+            className="font-heading font-medium text-lg sm:text-xl text-[#141414] truncate"
           >
             {t("lecteur.commentairesTitre")}
           </h2>
         </div>
-        <span className="font-mono text-xs tabular-nums text-slate-600 dark:text-zinc-300 shrink-0">
+        <span className="rounded-md border border-[#e7e2da] bg-[#faf8f5] px-2 py-0.5 font-mono text-xs tabular-nums text-[#5f5b55] shrink-0">
           {comments.length}
         </span>
       </div>
@@ -351,13 +353,13 @@ export function LessonComments({
           }}
           placeholder={t("lecteur.commentairePlaceholder")}
           disabled={submitting}
-          className="w-full rounded-xl px-4 py-3 text-base sm:text-[15px] leading-relaxed bg-white dark:bg-[var(--surface-well)] text-slate-900 dark:text-ice-white placeholder:text-slate-600 dark:placeholder:text-zinc-400 border border-[var(--border-strong)] dark:border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-brand-light transition-shadow resize-y min-h-[92px] disabled:opacity-60"
+          className="w-full rounded-lg px-4 py-3 text-sm sm:text-[15px] leading-relaxed bg-[#faf8f5] text-[#141414] placeholder:text-[#88827a] border border-[#e7e2da] focus:border-[#914bf1] focus:outline-none focus:ring-2 focus:ring-[#914bf1]/20 transition-shadow resize-y min-h-[92px] disabled:opacity-60"
         />
 
         {submitError && (
           <p
             role="alert"
-            className="text-xs sm:text-sm text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-xl px-3.5 py-2.5"
+            className="text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5"
           >
             {submitError}
           </p>
@@ -367,8 +369,8 @@ export function LessonComments({
           <span
             className={`font-mono text-xs tabular-nums ${
               remainingChars < 100
-                ? "text-amber-800 dark:text-amber-400 font-semibold"
-                : "text-slate-700 dark:text-zinc-300"
+                ? "text-amber-800 font-semibold"
+                : "text-[#88827a]"
             }`}
           >
             {draft.length} / {MAX_COMMENT_LENGTH}
@@ -377,7 +379,7 @@ export function LessonComments({
           <button
             type="submit"
             disabled={submitting || !draft.trim()}
-            className="min-h-[44px] px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark dark:hover:bg-brand-light disabled:opacity-50 text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md shadow-[var(--brand-glow-soft)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
+            className="min-h-[42px] px-5 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] disabled:opacity-45 disabled:shadow-none disabled:hover:translate-y-0 inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed"
           >
             {submitting ? (
               <>
@@ -455,7 +457,7 @@ export function LessonComments({
             return (
               <li
                 key={comment.id}
-                className="p-4 rounded-xl bg-white dark:bg-[var(--surface-well)] border border-[var(--border-subtle)] space-y-2.5"
+                className="p-4 rounded-lg bg-[#faf8f5] border border-[#e7e2da] space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">

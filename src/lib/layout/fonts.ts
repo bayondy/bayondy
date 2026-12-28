@@ -1,28 +1,36 @@
 import {
-  Outfit,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
+  Funnel_Display,
+  Funnel_Sans,
+  DM_Mono,
+  Bungee,
 } from "next/font/google";
 
-export const outfit = Outfit({
+export const funnelDisplay = Funnel_Display({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-funnel-display",
   display: "swap",
 });
 
-export const jakarta = Plus_Jakarta_Sans({
+export const funnelSans = Funnel_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-funnel-sans",
   display: "swap",
 });
 
-export const jetbrainsMono = JetBrains_Mono({
+export const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+  variable: "--font-dm-mono-face",
   display: "swap",
 });
 
-export const fontClassNames = `${outfit.variable} ${jakarta.variable} ${jetbrainsMono.variable}`;
+export const bungee = Bungee({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-bungee-face",
+  display: "swap",
+});
+
+export const fontClassNames = `${funnelDisplay.variable} ${funnelSans.variable} ${dmMono.variable} ${bungee.variable}`;

@@ -49,7 +49,7 @@ const PAYMENT_STATUS_ORDER = [
 function barColor(status: string): string {
   switch (status) {
     case "paid":
-      return "bg-[#F04E18] dark:bg-[#FF5B22]";
+      return "bg-[#914bf1]";
     case "pending":
     case "awaiting_payment":
       return "bg-amber-400";
@@ -57,7 +57,7 @@ function barColor(status: string): string {
     case "expired":
       return "bg-red-500";
     default:
-      return "bg-slate-400";
+      return "bg-[#88827a]";
   }
 }
 
@@ -180,7 +180,7 @@ export default function AdminDashboard() {
 
         <Link
           href="/admin/formations/new"
-          className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#12141B] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center justify-center gap-2 transition-colors shadow-xs shrink-0 self-start sm:self-auto whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="min-h-[42px] px-5 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center justify-center gap-2 transition-[transform,box-shadow] shrink-0 self-start sm:self-auto whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
         >
           <Plus className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
           <span>{t("admin.formations.nouvelle")}</span>
@@ -190,7 +190,7 @@ export default function AdminDashboard() {
       {error && (
         <div
           role="alert"
-          className="p-4 rounded-2xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-300 text-sm"
+          className="p-4 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-700 dark:text-red-300 text-sm"
         >
           {error}
         </div>
@@ -199,21 +199,21 @@ export default function AdminDashboard() {
       {/* Top 3-Column Bento Row (4 + 4 + 4) */}
       {loading ? (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 animate-pulse" aria-busy="true">
-          <div className="xl:col-span-4 h-72 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+          <div className="xl:col-span-4 h-72 rounded-xl bg-deep-navy border border-[var(--border-subtle)]" />
           <div className="xl:col-span-4 grid grid-cols-2 gap-4">
             {[...Array(4)].map((_, i) => (
               <div
                 key={i}
-                className="h-[134px] rounded-2xl bg-deep-navy border border-[var(--border-subtle)]"
+                className="h-[134px] rounded-xl bg-deep-navy border border-[var(--border-subtle)]"
               />
             ))}
           </div>
-          <div className="xl:col-span-4 h-72 rounded-2xl bg-deep-navy border border-[var(--border-subtle)]" />
+          <div className="xl:col-span-4 h-72 rounded-xl bg-deep-navy border border-[var(--border-subtle)]" />
         </div>
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
           {/* Col 1 (4 cols): Revenue & Catalog Summary Card */}
-          <section className="xl:col-span-4 rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <section className="xl:col-span-4 rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-sans font-medium text-sm text-slate-600 dark:text-ice-white/70">
@@ -261,14 +261,14 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-2 gap-2.5">
                 <Link
                   href="/admin/formations"
-                  className="min-h-[44px] px-4 py-2 rounded-full bg-[#12141B] hover:bg-[#1E222B] dark:bg-brand dark:hover:bg-brand-light text-white dark:text-[var(--brand-fg)] font-sans font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="min-h-[40px] px-4 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-xs sm:text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center justify-center gap-1.5 transition-[transform,box-shadow] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                 >
                   <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{t("admin.nav.formations")}</span>
                 </Link>
                 <Link
                   href="/admin/eleves"
-                  className="min-h-[44px] px-4 py-2 rounded-full bg-white dark:bg-[var(--surface-well)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] dark:border-[var(--border-subtle)] shadow-2xs dark:shadow-none text-ice-white font-sans font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+                  className="min-h-[40px] px-4 py-2 rounded-lg bg-white hover:border-[#141414] border border-[#d5cfc5] shadow-nudge-ink text-[#141414] font-sans font-medium text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                 >
                   <Users className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{t("admin.nav.eleves")}</span>
@@ -307,24 +307,24 @@ export default function AdminDashboard() {
 
           {/* Col 2 (4 cols): 2x2 Asymmetric KPI Bento Grid (Hero Coral Card + 3 Crisp Cards) */}
           <div className="xl:col-span-4 grid grid-cols-2 gap-4">
-            {/* Hero KPI Tile (Coral-Orange Gradient Anchor) */}
+            {/* Hero KPI Tile (Dark Grid-on-Ink Anchor) */}
             <Link
               href="/admin/eleves"
-              className="group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 text-white bg-gradient-to-br from-[#D93805] via-[#B52800] to-[#941F00] dark:from-[#FF6A36] dark:via-[#F04E18] dark:to-[#D63E0C] shadow-[0_12px_28px_-10px_rgba(217,56,5,0.45)] hover:-translate-y-0.5 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group grid-on-ink rounded-xl border border-[#141414] p-4 sm:p-5 flex flex-col justify-between gap-4 text-white shadow-[5px_5px_0_#914bf1] hover:-translate-y-0.5 transition-transform duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="font-sans font-medium text-xs sm:text-sm text-white/90 leading-snug">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/70 leading-snug">
                   {t("admin.tableau.inscriptionsActives")}
                 </span>
-                <span className="w-9 h-9 rounded-full bg-white/18 flex items-center justify-center shrink-0">
-                  <GraduationCap className="w-4 h-4 text-white" aria-hidden="true" />
+                <span className="w-9 h-9 rounded-lg border border-white/15 bg-white/10 flex items-center justify-center shrink-0">
+                  <GraduationCap className="w-4 h-4 text-[#c4a0fa]" aria-hidden="true" />
                 </span>
               </div>
               <div>
-                <span className="font-display font-bold text-3xl text-white tabular-nums block leading-none">
+                <span className="font-heading font-semibold text-3xl text-white tabular-nums block leading-none">
                   {stats?.enrollments.active ?? 0}
                 </span>
-                <span className="mt-2 inline-flex items-center gap-1 font-sans text-[11px] text-white/85">
+                <span className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-[#c4a0fa]">
                   <span>{t("admin.nav.eleves")}</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>
@@ -334,7 +334,7 @@ export default function AdminDashboard() {
             {/* Tile 2: Unique Students */}
             <Link
               href="/admin/eleves"
-              className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/50 p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group rounded-xl bg-white border border-[#e7e2da] hover:border-[#914bf1] shadow-nudge hover:shadow-nudge-brand p-5 flex flex-col justify-between gap-4 transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75 leading-snug">
@@ -357,7 +357,7 @@ export default function AdminDashboard() {
             {/* Tile 3: Published Courses */}
             <Link
               href="/admin/formations"
-              className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/50 p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group rounded-xl bg-white border border-[#e7e2da] hover:border-[#914bf1] shadow-nudge hover:shadow-nudge-brand p-5 flex flex-col justify-between gap-4 transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75 leading-snug">
@@ -380,7 +380,7 @@ export default function AdminDashboard() {
             {/* Tile 4: Confirmed Payments */}
             <Link
               href="/admin/paiements"
-              className="group rounded-2xl surface-glass border border-[var(--border-subtle)] hover:border-brand/50 p-4 sm:p-5 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+              className="group rounded-xl bg-white border border-[#e7e2da] hover:border-[#914bf1] shadow-nudge hover:shadow-nudge-brand p-4 sm:p-5 flex flex-col justify-between gap-4 transition-[border-color,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="font-sans font-medium text-xs sm:text-sm text-slate-600 dark:text-ice-white/75 leading-snug">
@@ -402,23 +402,23 @@ export default function AdminDashboard() {
           </div>
 
           {/* Col 3 (4 cols): Monthly Activity Stacked Bar Chart */}
-          <section className="xl:col-span-4 rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <section className="xl:col-span-4 rounded-xl bg-white border border-[#e7e2da] shadow-nudge p-5 sm:p-6 flex flex-col justify-between gap-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="font-display font-semibold text-base text-ice-white">
+                <h2 className="font-heading font-medium text-base text-[#141414]">
                   {t("admin.tableau.aktiviteMansyel")}
                 </h2>
-                <p className="font-sans text-xs text-slate-600 dark:text-ice-white/60 mt-0.5">
+                <p className="font-sans text-xs text-[#5f5b55] mt-0.5">
                   {t("admin.tableau.aktiviteMansyelSousTitre")}
                 </p>
               </div>
-              <div className="flex items-center gap-3 text-[11px] font-sans text-slate-600 dark:text-ice-white/70 shrink-0">
+              <div className="flex items-center gap-3 text-[11px] font-sans text-[#5f5b55] shrink-0">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-xs bg-[#F04E18] dark:bg-[#FF5B22]" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#914bf1]" aria-hidden="true" />
                   <span>{t("admin.tableau.legendeKonfime")}</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-xs bg-[#12141B] dark:bg-white/70" aria-hidden="true" />
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#141414]" aria-hidden="true" />
                   <span>{t("admin.tableau.legendeLot")}</span>
                 </span>
               </div>
@@ -462,13 +462,13 @@ export default function AdminDashboard() {
                       <div className="w-full max-w-[34px] h-28 flex flex-col justify-end gap-1 rounded-lg bg-[var(--surface-well)] border border-[var(--border-faint)] p-1 overflow-hidden">
                         {bucket.paidCount > 0 && (
                           <div
-                            className="w-full rounded-md bg-gradient-to-t from-[#D93805] to-[#FF6A36] dark:from-[#E54813] dark:to-[#FF7442] transition-all duration-300"
+                            className="w-full rounded-md bg-gradient-to-t from-[#914bf1] to-[#914bf1] dark:from-[#E54813] dark:to-[#FF7442] transition-all duration-300"
                             style={{ height: `${adjustedPaidPct}%` }}
                           />
                         )}
                         {bucket.otherCount > 0 && (
                           <div
-                            className="w-full rounded-md bg-[#12141B] dark:bg-white/75 transition-all duration-300"
+                            className="w-full rounded-md bg-[#141414] dark:bg-white/75 transition-all duration-300"
                             style={{ height: `${otherPct}%` }}
                           />
                         )}
@@ -488,7 +488,7 @@ export default function AdminDashboard() {
       {/* Bottom Workspace Grid (8 cols Recent Transactions + 4 cols Status Breakdown & Quick Actions) */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Recent Transactions (8 cols) */}
-        <section className="xl:col-span-8 rounded-2xl surface-glass border border-[var(--border-subtle)] overflow-hidden">
+        <section className="xl:col-span-8 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] overflow-hidden">
           <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)]">
             <h2 className="font-display font-semibold text-lg text-ice-white">
               {t("admin.tableau.denyeTranzaksyon")}
@@ -585,7 +585,7 @@ export default function AdminDashboard() {
 
         {/* Status Breakdown + Quick Actions (4 cols) */}
         <div className="xl:col-span-4 space-y-5">
-          <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-6 space-y-4">
+          <section className="rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display font-semibold text-base text-ice-white">
                 {t("admin.tableau.repartitionPaiements")}
@@ -638,7 +638,7 @@ export default function AdminDashboard() {
             )}
           </section>
 
-          <section className="rounded-2xl surface-glass border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3">
+          <section className="rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] p-5 sm:p-6 space-y-3">
             <h2 className="font-display font-semibold text-base text-ice-white">
               {t("admin.tableau.actionsRapides")}
             </h2>

@@ -254,7 +254,7 @@ function LessonFormPanel({
   };
 
   return (
-    <div className="p-4 sm:p-6 rounded-2xl bg-[var(--surface-well)] border border-[var(--home-orange-vivid)]/40 space-y-5">
+    <div className="p-4 sm:p-6 rounded-xl bg-[var(--surface-well)] border border-[var(--home-orange-vivid)]/40 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <h3 className="font-display font-bold text-ice-white text-base tracking-[-0.015em]">
           {initial
@@ -289,7 +289,7 @@ function LessonFormPanel({
                   onClick={() => selectExistingModule(mod)}
                   className={`min-h-[40px] px-3.5 py-1.5 rounded-lg border text-xs font-sans transition-colors cursor-pointer ${
                     selected
-                      ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] border-transparent font-semibold"
+                      ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)] border-transparent font-semibold"
                       : "bg-white dark:bg-[var(--surface-elevated)] border-[var(--border-strong)] dark:border-[var(--border-subtle)] text-slate-800 dark:text-ice-white/80 hover:border-brand/40"
                   }`}
                 >
@@ -366,7 +366,7 @@ function LessonFormPanel({
               onChange={(e) =>
                 setForm((p) => ({ ...p, isFreePreview: e.target.checked }))
               }
-              className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer shrink-0"
+              className="w-4 h-4 accent-[#914bf1] rounded cursor-pointer shrink-0"
             />
             <span className="font-sans text-xs sm:text-sm font-medium text-ice-white">
               {t("admin.lecon.champApercu")}
@@ -403,7 +403,7 @@ function LessonFormPanel({
                 <div className="rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     {videoPreview.thumbnailUrl ? (
-                      <div className="relative w-20 aspect-video rounded-lg overflow-hidden bg-[#0B0D12] shrink-0 border border-white/10">
+                      <div className="relative w-20 aspect-video rounded-lg overflow-hidden bg-[#141414] shrink-0 border border-white/10">
                         <Image
                           src={videoPreview.thumbnailUrl}
                           alt={form.title || t("admin.lecon.apercuVideo")}
@@ -414,7 +414,7 @@ function LessonFormPanel({
                         />
                       </div>
                     ) : (
-                      <div className="w-14 h-10 rounded-lg bg-[#0B0D12] text-[#FF5B22] flex items-center justify-center shrink-0">
+                      <div className="w-14 h-10 rounded-lg bg-[#141414] text-[#914bf1] flex items-center justify-center shrink-0">
                         <Video className="w-4 h-4" aria-hidden="true" />
                       </div>
                     )}
@@ -598,7 +598,7 @@ function LessonFormPanel({
           type="button"
           onClick={() => void save(false)}
           disabled={saving}
-          className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FF5B22] text-white font-sans font-semibold text-sm hover:bg-[#E84D15] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+          className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#914bf1] text-white font-sans font-semibold text-sm hover:bg-[#7432d4] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
         >
           {saving ? t("admin.enregistrement") : t("admin.enregistrer")}
         </button>
@@ -608,7 +608,7 @@ function LessonFormPanel({
             type="button"
             onClick={() => void save(true)}
             disabled={saving}
-            className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#0B0D12] text-white dark:bg-[var(--surface-elevated)] dark:border dark:border-[var(--border-strong)] font-sans font-semibold text-sm hover:bg-[#1E222B] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+            className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#141414] text-white dark:bg-[var(--surface-elevated)] dark:border dark:border-[var(--border-strong)] font-sans font-semibold text-sm hover:bg-[#1E222B] disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
           >
             {t("admin.lecon.enregistrerEtNouvelle")}
           </button>
@@ -849,7 +849,7 @@ export function CourseCurriculumBuilder({
   };
 
   return (
-    <div className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
+    <div className="p-5 sm:p-6 rounded-xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
       {moduleBanner && (
         <div
           role="status"
@@ -925,7 +925,7 @@ export function CourseCurriculumBuilder({
               setAddingInModuleKey(null);
               setEditingLessonId(null);
             }}
-            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-full bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
           >
             <Plus className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t("admin.lecons.ajouter")}</span>
@@ -972,7 +972,7 @@ export function CourseCurriculumBuilder({
             return (
               <section
                 key={group.key}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/50 overflow-hidden"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/50 overflow-hidden"
               >
                 {/* Module header */}
                 <div className="p-4 sm:p-5 bg-[var(--surface-well)] flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[var(--border-faint)]">

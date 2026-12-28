@@ -29,16 +29,16 @@ export function ProgressBar({
   return (
     <div className={`w-full space-y-1.5 ${className}`}>
       {showText && (
-        <div className="flex items-center justify-between text-xs font-mono text-slate-700 dark:text-ice-white/70">
-          <span>{t("mesFormations.progression", lang)}</span>
-          <span className="font-semibold text-brand-light tabular-nums">
+        <div className="flex items-center justify-between text-[11px] font-mono text-[#88827a]">
+          <span className="uppercase tracking-[0.12em]">{t("mesFormations.progression", lang)}</span>
+          <span className="font-semibold text-[#914bf1] tabular-nums">
             {safeCompleted}/{safeTotal} ({percentage}%)
           </span>
         </div>
       )}
 
       <div
-        className={`w-full ${barHeight} rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] overflow-hidden`}
+        className={`w-full ${barHeight} rounded-sm bg-[#ebe5da] overflow-hidden`}
         role="progressbar"
         aria-valuenow={percentage}
         aria-valuemin={0}
@@ -46,7 +46,7 @@ export function ProgressBar({
         aria-label={`${t("mesFormations.progression", lang)}: ${percentage}%`}
       >
         <div
-          className="h-full bg-gradient-to-r from-brand-dark to-brand transition-all duration-300 rounded-full"
+          className="h-full bg-[#914bf1] transition-all duration-300"
           style={{ width: `${percentage}%` }}
         />
       </div>

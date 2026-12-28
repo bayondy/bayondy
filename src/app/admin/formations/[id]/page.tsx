@@ -94,7 +94,7 @@ function SectionPanel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="p-5 sm:p-6 rounded-2xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
+    <section className="p-5 sm:p-6 rounded-xl bg-deep-navy border border-[var(--border-subtle)] shadow-[var(--card-shadow)] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-faint)] pb-3.5">
         <div className="flex items-center gap-3">
           <span className="w-7 h-7 rounded-lg bg-[var(--surface-well)] border border-[var(--border-subtle)] font-mono text-xs font-semibold text-brand-light tabular-nums flex items-center justify-center shrink-0">
@@ -526,8 +526,8 @@ function AdminFormationDetailContent() {
   if (loading) {
     return (
       <div className="space-y-6 animate-pulse">
-        <div className="h-36 bg-[#0B0D12] rounded-3xl border border-white/10" />
-        <div className="h-48 bg-deep-navy rounded-2xl border border-[var(--border-subtle)]" />
+        <div className="h-36 bg-[#141414] rounded-xl border border-white/10" />
+        <div className="h-48 bg-deep-navy rounded-xl border border-[var(--border-subtle)]" />
       </div>
     );
   }
@@ -535,7 +535,7 @@ function AdminFormationDetailContent() {
   return (
     <div className="space-y-6 sm:space-y-8">
       {/* Top Studio Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#0B0D12] border border-white/10 text-white px-6 py-6 sm:px-8 sm:py-7 shadow-[0_24px_60px_-24px_rgba(7,8,10,0.4)]">
+      <section className="relative overflow-hidden rounded-xl bg-[#141414] border border-white/10 text-white px-6 py-6 sm:px-8 sm:py-7 shadow-[0_24px_60px_-24px_rgba(7,8,10,0.4)]">
         <div
           className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full border border-white/[0.07]"
           aria-hidden="true"
@@ -544,7 +544,7 @@ function AdminFormationDetailContent() {
           className="pointer-events-none absolute inset-0 opacity-80"
           style={{
             background:
-              "radial-gradient(circle at 90% 15%, rgba(255,91,34,0.2) 0%, rgba(255,91,34,0.04) 38%, transparent 65%)",
+              "radial-gradient(circle at 90% 15%, rgba(145, 75, 241,0.2) 0%, rgba(145, 75, 241,0.04) 38%, transparent 65%)",
           }}
           aria-hidden="true"
         />
@@ -553,13 +553,13 @@ function AdminFormationDetailContent() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/admin/formations"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-zinc-300 hover:text-[#FF7A47] transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono text-zinc-300 hover:text-[#c4a0fa] transition-colors"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{t("admin.formations.retourListe")}</span>
             </Link>
 
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FF7A47]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#c4a0fa]">
               {isNew
                 ? t("admin.formations.heroNouvelleBadge")
                 : t("admin.formations.heroModifierBadge")}
@@ -595,7 +595,7 @@ function AdminFormationDetailContent() {
                       <span aria-hidden="true" className="text-zinc-600">
                         ·
                       </span>
-                      <span className="text-[#FF7A47] font-medium">
+                      <span className="text-[#c4a0fa] font-medium">
                         {t("admin.formations.modificationsNonEnregistrees")}
                       </span>
                     </>
@@ -615,18 +615,18 @@ function AdminFormationDetailContent() {
                     href={localize(`/formations/${course.slug}`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-sans font-medium text-xs sm:text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-sans font-medium text-xs sm:text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#FF7A47] shrink-0" aria-hidden="true" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#c4a0fa] shrink-0" aria-hidden="true" />
                     <span>{t("admin.formations.voirPagePublique")}</span>
                   </Link>
                 )}
                 {lessons.length > 0 && (
                   <Link
                     href={localize(`/mes-formations/${course.slug}`)}
-                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-sans font-medium text-xs sm:text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5B22]"
+                    className="inline-flex items-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-sans font-medium text-xs sm:text-sm transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
                   >
-                    <PlayCircle className="w-4 h-4 text-[#FF7A47] shrink-0" aria-hidden="true" />
+                    <PlayCircle className="w-4 h-4 text-[#c4a0fa] shrink-0" aria-hidden="true" />
                     <span>{t("catalogue.boutonAcceder")}</span>
                   </Link>
                 )}
@@ -637,7 +637,7 @@ function AdminFormationDetailContent() {
                   className={`shrink-0 min-h-[42px] px-5 py-2 rounded-xl font-sans font-semibold text-xs sm:text-sm transition-all duration-200 disabled:opacity-50 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     course.status === "published"
                       ? "bg-white text-[#0B0D12] hover:bg-zinc-100"
-                      : "bg-[#FF5B22] text-white hover:bg-[#E84D15]"
+                      : "bg-[#914bf1] text-white hover:bg-[#7432d4]"
                   }`}
                 >
                   {saving
@@ -708,7 +708,7 @@ function AdminFormationDetailContent() {
               {course?.status === "published" ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
               ) : readiness.readyToPublish ? (
-                <Rocket className="w-4 h-4 text-[#FF7A47] shrink-0" aria-hidden="true" />
+                <Rocket className="w-4 h-4 text-[#c4a0fa] shrink-0" aria-hidden="true" />
               ) : (
                 <Circle className="w-4 h-4 text-zinc-500 shrink-0" aria-hidden="true" />
               )}
@@ -718,7 +718,7 @@ function AdminFormationDetailContent() {
       </section>
 
       {!isNew && justCreated && (
-        <div className="p-4 rounded-2xl bg-[var(--surface-active)] dark:bg-brand/10 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-ice-white text-sm flex items-center gap-3">
+        <div className="p-4 rounded-xl bg-[var(--surface-active)] dark:bg-brand/10 border border-[var(--home-orange-vivid)]/40 dark:border-brand/30 text-ice-white text-sm flex items-center gap-3">
           <CheckCircle2 className="w-5 h-5 text-brand-light shrink-0" aria-hidden="true" />
           <span>{t("admin.formations.creeeBanniere")}</span>
         </div>
@@ -727,7 +727,7 @@ function AdminFormationDetailContent() {
       {/* Onglets de travail pour une formation existante */}
       {!isNew && (
         <div
-          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none"
+          className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none"
           role="tablist"
           aria-label={course?.title || t("admin.formations.titre")}
         >
@@ -738,7 +738,7 @@ function AdminFormationDetailContent() {
             onClick={() => setActiveTab("curriculum")}
             className={`min-h-[42px] px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
               activeTab === "curriculum"
-                ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
+                ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
                 : "text-slate-700 dark:text-ice-white/70 hover:text-ice-white"
             }`}
           >
@@ -756,7 +756,7 @@ function AdminFormationDetailContent() {
             onClick={() => setActiveTab("details")}
             className={`min-h-[42px] px-4 py-2 rounded-full font-sans text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
               activeTab === "details"
-                ? "bg-[#0B0D12] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
+                ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)] font-semibold"
                 : "text-slate-700 dark:text-ice-white/70 hover:text-ice-white"
             }`}
           >
@@ -962,7 +962,7 @@ function AdminFormationDetailContent() {
                   <button
                     type="button"
                     onClick={addDraftModule}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#0B0D12] text-white dark:bg-[#FF5B22] font-sans text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-full bg-[#141414] text-white dark:bg-[#914bf1] font-sans text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
                   >
                     <FolderPlus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{t("admin.formations.nouveauModuleDraft")}</span>
@@ -981,9 +981,9 @@ function AdminFormationDetailContent() {
                     <button
                       type="button"
                       onClick={addDraftModule}
-                      className="min-h-[40px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-xs font-sans font-semibold text-ice-white hover:border-[#FF5B22]/50 hover:text-[#FF5B22] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="min-h-[40px] px-4 py-2 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-xs font-sans font-semibold text-ice-white hover:border-[#914bf1]/50 hover:text-[#914bf1] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
-                      <FolderPlus className="w-3.5 h-3.5 text-[#FF5B22]" aria-hidden="true" />
+                      <FolderPlus className="w-3.5 h-3.5 text-[#914bf1]" aria-hidden="true" />
                       <span>{t("admin.formations.nouveauModuleDraft")}</span>
                     </button>
                   </div>
@@ -992,11 +992,11 @@ function AdminFormationDetailContent() {
                     {draftModuleGroups.map((group, modIdx) => (
                       <div
                         key={`${group.key}-${modIdx}`}
-                        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 overflow-hidden"
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 overflow-hidden"
                       >
                         <div className="p-3.5 sm:p-4 bg-[var(--surface-well)] border-b border-[var(--border-faint)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                            <span className="w-7 h-7 rounded-lg bg-[#0B0D12] text-white font-mono text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
+                            <span className="w-7 h-7 rounded-lg bg-[#141414] text-white font-mono text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
                               {String(modIdx + 1).padStart(2, "0")}
                             </span>
                             <input
@@ -1007,14 +1007,14 @@ function AdminFormationDetailContent() {
                               }
                               aria-label={t("admin.lecon.champModuleTitre")}
                               placeholder={t("admin.lecon.champModuleTitrePlaceholder")}
-                              className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-sm font-display font-bold text-ice-white focus:outline-none focus:ring-2 focus:ring-[#FF5B22]"
+                              className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-sm font-display font-bold text-ice-white focus:outline-none focus:ring-2 focus:ring-[#914bf1]"
                             />
                           </div>
 
                           <button
                             type="button"
                             onClick={() => addLessonToDraftModule(group.moduleTitle)}
-                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#FF5B22]/12 border border-[#FF5B22]/30 text-[#FF5B22] hover:bg-[#FF5B22]/20 font-sans font-semibold text-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#914bf1]/12 border border-[#914bf1]/30 text-[#914bf1] hover:bg-[#914bf1]/20 font-sans font-semibold text-xs inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                           >
                             <Plus className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                             <span>{t("admin.formations.ajouterLeconModuleDraft")}</span>
@@ -1033,7 +1033,7 @@ function AdminFormationDetailContent() {
                                 className="p-3.5 rounded-xl bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-subtle)] space-y-3"
                               >
                                 <div className="flex items-center justify-between gap-2">
-                                  <span className="font-mono text-xs font-semibold text-[#FF5B22] tabular-nums">
+                                  <span className="font-mono text-xs font-semibold text-[#914bf1] tabular-nums">
                                     {String(dIdx + 1).padStart(2, "0")} ·{" "}
                                     {t("catalogue.leconSingulier")}
                                   </span>
@@ -1122,7 +1122,7 @@ function AdminFormationDetailContent() {
                                         isFreePreview: e.target.checked,
                                       })
                                     }
-                                    className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer"
+                                    className="w-4 h-4 accent-[#914bf1] rounded cursor-pointer"
                                   />
                                   <span>{t("admin.lecon.champApercu")}</span>
                                 </label>
@@ -1139,7 +1139,7 @@ function AdminFormationDetailContent() {
                           type="checkbox"
                           checked={publishAfterCreate}
                           onChange={(e) => setPublishAfterCreate(e.target.checked)}
-                          className="w-4 h-4 accent-[#FF5B22] rounded cursor-pointer shrink-0"
+                          className="w-4 h-4 accent-[#914bf1] rounded cursor-pointer shrink-0"
                         />
                         <span className="font-sans text-xs sm:text-sm font-semibold text-ice-white">
                           {t("admin.formations.publierApresCreation")}
@@ -1156,7 +1156,7 @@ function AdminFormationDetailContent() {
                 type="button"
                 onClick={saveCourse}
                 disabled={saving}
-                className="min-h-[48px] px-7 py-3 rounded-full bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
+                className="min-h-[48px] px-7 py-3 rounded-full bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans font-semibold text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light whitespace-nowrap"
               >
                 <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -1176,7 +1176,7 @@ function AdminFormationDetailContent() {
 
           <aside className="lg:col-span-4 lg:sticky lg:top-6 space-y-5">
             {/* Dark Studio Readiness & Quick Save Panel */}
-            <div className="rounded-2xl bg-[#0B0D12] border border-white/10 p-5 text-white space-y-4 shadow-[0_18px_40px_-20px_rgba(7,8,10,0.45)]">
+            <div className="rounded-xl bg-[#141414] border border-white/10 p-5 text-white space-y-4 shadow-[0_18px_40px_-20px_rgba(7,8,10,0.45)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400">
                   {t("admin.formations.etatPublication")}
@@ -1236,7 +1236,7 @@ function AdminFormationDetailContent() {
                 type="button"
                 onClick={saveCourse}
                 disabled={saving}
-                className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#FF5B22] hover:bg-[#E84D15] text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                className="w-full min-h-[46px] px-4 py-2.5 rounded-xl bg-[#914bf1] hover:bg-[#7432d4] text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
               >
                 <Save className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>
@@ -1298,8 +1298,8 @@ export default function AdminFormationDetailPage() {
     <Suspense
       fallback={
         <div className="space-y-6 animate-pulse">
-          <div className="h-36 bg-[#0B0D12] rounded-3xl border border-white/10" />
-          <div className="h-48 bg-deep-navy rounded-2xl border border-[var(--border-subtle)]" />
+          <div className="h-36 bg-[#141414] rounded-xl border border-white/10" />
+          <div className="h-48 bg-deep-navy rounded-xl border border-[var(--border-subtle)]" />
         </div>
       }
     >

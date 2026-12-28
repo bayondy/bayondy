@@ -91,7 +91,7 @@ export function MotDePasseOublieClient() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full min-h-[46px] px-6 py-3 rounded-full bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] font-semibold text-sm sm:text-base hover:brightness-105 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] cursor-pointer"
+                className="w-full min-h-[46px] px-6 py-3 rounded-full bg-gradient-to-b from-[#914bf1] to-brand-dark dark:from-[#FF652E] dark:to-brand text-[var(--brand-fg)] font-semibold text-sm sm:text-base hover:brightness-105 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_22px_-6px_var(--brand-glow)] cursor-pointer"
               >
                 {submitting
                   ? t("auth.chargement")

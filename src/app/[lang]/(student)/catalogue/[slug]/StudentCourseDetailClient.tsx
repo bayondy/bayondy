@@ -98,7 +98,7 @@ export function StudentCourseDetailClient({
           </p>
           <Link
             href={localize("/catalogue")}
-            className="min-h-[44px] px-6 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-[var(--brand-fg)] font-sans font-semibold text-sm inline-flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="min-h-[42px] px-5 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] inline-flex items-center gap-2 transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{t("catalogueClient.retourCatalogueClient")}</span>
@@ -347,13 +347,13 @@ export function StudentCourseDetailClient({
                     className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full opacity-45"
                     style={{
                       background:
-                        "radial-gradient(circle, rgba(255,91,34,0.28) 0%, transparent 72%)",
+                        "radial-gradient(circle, rgba(145, 75, 241,0.28) 0%, transparent 72%)",
                     }}
                     aria-hidden="true"
                   />
 
                   <div className="relative z-10 space-y-1.5">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FF8A60]">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#a870f6]">
                       {t("catalogue.parcoursFormat")}
                     </p>
                     <h2 className="font-display font-bold text-lg sm:text-xl text-[#F4F6FA] leading-snug">
@@ -364,7 +364,7 @@ export function StudentCourseDetailClient({
                   <div className="relative z-10 pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Video
-                        className="w-4 h-4 text-[#FF8A60] shrink-0"
+                        className="w-4 h-4 text-[#a870f6] shrink-0"
                         strokeWidth={2}
                         aria-hidden="true"
                       />
@@ -372,7 +372,7 @@ export function StudentCourseDetailClient({
                         {t("catalogue.inclus1")}
                       </span>
                     </div>
-                    <span className="font-mono text-[11px] font-semibold text-[#FF8A60] tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] font-semibold text-[#a870f6] tabular-nums shrink-0">
                       01
                     </span>
                   </div>

@@ -166,7 +166,7 @@ export default function AdminElevesPage() {
       </div>
 
       {/* Formulaire accès manuel */}
-      <div className="p-6 rounded-2xl surface-glass border border-[var(--border-subtle)] space-y-5">
+      <div className="p-6 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] space-y-5">
         <h2 className="font-display font-semibold text-ice-white text-base">
           {t("admin.eleves.accesManuel")}
         </h2>
@@ -245,7 +245,7 @@ export default function AdminElevesPage() {
           <button
             type="submit"
             disabled={accessLoading || !accessCourseId}
-            className="min-h-[46px] px-6 py-2.5 rounded-full bg-brand text-[var(--brand-fg)] font-sans font-semibold text-sm hover:bg-brand-dark dark:hover:bg-brand-light disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="min-h-[42px] px-6 py-2 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-medium text-sm shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] disabled:opacity-45 disabled:shadow-none disabled:cursor-not-allowed transition-[transform,box-shadow] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
           >
             {accessLoading ? t("admin.enregistrement") : t("admin.eleves.appliquer")}
           </button>
@@ -277,7 +277,7 @@ export default function AdminElevesPage() {
               </div>
 
               <div
-                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start sm:self-auto"
+                className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl sm:rounded-full bg-white dark:bg-[var(--surface-elevated)] border border-[var(--border-strong)] shadow-2xs dark:shadow-none self-start sm:self-auto"
                 role="group"
                 aria-label={t("admin.eleves.liste")}
               >
@@ -297,7 +297,7 @@ export default function AdminElevesPage() {
                       aria-pressed={active}
                       className={`min-h-[44px] px-3 py-1.5 rounded-full font-sans text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                         active
-                          ? "bg-[#12141B] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
+                          ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
                           : "text-slate-700 dark:text-ice-white/70 hover:text-slate-950 dark:hover:text-ice-white"
                       }`}
                     >
@@ -322,15 +322,15 @@ export default function AdminElevesPage() {
         {loading && students.length === 0 ? (
           <div className="space-y-3 animate-pulse">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-16 rounded-2xl surface-glass border border-[var(--border-subtle)]" />
+              <div key={i} className="h-16 rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]" />
             ))}
           </div>
         ) : filteredStudents.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl surface-glass border border-[var(--border-subtle)]">
+          <div className="p-8 text-center rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)]">
             <p className="text-slate-600 dark:text-ice-white/55 text-sm">{t("admin.eleves.vide")}</p>
           </div>
         ) : (
-          <div className="rounded-2xl surface-glass border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] overflow-hidden">
+          <div className="rounded-xl bg-white shadow-nudge border border-[var(--border-subtle)] divide-y divide-[var(--border-subtle)] overflow-hidden">
             {filteredStudents.map((s) => {
               const label = s.displayName || s.email || "B";
               const initial = label.charAt(0).toUpperCase();
@@ -387,7 +387,7 @@ export default function AdminElevesPage() {
             type="button"
             onClick={() => loadStudents(nextCursor)}
             disabled={loading}
-            className="w-full min-h-[46px] py-2.5 rounded-full bg-white dark:bg-[var(--surface-elevated)] shadow-2xs dark:shadow-none border border-[var(--border-strong)] text-slate-800 dark:text-ice-white/80 hover:text-slate-950 dark:hover:text-ice-white hover:border-brand/40 font-sans font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+            className="w-full min-h-[42px] py-2 rounded-lg bg-white border border-[#d5cfc5] shadow-nudge-ink text-[#141414] hover:border-[#141414] font-sans font-medium text-sm transition-colors disabled:opacity-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
           >
             {loading ? t("admin.chargement") : t("admin.eleves.voirPlus")}
           </button>

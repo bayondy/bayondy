@@ -152,7 +152,7 @@ export function EnrollButton({
           href={`${localize("/connexion")}?redirect=${encodeURIComponent(
             localize(`${redirectBasePath}/${courseSlug}`)
           )}`}
-          className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-brand hover:brightness-105 text-[var(--brand-fg)] font-sans font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian"
+          className="w-full min-h-[48px] px-5 py-3 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-semibold text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] focus-visible:ring-offset-2"
         >
           <LogIn className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{t("catalogue.boutonInscrireConnexion")}</span>
@@ -198,7 +198,7 @@ export function EnrollButton({
       <div className={`space-y-2.5 ${className}`}>
         <Link
           href={localize(`/mes-formations/${courseSlug}`)}
-          className="w-full min-h-[50px] px-6 py-3.5 rounded-xl bg-gradient-to-b from-[#D93805] to-brand-dark dark:from-[#FF7847] dark:to-brand hover:brightness-105 text-[var(--brand-fg)] font-sans font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-[var(--brand-glow)] transition-all duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light"
+          className="w-full min-h-[50px] px-6 py-3.5 rounded-lg border border-[#141414] bg-[#141414] text-white font-sans font-semibold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[3px_3px_0_#914bf1] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] transition-[transform,box-shadow] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1]"
         >
           <span className="w-5 h-5 rounded-full bg-white/20 dark:bg-black/15 flex items-center justify-center" aria-hidden="true">
             <Check className="w-3.5 h-3.5" strokeWidth={2.5} />

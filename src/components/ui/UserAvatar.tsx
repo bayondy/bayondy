@@ -39,14 +39,14 @@ export function UserAvatar({
   const initials = getUserInitials(name, email);
   const resolvedAlt = (name || email || "Bayondy Akademi").trim();
   const { box, text, sizesAttr } = SIZE_CLASSES[size];
-  const radiusClass = shape === "circle" ? "rounded-full" : "rounded-2xl";
+  const radiusClass = shape === "circle" ? "rounded-full" : "rounded-xl";
   const canRenderImage =
     isRenderableAvatarSrc(src) && failedSrc !== src;
 
   if (canRenderImage) {
     return (
       <div
-        className={`relative ${box} ${radiusClass} overflow-hidden shrink-0 bg-[var(--surface-well)] ring-1 ring-[var(--border-strong)] ${className}`}
+        className={`relative ${box} ${radiusClass} overflow-hidden shrink-0 bg-[#ebe5da] ring-1 ring-[#e7e2da] ${className}`}
       >
         <Image
           src={src}
@@ -63,10 +63,10 @@ export function UserAvatar({
 
   return (
     <div
-      className={`relative ${box} ${radiusClass} flex items-center justify-center shrink-0 font-display font-bold ${text} tracking-tight select-none border ${
+      className={`relative ${box} ${radiusClass} flex items-center justify-center shrink-0 font-heading font-bold ${text} tracking-tight select-none border ${
         highlight
-          ? "bg-gradient-to-br from-[#FF6A36]/25 via-brand/15 to-transparent border-brand/45 text-brand-light"
-          : "bg-gradient-to-br from-brand/20 via-brand/8 to-[var(--surface-well)] border-brand/35 text-brand-light"
+          ? "bg-[#914bf1] border-[#141414] text-white shadow-[2px_2px_0_#141414]"
+          : "bg-[#f3ecfe] border-[#914bf1]/35 text-[#914bf1]"
       } ${className}`}
     >
       <span aria-hidden="true">{initials}</span>

@@ -11,7 +11,8 @@ import { useI18n } from "@/lib/i18n/I18nProvider";
 import { stripLocalePrefix } from "@/lib/i18n/routing";
 
 export function MobileMenu() {
-  const { t, localize } = useI18n();
+  const { t, lang, localize } = useI18n();
+  const isKr = lang === "kr";
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || "/";
   const cleanPath = stripLocalePrefix(pathname);
@@ -27,27 +28,22 @@ export function MobileMenu() {
 
   const links = [
     {
+      href: localize("/#how-it-works"),
+      label: isKr ? "Kijan sa mache" : "Comment ça marche",
+      isActive: false,
+    },
+    {
+      href: localize("/#showcase"),
+      label: isKr ? "Apèsi" : "Aperçu",
+      isActive: false,
+    },
+    {
       href: localize("/formations"),
       label: t("nav.formations"),
       isActive: cleanPath === "/formations" || cleanPath.startsWith("/formations/"),
     },
     {
-      href: localize("/#kijan"),
-      label: t("nav.kijan"),
-      isActive: false,
-    },
-    {
-      href: localize("/a-propos"),
-      label: t("nav.apropos"),
-      isActive: cleanPath === "/a-propos",
-    },
-    {
-      href: localize("/contact"),
-      label: t("nav.contact"),
-      isActive: cleanPath === "/contact",
-    },
-    {
-      href: localize("/faq"),
+      href: localize("/#faq"),
       label: t("nav.faq"),
       isActive: cleanPath === "/faq",
     },
@@ -61,7 +57,7 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-nav-drawer"
         aria-label={open ? t("nav.fermer") : t("nav.menu")}
-        className="flex items-center justify-center w-11 h-11 min-h-[44px] min-w-[44px] rounded-xl border border-[var(--border-strong)] bg-white dark:bg-[var(--surface-glass)] dark:backdrop-blur-md text-ice-white hover:border-[var(--home-orange-vivid)]/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] active:scale-95 cursor-pointer shadow-2xs"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#d5cfc5] bg-white text-[#141414] shadow-nudge-ink transition-colors hover:border-[#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] cursor-pointer"
       >
         {open ? (
           <X

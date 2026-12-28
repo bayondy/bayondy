@@ -23,8 +23,8 @@ export function CoursePreviewPlayer({
       alt={`${t("catalogue.couvertureAlt")} ${courseTitle}`}
       priority
       sizes="(max-width: 1024px) 100vw, 800px"
-      className="rounded-2xl border border-[var(--border-subtle)] shadow-[var(--card-shadow)]"
-      accent="ion"
+      className="rounded-xl border-2 border-[#141414] bg-[#ebe5da] shadow-[6px_6px_0_#914bf1]"
+      accent="brand"
       symbolSize={72}
       showBrandCaption
     />

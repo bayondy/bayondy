@@ -62,7 +62,7 @@ export function CoverImage({
         </>
       ) : (
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center bg-[#080B14] p-6 text-center"
+          className="absolute inset-0 flex flex-col items-center justify-center bg-[#141414] p-6 text-center"
           role={alt ? "img" : undefined}
           aria-label={alt || undefined}
           aria-hidden={alt === "" ? true : undefined}
@@ -71,7 +71,7 @@ export function CoverImage({
             className="absolute inset-0 pointer-events-none opacity-80"
             style={{
               background:
-                "radial-gradient(circle at 80% 22%, rgba(55, 214, 208, 0.20) 0%, rgba(40, 100, 255, 0.14) 38%, transparent 70%)",
+                "radial-gradient(circle at 80% 22%, rgba(145, 75, 241, 0.28) 0%, rgba(145, 75, 241, 0.08) 42%, transparent 72%)",
             }}
             aria-hidden="true"
           />

@@ -136,7 +136,7 @@ export function CourseDescriptionEditor({
               aria-pressed={mode === "write"}
               className={`min-h-[34px] px-3 py-1 rounded-lg inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 mode === "write"
-                  ? "bg-[#12141B] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
+                  ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
                   : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
               }`}
             >
@@ -149,7 +149,7 @@ export function CourseDescriptionEditor({
               aria-pressed={mode === "preview"}
               className={`min-h-[34px] px-3 py-1 rounded-lg inline-flex items-center gap-1.5 text-xs font-sans font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
                 mode === "preview"
-                  ? "bg-[#12141B] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
+                  ? "bg-[#141414] text-white dark:bg-brand dark:text-[var(--brand-fg)]"
                   : "text-slate-600 dark:text-ice-white/70 hover:text-ice-white"
               }`}
             >

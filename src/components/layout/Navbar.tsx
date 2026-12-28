@@ -1,63 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { AuthNav } from "@/components/auth/AuthNav";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SITE_NAME } from "@/lib/site";
 
 export function Navbar() {
   const { t, localize } = useI18n();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full backdrop-blur-xl transition-all duration-200 ${
-        scrolled
-          ? "bg-[var(--surface-nav)] border-b border-[var(--border-subtle)] shadow-[0_8px_28px_-14px_rgba(17,19,24,0.12)] dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]"
-          : "bg-[var(--surface-nav)]/80 border-b border-[var(--border-faint)]"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 lg:gap-6">
-        {/* Zone 1 : Marque */}
+    <header className="sticky top-0 z-40 border-b border-[#e7e2da] bg-white/85 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href={localize("/")}
           aria-label={SITE_NAME}
-          className="inline-flex items-center gap-2.5 font-display font-bold text-base sm:text-lg tracking-[-0.025em] text-ice-white hover:text-[var(--home-orange-light)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--home-orange-light)] rounded-lg py-1 select-none whitespace-nowrap shrink-0"
+          className="flex min-w-0 items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] rounded-lg"
         >
           <span
-            className="w-7 h-7 rounded-lg bg-[#FF5B22] text-white inline-flex items-center justify-center font-display font-bold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] shrink-0"
             aria-hidden="true"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#914bf1] shadow-[2px_2px_0_#141414]"
+            style={{ width: 34, height: 34 }}
           >
-            B
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/knot.svg"
+              alt=""
+              width={20}
+              height={20}
+              className="h-[58%] w-auto"
+            />
           </span>
-          <span>{t("accueil.titre")}</span>
+          <span className="truncate font-heading text-lg font-bold tracking-tight text-[#141414]">
+            {t("accueil.titre")}
+          </span>
         </Link>
 
-        {/* Zone 2 : Navigation principale typographique */}
         <NavLinks />
 
-        {/* Zone 3 : Thème + Langue + Séparateur fin + Action / Menu mobile */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-          <ThemeToggle variant="ghost" />
+        <div className="flex shrink-0 items-center gap-3">
           <LanguageSwitcher variant="dropdown" className="hidden lg:block" />
-          <span
-            className="hidden lg:block w-px h-4 bg-[var(--border-subtle)] mx-0.5"
-            aria-hidden="true"
-          />
           <AuthNav />
           <MobileMenu />
         </div>

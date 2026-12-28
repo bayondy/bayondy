@@ -51,7 +51,7 @@ export function DeleteCourseDialog({
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl bg-deep-navy border border-[var(--border-strong)] shadow-2xl p-6 space-y-5">
+      <div className="relative z-10 w-full max-w-md rounded-xl bg-deep-navy border border-[var(--border-strong)] shadow-2xl p-6 space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div className="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-500/12 border border-red-200 dark:border-red-500/25 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" aria-hidden="true" />
