@@ -183,6 +183,7 @@ export interface PaymentDoc {
   merchantReference: string;
   senderPhone?: string | null;
   providerReference?: string;
+  tranzakReference?: string;
   returnUrl?: string;
   status: PaymentStatus;
   paymentUrl?: string | null;
