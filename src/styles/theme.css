@@ -72,52 +72,51 @@
   --shadow-nudge-brand: 4px 4px 0 #914bf1;
 }
 
-/* Mode sombre BAYONDY — Ardoise Obsidienne, Profondeur Studio & Encre Nette */
+/* Mode sombre BAYONDY — Dark Templyo (Obsidienne Quadrillée, Encre Ivoire & Violet #a870f6) */
 .dark {
-  --obsidian: #0A0D14;
-  --deep-navy: #121722;
-  --surface-subtle: #1A2130;
-  --surface-elevated: rgba(24, 30, 44, 0.96);
-  --surface-glass: rgba(18, 23, 34, 0.88);
-  --surface-contrast: #141A28;
-  --surface-well: #0E121B;
-  --surface-band: rgba(17, 22, 34, 0.56);
-  --surface-browser: rgba(14, 18, 27, 0.95);
-  --surface-sidebar: rgba(13, 17, 26, 0.96);
-  --surface-active: #1e1633;
-  --surface-nav: rgba(10, 13, 20, 0.86);
-  --surface-grid-line: rgba(255, 255, 255, 0.075);
-  --border-subtle: rgba(255, 255, 255, 0.095);
-  --border-faint: rgba(255, 255, 255, 0.055);
-  --border-strong: rgba(255, 255, 255, 0.20);
+  --bg: #0e0e13;
+  --obsidian: #0e0e13;
+  --deep-navy: #17171f;
+  --cream: #22212c;
+  --ink: #f5f3ef;
+  --muted: #b8b3c2;
+  --subtle: #8d8898;
+  --line: #2a2835;
+  --line-strong: #3e3b4e;
+  --surface-subtle: #1e1d28;
+  --surface-elevated: #17171f;
+  --surface-glass: rgba(23, 23, 31, 0.92);
+  --surface-contrast: #0b0b10;
+  --surface-well: #121219;
+  --surface-band: #14141c;
+  --surface-browser: #15151d;
+  --surface-sidebar: #13131a;
+  --surface-active: #25193d;
+  --surface-nav: rgba(14, 14, 19, 0.86);
+  --surface-grid-line: rgba(255, 255, 255, 0.055);
+  --border-subtle: #2a2835;
+  --border-faint: #22202c;
+  --border-strong: #3e3b4e;
   --track-muted: rgba(255, 255, 255, 0.14);
-  --card-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 18px 42px -18px rgba(0, 0, 0, 0.72);
-  --card-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.11),
-    0 24px 54px -16px rgba(0, 0, 0, 0.86);
-  --contrast-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 24px 56px -18px rgba(0, 0, 0, 0.85);
-  --canvas-ambient:
-    radial-gradient(ellipse 75% 42% at 50% -6%, rgba(145, 75, 241, 0.095) 0%, rgba(145, 75, 241, 0.025) 42%, transparent 72%),
-    radial-gradient(ellipse 65% 48% at 86% 18%, rgba(59, 130, 246, 0.08) 0%, transparent 64%),
-    radial-gradient(ellipse 55% 40% at 14% 38%, rgba(99, 102, 241, 0.045) 0%, transparent 65%);
-  --canvas-grid: rgba(255, 255, 255, 0.036);
-  --canvas-dots: rgba(255, 255, 255, 0.095);
-  --surface-gloss: rgba(255, 255, 255, 0.045);
-  --canvas-vignette: rgba(0, 0, 0, 0.32);
-  --portal-shadow: drop-shadow(0 0 16px rgba(145, 75, 241, 0.24));
+  --card-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
+  --card-shadow-hover: 4px 4px 0 #914bf1;
+  --contrast-shadow: 8px 8px 0 #914bf1;
+  --canvas-ambient: none;
+  --canvas-grid: rgba(255, 255, 255, 0.048);
+  --canvas-dots: rgba(168, 112, 246, 0.12);
+  --surface-gloss: rgba(255, 255, 255, 0.03);
+  --canvas-vignette: rgba(0, 0, 0, 0.25);
+  --portal-shadow: 2px 2px 0 #914bf1;
 
-  --brand: #914bf1;
+  --brand: #a870f6;
   --brand-vivid: #914bf1;
-  --brand-fg: #07080A;
-  --brand-light: #a870f6;
+  --brand-soft: #25193d;
+  --brand-fg: #ffffff;
+  --brand-light: #c4a0fa;
   --brand-dark: #7432d4;
-  --brand-glow: rgba(145, 75, 241, 0.22);
-  --brand-glow-soft: rgba(145, 75, 241, 0.075);
-  --ice-white: #F4F6FA;
+  --brand-glow: rgba(145, 75, 241, 0.28);
+  --brand-glow-soft: rgba(145, 75, 241, 0.12);
+  --ice-white: #f5f3ef;
 
   --home-orange: var(--brand);
   --home-orange-vivid: var(--brand-vivid);
@@ -135,6 +134,15 @@
   --catalog-blue-hover: var(--brand-light);
   --catalog-aurora: var(--brand-light);
   --catalog-glow: var(--brand-glow);
+
+  --shadow-btn: 3px 3px 0 #914bf1;
+  --shadow-frame: 5px 5px 0 rgba(168, 112, 246, 0.35);
+  --shadow-tag: 2px 2px 0 rgba(168, 112, 246, 0.32);
+  --shadow-nudge: 2px 2px 0 rgba(0, 0, 0, 0.55);
+  --shadow-nudge-ink: 2px 2px 0 #914bf1;
+  --shadow-nudge-brand: 4px 4px 0 #914bf1;
+
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -704,15 +712,291 @@ p {
   transition: none;
 }
 
-/* Also update dark mode brand accent to purple for cohesion */
-.dark {
-  --brand: #a870f6;
-  --brand-vivid: #914bf1;
-  --brand-fg: #ffffff;
-  --brand-light: #c4a0fa;
-  --brand-dark: #7432d4;
-  --brand-glow: rgba(145, 75, 241, 0.26);
-  --brand-glow-soft: rgba(145, 75, 241, 0.1);
+/* ==========================================================================
+   Dark Templyo Mode — Global overrides for hardcoded light-mode utilities
+   ========================================================================== */
+.dark .grid-bg {
+  background-color: #0e0e13;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.dark .grid-bg-sm {
+  background-color: #121219;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dark .grid-on-ink,
+.dark .grid-on-ink.bg-\[\#141414\] {
+  background-color: #0b0b10;
+  border-color: #3e3b4e;
+  background-image:
+    linear-gradient(to right, rgba(168, 112, 246, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 112, 246, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.dark .shadow-frame {
+  box-shadow: 5px 5px 0 rgba(168, 112, 246, 0.35);
+}
+
+.dark .shadow-tag {
+  box-shadow: 2px 2px 0 rgba(168, 112, 246, 0.32);
+}
+
+.dark .shadow-nudge {
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.55);
+}
+
+.dark .shadow-nudge-ink {
+  box-shadow: 2px 2px 0 #914bf1;
+}
+
+/* Surfaces */
+.dark .bg-white {
+  background-color: #17171f;
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(23, 23, 31, 0.95);
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(23, 23, 31, 0.90);
+}
+
+.dark .bg-white\/85 {
+  background-color: rgba(14, 14, 19, 0.86);
+}
+
+.dark .bg-white\/80 {
+  background-color: rgba(14, 14, 19, 0.80);
+}
+
+.dark .bg-\[\#faf8f5\] {
+  background-color: #0e0e13;
+}
+
+.dark .bg-\[\#f8f6f2\],
+.dark .bg-\[\#f6f3ee\],
+.dark .bg-\[\#f4f1ec\],
+.dark .bg-\[\#f3efe8\],
+.dark .bg-\[\#fcfbf9\] {
+  background-color: #121219;
+}
+
+.dark .bg-\[\#ebe5da\] {
+  background-color: #22212c;
+}
+
+.dark .bg-\[\#f3ecfe\] {
+  background-color: #25193d;
+}
+
+.dark .bg-slate-50 {
+  background-color: #1a1924;
+}
+
+.dark .bg-slate-100,
+.dark .bg-slate-200 {
+  background-color: #242230;
+}
+
+/* Dark primary buttons & neo-brutalist black badges need crisp edge on dark canvas */
+.dark .bg-\[\#141414\] {
+  background-color: #1e1c28;
+}
+
+.dark a.bg-\[\#141414\],
+.dark button.bg-\[\#141414\] {
+  border-color: #a870f6;
+}
+
+.dark .hover\:bg-\[\#141414\]:hover {
+  background-color: #292538;
+}
+
+/* Protect white CTAs inside the dark .grid-on-ink callout island */
+.dark .grid-on-ink a.bg-white,
+.dark .grid-on-ink button.bg-white {
+  background-color: #ffffff;
+  color: #141414;
+  border-color: #ffffff;
+}
+
+.dark .grid-on-ink a.bg-white:hover,
+.dark .grid-on-ink button.bg-white:hover {
+  background-color: #f5f3ef;
+  color: #141414;
+}
+
+/* Hover surface transitions */
+.dark .hover\:bg-white:hover {
+  background-color: #1f1e29;
+}
+
+.dark .hover\:bg-\[\#faf8f5\]:hover {
+  background-color: #1c1b25;
+}
+
+.dark .hover\:bg-slate-50:hover {
+  background-color: #21202c;
+}
+
+/* Typography */
+.dark .text-\[\#141414\] {
+  color: #f5f3ef;
+}
+
+.dark .text-\[\#5f5b55\] {
+  color: #b8b3c2;
+}
+
+.dark .text-\[\#88827a\] {
+  color: #8d8898;
+}
+
+.dark .text-\[\#914bf1\] {
+  color: #c4a0fa;
+}
+
+.dark .text-slate-950,
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: #f5f3ef;
+}
+
+.dark .text-slate-700 {
+  color: #c9c4d4;
+}
+
+.dark .text-slate-600 {
+  color: #b0abbc;
+}
+
+.dark .hover\:text-\[\#141414\]:hover {
+  color: #ffffff;
+}
+
+.dark .hover\:text-\[\#914bf1\]:hover {
+  color: #c4a0fa;
+}
+
+.dark .hover\:text-slate-950:hover {
+  color: #ffffff;
+}
+
+.dark .placeholder\:text-\[\#88827a\]::placeholder {
+  color: #7c7788;
+}
+
+/* Borders & Dividers */
+.dark .border-\[\#e7e2da\] {
+  border-color: #2a2835;
+}
+
+.dark .border-\[\#d5cfc5\] {
+  border-color: #3e3b4e;
+}
+
+.dark .border-\[\#141414\] {
+  border-color: #464259;
+}
+
+.dark .divide-\[\#e7e2da\] > :not(:last-child) {
+  border-color: #2a2835;
+}
+
+.dark .hover\:border-\[\#141414\]:hover {
+  border-color: #a870f6;
+}
+
+.dark .hover\:border-\[\#914bf1\]:hover {
+  border-color: #a870f6;
+}
+
+.dark .focus\:border-\[\#914bf1\]:focus {
+  border-color: #a870f6;
+}
+
+/* Status badges & semantic feedback */
+.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+
+.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.34);
+}
+
+.dark .text-emerald-700,
+.dark .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+.dark .hover\:bg-red-50:hover,
+.dark .hover\:bg-red-100:hover {
+  background-color: rgba(239, 68, 68, 0.24);
+}
+
+.dark .border-red-200 {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.dark .text-red-700,
+.dark .text-red-800 {
+  color: #fca5a5;
+}
+
+.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+
+.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.dark .text-amber-700,
+.dark .text-amber-800 {
+  color: #fcd34d;
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.14);
+}
+
+.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.dark .text-blue-700,
+.dark .text-blue-800 {
+  color: #93c5fd;
+}
+
+/* Form controls */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark textarea,
+.dark select {
+  color-scheme: dark;
+}
+
+.dark select option {
+  background-color: #17171f;
+  color: #f5f3ef;
+}
+
+/* Showcase subtle edge polish */
+.dark .shadow-\[2px_2px_0_\#141414\] {
+  box-shadow: 2px 2px 0 rgba(168, 112, 246, 0.45);
 }
 
 

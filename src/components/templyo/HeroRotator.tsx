@@ -23,10 +23,10 @@ export function HeroRotator({ words, interval = 1800 }: HeroRotatorProps) {
   }, [words.length, interval]);
 
   return (
-    <span className="font-bungee my-5 block text-[clamp(1.7rem,6.4vw,5.2rem)] leading-none sm:my-8">
+    <span className="font-bungee my-5 flex w-full justify-center text-[clamp(1.55rem,7.2vw,5.2rem)] leading-none sm:my-8">
       <span
         aria-hidden="true"
-        className="relative inline-grid grid-cols-[100%] align-baseline min-w-[230px] sm:min-w-[380px] rounded-xl border-2 border-[#914bf1] bg-white px-8 py-4 shadow-[6px_6px_0_#914bf1] sm:px-10"
+        className="relative inline-grid max-w-full min-w-[210px] grid-cols-[100%] align-baseline rounded-xl border-2 border-[#914bf1] bg-white px-5 py-3 shadow-[4px_4px_0_#914bf1] sm:min-w-[380px] sm:px-10 sm:py-4 sm:shadow-[6px_6px_0_#914bf1]"
       >
         <span className="absolute z-10 h-3 w-3 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white -left-[7px] -top-[7px]" />
         <span className="absolute z-10 h-3 w-3 rounded-[2px] border-[1.5px] border-[#914bf1] bg-white -right-[7px] -top-[7px]" />

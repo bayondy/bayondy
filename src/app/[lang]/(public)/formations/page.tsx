@@ -126,50 +126,50 @@ async function CatalogContent({ lang }: { lang: AppLang }) {
       />
 
       {/* 1. Header + 3 KPI Stat Cards + 3-column Grid (templates.html layout) */}
-      <section className="border-b border-[#e7e2da] py-16 sm:py-24">
+      <section className="border-b border-[#e7e2da] py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <EyebrowTag label={isKr ? "Fòmasyon" : "Formations"} />
               <h1 className="mt-5 font-heading text-balance text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#141414] sm:text-5xl">
                 {t("catalogue.titre", lang)}
               </h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#5f5b55]">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5f5b55] sm:mt-5 sm:text-lg">
                 {t("catalogue.sousTitre", lang)}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-stretch gap-3" aria-label="Statistiques du catalogue">
-              <div className="flex min-w-[108px] flex-col justify-center rounded-xl border border-[#e7e2da] bg-white px-5 py-3.5 shadow-nudge">
-                <span className="font-heading text-2xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums">
+            <div className="grid w-full grid-cols-3 gap-2.5 sm:gap-3 lg:w-auto" aria-label="Statistiques du catalogue">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-[#e7e2da] bg-white px-3 py-3 text-center shadow-nudge sm:min-w-[108px] sm:items-start sm:px-5 sm:py-3.5 sm:text-left">
+                <span className="font-heading text-xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums sm:text-2xl">
                   {totalCourses}
                 </span>
-                <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
+                <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#88827a] sm:text-[10px] sm:tracking-[0.14em]">
                   {isKr ? "Fòmasyon" : "Formations"}
                 </span>
               </div>
 
-              <div className="flex min-w-[108px] flex-col justify-center rounded-xl border border-[#e7e2da] bg-white px-5 py-3.5 shadow-nudge">
-                <span className="font-heading text-2xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-[#e7e2da] bg-white px-3 py-3 text-center shadow-nudge sm:min-w-[108px] sm:items-start sm:px-5 sm:py-3.5 sm:text-left">
+                <span className="font-heading text-xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums sm:text-2xl">
                   {totalModules}
                 </span>
-                <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
+                <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#88827a] sm:text-[10px] sm:tracking-[0.14em]">
                   {isKr ? "Modil" : "Modules"}
                 </span>
               </div>
 
-              <div className="flex min-w-[108px] flex-col justify-center rounded-xl border border-[#e7e2da] bg-white px-5 py-3.5 shadow-nudge">
-                <span className="font-heading text-2xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums">
+              <div className="flex flex-col items-center justify-center rounded-xl border border-[#e7e2da] bg-white px-3 py-3 text-center shadow-nudge sm:min-w-[108px] sm:items-start sm:px-5 sm:py-3.5 sm:text-left">
+                <span className="font-heading text-xl font-semibold leading-none tracking-[-0.02em] text-[#141414] tabular-nums sm:text-2xl">
                   {totalLessons}
                 </span>
-                <span className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#88827a]">
+                <span className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[#88827a] sm:text-[10px] sm:tracking-[0.14em]">
                   {isKr ? "Leson" : "Leçons"}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-10 sm:mt-12">
             {courses.length === 0 ? (
               <div className="rounded-xl border border-[#e7e2da] bg-white p-10 text-center shadow-nudge">
                 <h2 className="font-heading text-2xl font-medium text-[#141414]">

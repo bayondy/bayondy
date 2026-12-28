@@ -31,7 +31,7 @@ export function ThemeToggle({ className = "", variant = "bordered" }: ThemeToggl
       <div
         role="group"
         aria-label={t("theme.label")}
-        className={`inline-flex items-center p-1 rounded-full bg-[var(--surface-well)] border border-[var(--border-subtle)] shrink-0 ${className}`.trim()}
+        className={`inline-flex items-center p-1 rounded-lg bg-[var(--surface-well)] border border-[var(--line)] shrink-0 ${className}`.trim()}
       >
         <button
           type="button"
@@ -39,10 +39,10 @@ export function ThemeToggle({ className = "", variant = "bordered" }: ThemeToggl
           aria-label={t("theme.passerSysteme")}
           title={t("theme.passerSysteme")}
           aria-pressed={activePreference === "system"}
-          className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full inline-flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+          className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-md inline-flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
             activePreference === "system"
-              ? "bg-deep-navy text-ice-white shadow-xs border border-[var(--border-strong)] dark:border-[var(--border-subtle)]"
-              : "text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-ice-white"
+              ? "bg-[#141414] text-white border border-[#141414] shadow-[2px_2px_0_#914bf1]"
+              : "text-[#5f5b55] hover:text-[#141414]"
           }`}
         >
           <MonitorSmartphone className="w-3.5 h-3.5" strokeWidth={2.1} aria-hidden="true" />
@@ -53,10 +53,10 @@ export function ThemeToggle({ className = "", variant = "bordered" }: ThemeToggl
           aria-label={t("theme.passerClair")}
           title={t("theme.passerClair")}
           aria-pressed={activePreference === "light"}
-          className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full inline-flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+          className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-md inline-flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
             activePreference === "light"
-              ? "bg-deep-navy text-ice-white shadow-xs border border-[var(--border-strong)] dark:border-[var(--border-subtle)]"
-              : "text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-ice-white"
+              ? "bg-[#141414] text-white border border-[#141414] shadow-[2px_2px_0_#914bf1]"
+              : "text-[#5f5b55] hover:text-[#141414]"
           }`}
         >
           <Sun className="w-3.5 h-3.5" strokeWidth={2.1} aria-hidden="true" />
@@ -67,10 +67,10 @@ export function ThemeToggle({ className = "", variant = "bordered" }: ThemeToggl
           aria-label={t("theme.passerSombre")}
           title={t("theme.passerSombre")}
           aria-pressed={activePreference === "dark"}
-          className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-full inline-flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-light ${
+          className={`w-8 h-8 min-w-[32px] min-h-[32px] rounded-md inline-flex items-center justify-center transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] ${
             activePreference === "dark"
-              ? "bg-[var(--surface-elevated)] text-ice-white shadow-xs border border-[var(--border-subtle)]"
-              : "text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-ice-white"
+              ? "bg-[#141414] text-white border border-[#141414] shadow-[2px_2px_0_#914bf1]"
+              : "text-[#5f5b55] hover:text-[#141414]"
           }`}
         >
           <Moon className="w-3.5 h-3.5" strokeWidth={2.1} aria-hidden="true" />
@@ -81,8 +81,8 @@ export function ThemeToggle({ className = "", variant = "bordered" }: ThemeToggl
 
   const variantClasses =
     variant === "ghost"
-      ? "w-10 h-10 md:w-9 md:h-9 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-well)]/60 dark:bg-white/[0.04] hover:border-[var(--border-strong)] text-slate-700 dark:text-zinc-200 hover:text-ice-white"
-      : "w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[var(--border-strong)] bg-white dark:bg-[var(--surface-glass)] dark:backdrop-blur-md hover:border-[var(--home-orange-vivid)]/70 hover:bg-slate-50 dark:hover:bg-white/10 text-ice-white hover:text-[var(--home-orange-light)] shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12)] dark:shadow-none";
+      ? "w-10 h-10 md:w-9 md:h-9 rounded-lg border border-[var(--line)] bg-white hover:border-[#914bf1] text-[#5f5b55] hover:text-[#141414]"
+      : "w-10 h-10 min-w-[40px] min-h-[40px] rounded-lg border border-[var(--line-strong)] bg-white hover:border-[#914bf1] text-[#141414] hover:text-[#914bf1] shadow-nudge-ink";
 
   return (
     <button

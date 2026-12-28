@@ -38,8 +38,8 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
     <Link
       href={courseHref}
       aria-label={`${course.title}, ${metaTag}, ${priceBadge}.`}
-      className={`group relative block rounded-xl border border-[#e7e2da] bg-white p-2.5 shadow-nudge transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#914bf1] hover:shadow-nudge-brand focus-visible:border-[#914bf1] focus-visible:shadow-nudge-brand focus-visible:outline-none ${
-        isList ? "sm:flex sm:items-center sm:gap-5" : "h-full"
+      className={`group relative rounded-xl border border-[#e7e2da] bg-white p-2.5 shadow-nudge transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#914bf1] hover:shadow-nudge-brand focus-visible:border-[#914bf1] focus-visible:shadow-nudge-brand focus-visible:outline-none ${
+        isList ? "block sm:flex sm:items-center sm:gap-5" : "flex h-full flex-col"
       }`}
     >
       {/* 4 Signature Corner Anchors appearing on hover */}
@@ -87,7 +87,7 @@ export function CourseCard({ course, layout = "grid" }: CourseCardProps) {
 
       <div
         className={`flex items-center justify-between gap-3 px-1.5 pb-1 pt-3.5 ${
-          isList ? "flex-1 sm:py-2" : ""
+          isList ? "flex-1 sm:py-2" : "mt-auto"
         }`}
       >
         <div className="min-w-0">

@@ -12,9 +12,9 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#e7e2da] bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
-          <div>
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-12 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+          <div className="col-span-2 lg:col-span-1">
             <Link
               href={localize("/")}
               aria-label={SITE_NAME}
@@ -163,7 +163,7 @@ export function Footer() {
           </div>
         </div>
 
-        <p className="mt-14 border-t border-[#e7e2da] pt-6 text-xs text-[#88827a]">
+        <p className="mt-10 border-t border-[#e7e2da] pt-6 text-center text-xs text-[#88827a] sm:mt-14 sm:text-left">
           © {currentYear} {t("seo.nom")}. {t("footer.droits")}
         </p>
       </div>

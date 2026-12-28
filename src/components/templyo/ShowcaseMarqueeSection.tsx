@@ -58,20 +58,20 @@ export function ShowcaseMarqueeSection({
   const renderList = (keyPrefix: string, ariaHidden?: boolean) => (
     <ul
       aria-hidden={ariaHidden || undefined}
-      className="flex shrink-0 gap-6 pr-6"
+      className="flex shrink-0 gap-4 pr-4 sm:gap-6 sm:pr-6"
     >
       {SHOWCASE_SLIDES.map((slide, idx) => (
         <li
           key={`${keyPrefix}-${idx}`}
-          className="w-[280px] shrink-0 rounded-xl border border-[#e7e2da] bg-white p-2 shadow-nudge sm:w-[400px]"
+          className="w-[248px] shrink-0 rounded-xl border border-[#e7e2da] bg-white p-2 shadow-nudge sm:w-[380px] lg:w-[400px]"
           style={{ rotate: idx % 2 === 0 ? "-0.8deg" : "0.8deg" }}
         >
           <div
-            className="relative aspect-[4/3] overflow-hidden rounded-lg flex items-center justify-center p-6"
+            className="relative aspect-[4/3] overflow-hidden rounded-lg flex items-center justify-center p-4 sm:p-6"
             style={{ background: slide.bg }}
           >
             <div
-              className={`w-[86%] h-[82%] rounded-xl p-5 flex flex-col justify-between shadow-xl ${
+              className={`w-[88%] h-[84%] rounded-xl p-4 sm:p-5 flex flex-col justify-between shadow-xl ${
                 slide.dark ? "bg-[#121216] text-white" : "bg-white text-[#141414]"
               }`}
             >
@@ -99,7 +99,7 @@ export function ShowcaseMarqueeSection({
   return (
     <section
       id="showcase"
-      className="scroll-mt-20 overflow-hidden border-b border-[#e7e2da] py-24 sm:py-32"
+      className="scroll-mt-20 overflow-hidden border-b border-[#e7e2da] py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-2xl">
@@ -107,13 +107,13 @@ export function ShowcaseMarqueeSection({
           <h2 className="mt-5 font-heading text-balance text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#141414] sm:text-5xl">
             {heading}
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#5f5b55]">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5f5b55] sm:mt-5 sm:text-lg">
             {description}
           </p>
         </div>
       </div>
 
-      <div className="group mt-14 flex py-3 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div className="group mt-10 flex py-3 [mask-image:linear-gradient(90deg,transparent,#000_4%,#000_96%,transparent)] sm:mt-14 sm:[mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div className="animate-templyo-marquee">
           {renderList("a", false)}
           {renderList("b", true)}

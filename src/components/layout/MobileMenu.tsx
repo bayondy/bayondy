@@ -89,9 +89,9 @@ export function MobileMenu() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[var(--border-subtle)] bg-[var(--deep-navy)] px-4 pb-6 pt-3 shadow-[var(--card-shadow-hover)]"
+              className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-[#e7e2da] bg-white px-4 pb-6 pt-3 shadow-[0_6px_0_rgba(145,75,241,0.18)]"
             >
-              <div className="divide-y divide-[var(--border-faint)]">
+              <div className="divide-y divide-[#e7e2da]">
                 {links.map((item) => (
                   <Link
                     key={item.href}
@@ -100,16 +100,16 @@ export function MobileMenu() {
                     aria-current={item.isActive ? "page" : undefined}
                     className={`min-h-[48px] flex items-center justify-between px-2 font-medium text-sm transition-colors ${
                       item.isActive
-                        ? "text-[var(--home-orange-light)] font-semibold"
-                        : "text-ice-white hover:text-[var(--home-orange-light)]"
+                        ? "text-[#914bf1] font-semibold"
+                        : "text-[#141414] hover:text-[#914bf1]"
                     }`}
                   >
                     <span>{item.label}</span>
                     <ArrowRight
                       className={`w-4 h-4 ${
                         item.isActive
-                          ? "text-[var(--home-orange-light)]"
-                          : "text-slate-700 dark:text-zinc-300"
+                          ? "text-[#914bf1]"
+                          : "text-[#88827a]"
                       }`}
                       aria-hidden="true"
                     />
@@ -117,7 +117,7 @@ export function MobileMenu() {
                 ))}
               </div>
 
-              <div className="mt-3 pt-3 border-t border-[var(--border-subtle)]">
+              <div className="mt-3 pt-3 border-t border-[#e7e2da]">
                 <LanguageSwitcher
                   variant="segmented"
                   className="w-full"
@@ -125,7 +125,7 @@ export function MobileMenu() {
                 />
               </div>
 
-              <div className="mt-3 pt-3 border-t border-[var(--border-subtle)]">
+              <div className="mt-3 pt-3 border-t border-[#e7e2da]">
                 <AuthNav mobile onNavigate={() => setOpen(false)} />
               </div>
             </motion.nav>

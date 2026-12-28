@@ -178,36 +178,36 @@ export default async function HomePage({ params }: PageProps) {
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* 1. Hero Section (Templyo exact layout) */}
         <section className="border-b border-[#e7e2da]">
-          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-20 pt-20 text-center sm:px-6 sm:pt-28">
+          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-14 text-center sm:px-6 sm:pb-20 sm:pt-28">
             <h1 className="sr-only">
               {isKr
                 ? "Lanse konpetans ou nan tan rekò."
                 : "Lancez vos compétences en un temps record."}
             </h1>
-            <div aria-hidden="true" className="flex flex-col items-center">
-              <span className="font-heading text-[clamp(2.2rem,5.4vw,4.2rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[#141414]">
+            <div aria-hidden="true" className="flex w-full flex-col items-center">
+              <span className="font-heading text-[clamp(2rem,5.4vw,4.2rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[#141414]">
                 {isKr ? "Lanse pwojè" : "Lancez votre"}
               </span>
               <HeroRotator words={rotatorWords} />
-              <span className="font-heading text-[clamp(2.2rem,5.4vw,4.2rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[#141414]">
+              <span className="font-heading text-[clamp(2rem,5.4vw,4.2rem)] font-medium leading-[1.1] tracking-[-0.025em] text-[#141414]">
                 {isKr ? "nan tan rekò." : "en un temps record."}
               </span>
             </div>
 
-            <p className="mt-8 max-w-lg text-balance text-lg leading-relaxed text-[#5f5b55]">
+            <p className="mt-6 max-w-lg text-balance text-base leading-relaxed text-[#5f5b55] sm:mt-8 sm:text-lg">
               {t("seo.description", lang)}
             </p>
 
-            <div className="mt-10 flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
+            <div className="mt-8 flex w-full flex-col items-center gap-4 sm:mt-10 sm:w-auto sm:flex-row sm:gap-8">
               <Link
                 href={formationsHref}
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[#141414] bg-[#141414] px-7 text-base font-medium text-white shadow-btn transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] focus-visible:ring-offset-2"
+                className="inline-flex h-11 w-full max-w-xs items-center justify-center gap-2 rounded-lg border border-[#141414] bg-[#141414] px-7 text-base font-medium text-white shadow-btn transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[4px_4px_0_#914bf1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#914bf1] focus-visible:ring-offset-2 sm:w-auto sm:max-w-none"
               >
                 {isKr ? "Dekouvri fòmasyon yo" : "Découvrir les formations"}
               </Link>
               <a
                 href="#how-it-works"
-                className="text-[15px] font-medium text-[#141414] underline decoration-2 decoration-[rgba(145,75,241,0.45)] underline-offset-[6px] transition-colors hover:text-[#914bf1] hover:decoration-[#914bf1]"
+                className="py-1 text-[15px] font-medium text-[#141414] underline decoration-2 decoration-[rgba(145,75,241,0.45)] underline-offset-[6px] transition-colors hover:text-[#914bf1] hover:decoration-[#914bf1]"
               >
                 {isKr ? "Gade kijan li mache" : "Voir comment ça marche"}
               </a>
@@ -216,9 +216,9 @@ export default async function HomePage({ params }: PageProps) {
         </section>
 
         {/* 2. Featured Formations Section */}
-        <section id="featured" className="scroll-mt-20 border-b border-[#e7e2da] py-24 sm:py-32">
+        <section id="featured" className="scroll-mt-20 border-b border-[#e7e2da] py-16 sm:py-24 lg:py-32">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <EyebrowTag label={isKr ? "Chwa espesyal" : "À la une"} />
                 <h2 className="mt-5 font-heading text-balance text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-[#141414] sm:text-5xl">
@@ -226,7 +226,7 @@ export default async function HomePage({ params }: PageProps) {
                     ? "Dekouvri fòmasyon vedèt nou yo."
                     : "Explorez nos formations à la une."}
                 </h2>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#5f5b55]">
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5f5b55] sm:mt-5 sm:text-lg">
                   {isKr
                     ? "Yon seleksyon fòmasyon pratik pou fè w avanse pi vit, adapte pou telefòn ak òdinatè."
                     : "Une sélection conçue pour élever vos compétences. Chaque formation est prête à suivre, concrète et orientée résultats."}
@@ -234,7 +234,7 @@ export default async function HomePage({ params }: PageProps) {
               </div>
               <Link
                 href={formationsHref}
-                className="inline-flex h-11 items-center justify-center gap-2 self-start rounded-lg border border-[#d5cfc5] bg-white px-7 text-base font-medium text-[#141414] shadow-nudge-ink transition-[border-color,box-shadow] hover:border-[#141414] hover:shadow-[3px_3px_0_rgba(145,75,241,0.55)] lg:self-auto whitespace-nowrap"
+                className="inline-flex h-11 w-full items-center justify-center gap-2 self-stretch rounded-lg border border-[#d5cfc5] bg-white px-7 text-base font-medium text-[#141414] shadow-nudge-ink transition-[border-color,box-shadow] hover:border-[#141414] hover:shadow-[3px_3px_0_rgba(145,75,241,0.55)] whitespace-nowrap sm:w-auto sm:self-start lg:self-auto"
               >
                 {isKr
                   ? `Wè tout ${courses.length > 0 ? courses.length : ""} fòmasyon yo`
